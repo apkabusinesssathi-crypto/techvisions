@@ -1,9 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ag1001.tech/</loc>
-    <lastmod>2026-10-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://ag1001.tech/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/t2.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/t3.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/t4.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/t5.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/t7.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/creative-14.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/creative-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/creative-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/creative-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/creative-4.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/creative-5.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/creative-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/creative-7.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/creative-8.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/creative-9.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/creative-10.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/creative-11.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/creative-12.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/creative-13.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/creative-15.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/creative-16.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/creative-17.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/creative-19.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/creative-18.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/creative-20.webp</image:loc></image:image>
   </url>
 </urlset>
