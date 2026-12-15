@@ -1933,6 +1933,11 @@
     .stat-item:nth-child(3), .stat-item:nth-child(4) { border-top: 1px solid var(--border); }
     .stat-item:last-child { border-bottom: none; }
   }
+
+  /* Keep all 11 menu items on one line on desktop */
+  @media (min-width: 1201px) {
+    .nav-links a { white-space: nowrap; padding-left: 8px; padding-right: 8px; }
+  }
 </style>
 </head>
 <body>
@@ -1958,7 +1963,8 @@
   <ul class="nav-links" id="navLinks">
     <li><a href="#about">About</a></li>
     <li><a href="#ai-loop">The AI Edge</a></li>
-    <li><a href="https://ad-qualify-pro.lovable.app/" target="_blank" rel="noopener">CRM Demo ↗</a></li>
+    <li><a href="https://crm.ag1001.tech/">CRM</a></li>
+    <li><a href="https://calling.ag1001.tech/">AI Calling</a></li>
     <li><a href="#pains">Solutions</a></li>
     <li><a href="#clients">Clients</a></li>
     <li><a href="#creatives">Creatives</a></li>
