@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ag1001.tech/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <image:image><image:loc>https://ag1001.tech/og-image.jpg</image:loc></image:image>
     <image:image><image:loc>https://ag1001.tech/t2.webp</image:loc></image:image>
     <image:image><image:loc>https://ag1001.tech/t3.webp</image:loc></image:image>
@@ -29,5 +29,38 @@
     <image:image><image:loc>https://ag1001.tech/creative-19.webp</image:loc></image:image>
     <image:image><image:loc>https://ag1001.tech/creative-18.webp</image:loc></image:image>
     <image:image><image:loc>https://ag1001.tech/creative-20.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ag1001.tech/meta-ads-real-estate-nagpur/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://ag1001.tech/on-site-shoot-nagpur/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://ag1001.tech/case-studies/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://ag1001.tech/case-studies/tejas-infra-tech/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://ag1001.tech/t2.webp</image:loc></image:image>
+    <image:image><image:loc>https://ag1001.tech/t3.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ag1001.tech/case-studies/shree-mangalmurti-buildcon/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://ag1001.tech/t7.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ag1001.tech/case-studies/star-developer/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://ag1001.tech/t4.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ag1001.tech/case-studies/mauli-infra/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://ag1001.tech/t5.webp</image:loc></image:image>
   </url>
 </urlset>
