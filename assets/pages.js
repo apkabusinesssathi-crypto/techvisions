@@ -42,6 +42,14 @@
     }
   }, true);
 
+  var played = {};
+  document.addEventListener('play', function (e) {
+    var v = e.target; if (!v || v.tagName !== 'VIDEO') return;
+    var src = (v.currentSrc || '').split('/').pop();
+    if (played[src]) return; played[src] = 1;
+    send('video_start', { video_title: src, section: sec(v), page: page });
+  }, true);
+
   document.addEventListener('DOMContentLoaded', function () {
     var b = document.getElementById('burger'), n = document.getElementById('headNav');
     if (b && n) b.addEventListener('click', function () {
