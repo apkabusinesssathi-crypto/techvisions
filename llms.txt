@@ -5,8 +5,12 @@
 ## Key facts
 - Pricing: one monthly total = Meta ad spend + service fee. Starter Rs 20,000, Growth Rs 30,000, Scale Rs 50,000, Advanced Rs 75,000, Premium from Rs 1,00,000. Custom plans available.
 - Services: Meta Ads, Google Ads (Search, Call, Website Traffic, Display/YouTube), creative strategy, lead qualification, CRM with Meta Conversions API feedback.
+- Real cost data (Nagpur plotted-township Meta Ads, Apr-Dec 2026): Rs 255 to Rs 475 per lead, Rs 339 average across Rs 1.08 lakh spend and 319 leads. A Rs 15,000 monthly ad budget usually brings 30 to 60 leads.
 - Contact: +91 79054 52254 (call or WhatsApp), https://ag1001.tech/
 
 ## Pages
-- [Home, services, pricing, FAQ](https://ag1001.tech/): everything is on this one page.
+- [Home, services, pricing, FAQ](https://ag1001.tech/): overview, case studies, pricing and FAQ.
+- [Meta Ads for real estate in Nagpur](https://ag1001.tech/meta-ads-real-estate-nagpur/): how the service works, client walkthrough reels, pricing.
+- [Meta Ads cost for real estate in Nagpur](https://ag1001.tech/meta-ads-cost-real-estate-nagpur/): real cost per lead from 19 Nagpur campaigns and what each monthly budget gets.
+- [On-site shoot and drone in Nagpur](https://ag1001.tech/on-site-shoot-nagpur/): site walkthrough reels, drone and creator shoots.
 - [FAQ](https://ag1001.tech/#faq): direct answers on cost, results, CRM feedback loop and Google Ads.
