@@ -101,6 +101,7 @@ def page(path, title, desc, body, schema, current=None, wa_text="Hi TechVision! 
           <li><a href="/meta-ads-cost-real-estate-nagpur/">Meta Ads cost guide</a></li>
           <li><a href="/choose-real-estate-meta-ads-agency-nagpur/">How to choose an agency</a></li>
           <li><a href="/real-estate-junk-leads-fix/">Why leads are junk</a></li>
+          <li><a href="/real-estate-lead-generation/">Real estate lead generation</a></li>
           <li><a href="/real-estate-lead-calculator-nagpur/">Lead calculator</a></li>
           <li><a href="https://crm.ag1001.tech/">AG1001.CRM</a></li>
           <li><a href="https://calling.ag1001.tech/">AG Calling</a></li>
@@ -1070,8 +1071,115 @@ def calc_page():
                       "Free calculator: enter your monthly Meta Ads budget and see expected real estate leads, site visits and cost per site visit in Nagpur — based on 19 real plot campaigns.",
                       body, schema, current=None, wa_text=wa_text)
 
+def leadgen_page():
+    path = "/real-estate-lead-generation/"
+    wa_text = "Hi TechVision! I read your real estate lead generation guide. My project: ___, city: ___, monthly budget: ___"
+    channels = [
+        ("Meta lead ads (Facebook & Instagram)", "New projects, plots, launches", "Instant form or landing page", "Good when the form qualifies and lead quality is sent back to Meta", "Leads within days", "Cheap form fills if the setup is loose"),
+        ("WhatsApp click-to-chat ads", "Brokers, quick conversations", "Buyer starts a WhatsApp chat", "Often better — the buyer has to type", "Chats within days", "Someone must reply fast, every time"),
+        ("Google Search ads", "Buyers already searching a location or project", "Search ad to landing page or call", "High intent", "Depends on search volume in your area", "Needs proper keywords and landing pages"),
+        ("Property portals (99acres, MagicBricks, Housing)", "Resale, rentals, ready inventory", "Portal enquiry", "Mixed — often shared with other sellers", "Immediate", "The same buyer may call five other people"),
+        ("Channel partners & referrals", "Developers with a broker network", "Partner brings the buyer", "Usually high", "Slow to build", "Commission cost and dependence on partners"),
+    ]
+    rows = "\n".join(f'<tr><td data-label="Channel"><b>{a}</b></td><td data-label="Best for">{b}</td><td data-label="How the lead arrives">{c}</td><td data-label="Lead quality">{d}</td><td data-label="Speed">{e}</td><td data-label="Watch out for">{f}</td></tr>' for a, b, c, d, e, f in channels)
+    steps = [
+        ("An offer and creative that pre-qualify", "Show the price band, location and one strong reason to buy. Real site walkthrough videos build trust that renders can't."),
+        ("A form that asks the right questions", "Budget, timeline and purpose (live in or invest). Fewer, better leads."),
+        ("Instant delivery to your sales team", "Leads should land in a CRM within minutes, not in a spreadsheet the next morning."),
+        ("A call within minutes", "The first agency or builder to call usually gets the site visit. Missed leads can get an automatic AI follow-up call."),
+        ("Tag every lead and send it back to Meta", "Junk, interested, site visit, booking — sent back through the Conversions API so ads find more buyers like your best leads."),
+    ]
+    s_html = "\n".join(f'<div class="step"><h3>{a}</h3><p>{b}</p></div>' for a, b in steps)
+    faqs = [
+        ("What is real estate lead generation?",
+         "It is getting the contact details of people who want to buy (or rent) property, so your sales team can call them and bring them to the site. For builders and brokers in India this mostly happens through Meta lead ads, WhatsApp chat ads, Google Search, property portals and channel partners."),
+        ("Which lead generation channel works best for real estate builders in India?",
+         "For new projects and plots, Meta lead ads (Facebook and Instagram) usually bring the most leads for the budget, especially with real site videos and qualifying forms. WhatsApp chat ads suit brokers. Portals work for resale and rentals. The best channel is the one with the lowest cost per site visit, not the lowest cost per lead."),
+        ("How much does a real estate lead cost in India?",
+         "It depends on city, project price and setup. In our Nagpur plotted-township campaigns, Meta leads cost ₹255–₹475 each (₹339 average across 319 leads), and a WhatsApp chat campaign cost ₹91 per chat started. Luxury projects cost more per lead."),
+        ("How many leads will I get from ₹15,000 a month?",
+         "Using our real Nagpur plot numbers, about 31 to 58 leads a month, and roughly 6 to 11 site visits if your team calls fast. Try your own budget in our free lead calculator."),
+        ("Are portal leads or my own ad leads better?",
+         "Leads from your own ads come only to you. Portal enquiries are often shared with several sellers, so the buyer may already be talking to someone else. Many builders use both, but judge each on site visits."),
+        ("How fast should I call a real estate lead?",
+         "Within minutes. A lead called the next day often doesn't remember the ad and gets marked junk even if they were genuine. Instant CRM delivery and AI follow-up calls help here."),
+    ]
+    body = f"""
+<section class="hero"><div class="wrap">
+  <span class="tag">Guide · Real estate lead generation · India · Updated December 2026</span>
+  <h1>Real estate lead generation: what actually works for builders and brokers in 2026</h1>
+  <div class="insight" style="margin-top:16px"><p><b>Short answer:</b> real estate leads in India come from 5 main channels — <b>Meta lead ads</b> (Facebook &amp; Instagram), <b>WhatsApp chat ads</b>, <b>Google Search ads</b>, <b>property portals</b> and <b>channel partners</b>. In our Nagpur plot campaigns, Meta leads cost <b>₹255–₹475 each (₹339 average across 319 leads)</b> and WhatsApp chats cost <b>₹91 each</b>. Whichever channel you use, judge it on <b>cost per site visit</b>, not cost per lead.</p></div>
+  <div class="hero-ctas">
+    <a class="btn btn-primary" href="{wa(wa_text)}">Get a lead generation plan</a>
+    <a class="btn btn-ghost" href="/real-estate-lead-calculator-nagpur/">Try the lead calculator</a>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <span class="tag">Channels</span>
+  <h2>Which lead generation channels work for real estate in India?</h2>
+  <p class="lead">Each channel suits a different kind of project and seller. Most builders do best with one main channel done properly, not five done badly.</p>
+  <div class="table-wrap" style="margin-top:16px"><table class="data stack">
+    <thead><tr><th>Channel</th><th>Best for</th><th>How the lead arrives</th><th>Lead quality</th><th>Speed</th><th>Watch out for</th></tr></thead>
+    <tbody>
+{rows}
+    </tbody>
+  </table></div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">Real numbers</span>
+  <h2>What do real estate leads actually cost?</h2>
+  <p class="lead">From 19 Meta campaigns we ran for plotted-township projects in Nagpur, April–December 2026:</p>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><h3>₹339</h3><p>Average cost per lead across ₹1.08 lakh of spend and 319 leads.</p></div>
+    <div class="card"><h3>₹255–₹475</h3><p>Cost per lead range on the bigger campaigns (₹6,000+ spend each).</p></div>
+    <div class="card"><h3>₹91</h3><p>Cost per WhatsApp chat started, in a click-to-chat test.</p></div>
+  </div>
+  <p class="note" style="margin-top:12px">Full campaign table in our <a href="/meta-ads-cost-real-estate-nagpur/">Meta Ads cost guide</a>. Enter any budget in the <a href="/real-estate-lead-calculator-nagpur/">lead calculator</a> to see expected leads and site visits.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <span class="tag">The system</span>
+  <h2>How do you turn real estate leads into site visits?</h2>
+  <p class="lead">Getting leads is half the job. These 5 steps decide whether they turn into visits.</p>
+  <div class="steps" style="margin-top:14px">
+{s_html}
+  </div>
+  <p class="note" style="margin-top:12px">Most leads called "junk" are a setup problem, not a project problem. See <a href="/real-estate-junk-leads-fix/">why real estate leads are junk and how to fix it</a>.</p>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">Builders vs brokers</span>
+  <h2>Is lead generation different for builders and for brokers?</h2>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><h3>Builders &amp; developers</h3><p>One project at a time: launch campaigns, real site footage, location-growth story, site-visit offers. Meta lead ads plus fast follow-up usually carry most of the load.</p></div>
+    <div class="card"><h3>Brokers &amp; channel partners</h3><p>Many projects and budgets: WhatsApp chat ads, ads by budget band or area, and quick replies. Lead quality depends on matching each buyer to the right inventory.</p></div>
+    <div class="card"><h3>Both</h3><p>Ads from your own account, leads straight into a CRM, every lead tagged, and a weekly report that shows site visits — not just lead counts.</p></div>
+  </div>
+</div></section>
+
+{author_box()}
+
+<section class="alt"><div class="wrap">
+  <h2>Questions about real estate lead generation</h2>
+  {faq_html(faqs)}
+</div></section>
+
+{cta("Want a lead generation plan for your project?", "Send your project, city and monthly budget on WhatsApp. We reply with the channel we'd use, expected leads and site visits — free.", wa_text, "Get my plan")}
+"""
+    schema = {"_crumbs": [("Home", "/"), ("Real estate lead generation", path)],
+              "graph": [{"@type": "Article", "headline": "Real estate lead generation: what actually works for builders and brokers in 2026",
+                         "description": "The 5 real estate lead generation channels in India (Meta lead ads, WhatsApp chat ads, Google Search, portals, channel partners), real cost per lead from 19 Nagpur campaigns, and the 5-step system that turns leads into site visits.",
+                         "author": AUTHOR, "publisher": ORG, "datePublished": "2026-12-24", "dateModified": "2026-12-24",
+                         "mainEntityOfPage": SITE + path, "about": "Real estate lead generation in India", "inLanguage": "en-IN"},
+                        faq_ld(faqs)]}
+    return path, page(path, "Real Estate Lead Generation in India (2026): Channels, Real Costs & What Works | TechVision",
+                      "Real estate lead generation for builders and brokers in India: Meta, WhatsApp, Google, portals and channel partners compared, real cost per lead (₹339 avg) and how to turn leads into site visits.",
+                      body, schema, current=None, wa_text=wa_text)
+
 if __name__ == "__main__":
-    built = [meta_ads_page(), shoot_page(), cost_page(), choose_page(), junk_page(), calc_page()]
+    built = [meta_ads_page(), shoot_page(), cost_page(), choose_page(), junk_page(), calc_page(), leadgen_page()]
     for p, html_ in built:
         write(p, html_)
     with open("/home/claude/build/pages.json", "w") as f:
