@@ -101,6 +101,7 @@ def page(path, title, desc, body, schema, current=None, wa_text="Hi TechVision! 
           <li><a href="/meta-ads-cost-real-estate-nagpur/">Meta Ads cost guide</a></li>
           <li><a href="/choose-real-estate-meta-ads-agency-nagpur/">How to choose an agency</a></li>
           <li><a href="/real-estate-junk-leads-fix/">Why leads are junk</a></li>
+          <li><a href="/real-estate-digital-marketing-agency/">Real estate digital marketing agency</a></li>
           <li><a href="/real-estate-lead-generation/">Real estate lead generation</a></li>
           <li><a href="/real-estate-lead-calculator-nagpur/">Lead calculator</a></li>
           <li><a href="https://crm.ag1001.tech/">AG1001.CRM</a></li>
@@ -1178,8 +1179,139 @@ def leadgen_page():
                       "Real estate lead generation for builders and brokers in India: Meta, WhatsApp, Google, portals and channel partners compared, real cost per lead (₹339 avg) and how to turn leads into site visits.",
                       body, schema, current=None, wa_text=wa_text)
 
+def agency_page():
+    path = "/real-estate-digital-marketing-agency/"
+    wa_text = "Hi TechVision! I'm looking for a real estate digital marketing agency. My project: ___, city: ___, monthly budget: ___"
+    tiles = "".join(f'<div class="logo-tile"><img src="/logos/{s}.png" alt="{esc(n)} logo" loading="lazy" width="120" height="46"><span>{esc(n)}</span></div>' for s, n in LOGOS)
+    services = [
+        ("Meta Ads (Facebook & Instagram)", "Lead campaigns for projects, plots and launches, with qualifying forms and new creatives every week.", "/meta-ads-real-estate-nagpur/", "How we run Meta Ads"),
+        ("On-site shoots & drone", "Walkthrough reels, drone footage and creator videos of your real site — the proof buyers trust.", "/on-site-shoot-nagpur/", "See shoot options"),
+        ("AG1001.CRM", "Leads land in your CRM in about 2 minutes. Your team tags each one, and the result goes back to Meta.", "https://crm.ag1001.tech/", "Open the CRM"),
+        ("AI follow-up calls", "Missed leads get an automatic follow-up call so no enquiry goes cold.", "https://calling.ag1001.tech/", "About AI calling"),
+        ("Google Search ads", "For projects and locations people already search for, sent to a page built to get enquiries.", "/real-estate-lead-generation/", "Compare channels"),
+        ("Project landing pages", "A fast mobile page for your project with price, location, amenities and a short enquiry form.", "/real-estate-junk-leads-fix/", "Why the form matters"),
+    ]
+    s_html = "\n".join(f'<div class="card"><h3>{a}</h3><p>{b}</p><p style="margin-top:8px"><a href="{c}">{d} →</a></p></div>' for a, b, c, d in services)
+    work = [("vionna-1", "Vionna", "Plotted township near Samruddhi Circle, Nagpur", "#recent-work"),
+            ("sandesh-nagri-7-1", "Sandesh Nagri 7", "58-acre plotted project, Nagpur", "#sandesh-nagri-7"),
+            ("shree-ram-empire-1", "Shree Ram Empire", "Gated plotting project, Katol Road, Nagpur", "#shree-ram-empire"),
+            ("ashok-imperial-1", "Ashok Imperial", "Developed plotted project, Nagpur", "#ashok-imperial")]
+    w_html = "\n".join(f'<a class="card" href="/meta-ads-real-estate-nagpur/{h}" style="display:block;text-decoration:none"><img src="/media/{i}.webp" alt="{n} site walkthrough reel" width="720" height="1280" loading="lazy" style="width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:10px"><h3 style="margin-top:10px">{n}</h3><p>{d}</p></a>' for i, n, d, h in work)
+    faqs = [
+        ("What does a real estate digital marketing agency do?",
+         "It brings buyers to a builder's or broker's project online and helps turn them into site visits: running Meta and Google ads, making the creatives and site videos, building landing pages, delivering leads to the sales team fast, and reporting leads, site visits and cost per visit. A specialist also tracks lead quality and sends it back to Meta so the ads improve."),
+        ("How much does a real estate digital marketing agency cost in India?",
+         "Most charge a monthly fee plus ad spend. With TechVision it is one monthly total: Starter ₹20,000 (₹15,000 ad spend + ₹5,000 fee), Growth ₹30,000, Scale ₹50,000, Advanced ₹75,000 and Premium from ₹1,00,000. Ad spend goes to Meta from your own ad account."),
+        ("What results can I expect?",
+         "From 19 of our Nagpur plotted-township campaigns, leads cost ₹255–₹475 each (₹339 average). A ₹15,000 monthly ad budget usually brings about 31 to 58 leads and 6 to 11 site visits when your team calls fast. Use our lead calculator for your budget."),
+        ("Do you work outside Nagpur?",
+         "Yes. We are based in Nagpur and work with builders, channel partners and brokers in Pune and across Maharashtra. Ads, reporting and the CRM all work remotely; on-site shoots are planned per project."),
+        ("Do you guarantee bookings?",
+         "No honest agency can. We control the path from ad to lead to site visit and report it every week. Bookings depend on your sales team, price and project, and we track them with you in the CRM."),
+        ("Why choose a real estate specialist over a general digital marketing agency?",
+         "A general agency runs the same playbook for restaurants and clinics. A real estate specialist knows site-visit funnels, project launches, location-growth stories and how to filter junk leads — and reports site visits, not just likes and leads."),
+    ]
+    body = f"""
+<section class="hero"><div class="wrap">
+  <span class="tag">Real estate digital marketing agency · Nagpur · Pune · Maharashtra</span>
+  <h1>Real estate digital marketing agency for builders, channel partners and brokers</h1>
+  <div class="insight" style="margin-top:16px"><p><b>Short answer:</b> TechVision is a real estate digital marketing agency in Nagpur that runs Meta Ads, Google Ads, on-site shoots and a lead CRM for builders, channel partners and brokers across Maharashtra. Across 19 Nagpur plot campaigns, our leads cost <b>₹339 on average</b> (₹255–₹475), and every lead is tagged so Meta finds better buyers. Plans start at <b>₹20,000 a month</b> including ad spend.</p></div>
+  <div class="hero-ctas">
+    <a class="btn btn-primary" href="{wa(wa_text)}">Get a free campaign plan</a>
+    <a class="btn btn-ghost" href="/real-estate-lead-calculator-nagpur/">Estimate leads for your budget</a>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <span class="tag">Brands we've worked with</span>
+  <h2>Who has worked with TechVision?</h2>
+  <div class="marquee" style="margin-top:14px"><div class="marquee-track">{tiles}{tiles.replace('loading="lazy"', 'loading="lazy" aria-hidden="true"')}</div></div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">Services</span>
+  <h2>What does TechVision do for real estate projects?</h2>
+  <p class="lead">Everything between your project and a booked site visit, handled by one team.</p>
+  <div class="grid g3" style="margin-top:14px">
+{s_html}
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <span class="tag">Recent work</span>
+  <h2>What does our real estate work look like?</h2>
+  <p class="lead">Site walkthrough reels we made and ran in Meta Ads campaigns for Nagpur projects.</p>
+  <div class="grid g3" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+{w_html}
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">Specialist vs general</span>
+  <h2>How is a real estate specialist different from a general agency?</h2>
+  <div class="table-wrap" style="margin-top:16px"><table class="data">
+    <thead><tr><th></th><th>General digital agency</th><th>TechVision</th></tr></thead>
+    <tbody>
+    <tr><td>Goal</td><td>Likes, reach, leads</td><td>Site visits and bookings</td></tr>
+    <tr><td>Creatives</td><td>Stock images and templates</td><td>Real site reels, drone, new creatives weekly</td></tr>
+    <tr><td>Lead delivery</td><td>Spreadsheet next day</td><td>CRM in about 2 minutes + AI follow-up calls</td></tr>
+    <tr><td>Lead quality</td><td>Not tracked</td><td>Every lead tagged and sent back to Meta</td></tr>
+    <tr><td>Report</td><td>Impressions and clicks</td><td>Leads, site visits, cost per visit — weekly</td></tr>
+    <tr><td>Ad account</td><td>Often the agency's</td><td>Always yours</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <span class="tag">Pricing</span>
+  <h2>How much does it cost?</h2>
+  <div class="table-wrap" style="margin-top:16px"><table class="data">
+    <thead><tr><th>Plan</th><th>Monthly total</th><th>Ad spend</th><th>Fee</th></tr></thead>
+    <tbody>
+    <tr><td>Starter</td><td><b>₹20,000</b></td><td>₹15,000</td><td>₹5,000</td></tr>
+    <tr><td>Growth</td><td><b>₹30,000</b></td><td>₹22,500</td><td>₹7,500</td></tr>
+    <tr><td>Scale</td><td><b>₹50,000</b></td><td>₹37,500</td><td>₹12,500</td></tr>
+    <tr><td>Advanced</td><td><b>₹75,000</b></td><td>₹55,000</td><td>₹20,000</td></tr>
+    <tr><td>Premium</td><td><b>₹1,00,000+</b></td><td>₹75,000+</td><td>₹25,000+</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:12px">What each plan includes is on our <a href="/meta-ads-real-estate-nagpur/#pricing">Meta Ads page</a>. Not sure what to pick? Read <a href="/choose-real-estate-meta-ads-agency-nagpur/">7 questions to ask any agency</a>.</p>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">How we start</span>
+  <h2>How do we get started?</h2>
+  <div class="steps" style="margin-top:14px">
+    <div class="step"><h3>Free plan on WhatsApp</h3><p>Send your project, city and budget. We reply with the channel, creatives and expected leads and site visits.</p></div>
+    <div class="step"><h3>Setup in your own accounts</h3><p>Ads run from your Meta ad account. We connect lead forms to your CRM so leads reach your team in minutes.</p></div>
+    <div class="step"><h3>Launch with fresh creatives</h3><p>Real site footage or AI creatives, new versions every week so ads don't get tired.</p></div>
+    <div class="step"><h3>Weekly report that shows site visits</h3><p>Leads, junk ratio, site visits and cost per visit, and what we're changing next.</p></div>
+  </div>
+</div></section>
+
+{author_box()}
+
+<section class="alt"><div class="wrap">
+  <h2>Questions about hiring a real estate digital marketing agency</h2>
+  {faq_html(faqs)}
+</div></section>
+
+{cta("Get a free campaign plan for your project", "Send your project name, city and monthly budget on WhatsApp. We reply with a plan, expected leads and site visits — free, no obligation.", wa_text, "Get my free plan")}
+"""
+    schema = {"_crumbs": [("Home", "/"), ("Real estate digital marketing agency", path)],
+              "graph": [{"@type": "Service", "name": "Real estate digital marketing", "serviceType": "Real estate digital marketing agency",
+                         "provider": ORG, "areaServed": [{"@type": "City", "name": "Nagpur"}, {"@type": "City", "name": "Pune"}, {"@type": "State", "name": "Maharashtra"}],
+                         "url": SITE + path,
+                         "description": "Meta Ads, Google Ads, on-site shoots, landing pages, a lead CRM and AI follow-up calls for real estate builders, channel partners and brokers in Nagpur, Pune and Maharashtra.",
+                         "offers": {"@type": "Offer", "price": "20000", "priceCurrency": "INR", "description": "Starter plan per month, including ₹15,000 ad spend"}},
+                        {"@type": "WebPage", "name": "Real estate digital marketing agency", "url": SITE + path, "author": AUTHOR, "publisher": ORG, "dateModified": "2026-12-24"},
+                        faq_ld(faqs)]}
+    return path, page(path, "Real Estate Digital Marketing Agency in Nagpur & Pune | TechVision",
+                      "Real estate digital marketing agency for builders, channel partners and brokers: Meta Ads, Google Ads, site shoots and a lead CRM. ₹339 avg cost per lead across 19 Nagpur campaigns. Plans from ₹20,000.",
+                      body, schema, current=None, wa_text=wa_text)
+
 if __name__ == "__main__":
-    built = [meta_ads_page(), shoot_page(), cost_page(), choose_page(), junk_page(), calc_page(), leadgen_page()]
+    built = [meta_ads_page(), shoot_page(), cost_page(), choose_page(), junk_page(), calc_page(), leadgen_page(), agency_page()]
     for p, html_ in built:
         write(p, html_)
     with open("/home/claude/build/pages.json", "w") as f:
