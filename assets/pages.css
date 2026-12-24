@@ -5,8 +5,8 @@
 :root{
   --bg:#FFFFFF;--bg2:#F6F7FB;--surface:#FFFFFF;--surface2:#F1F3F9;
   --border:rgba(15,23,42,.09);--border-strong:rgba(15,23,42,.16);
-  --accent:#FF5C28;--accent2:#FF7A45;--accent-text:#D9430F;
-  --blue:#2563EB;--text:#0B1220;--muted:#4A5468;--dim:#69738A;--green:#059669;
+  --accent:#FF5C28;--accent2:#FF7A45;--accent-text:#C2410C;
+  --blue:#2563EB;--text:#0B1220;--muted:#4A5468;--dim:#5F6980;--green:#059669;
   --nav-bg:rgba(255,255,255,.86);
   --shadow-sm:0 1px 2px rgba(15,23,42,.05),0 1px 3px rgba(15,23,42,.06);
   --shadow-md:0 14px 34px -12px rgba(15,23,42,.18),0 2px 6px rgba(15,23,42,.05);
@@ -115,7 +115,7 @@ details p{margin:10px 0 0}
 /* Footer */
 .site-foot{border-top:1px solid var(--border);padding:40px 0 28px;margin-top:20px;background:var(--bg2)}
 .foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
-.site-foot h4{font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem;margin-bottom:10px}
+.site-foot h3,.site-foot h4{font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem;margin-bottom:10px}
 .site-foot ul{list-style:none;display:grid;gap:7px}
 .site-foot a{color:var(--muted);text-decoration:none;font-size:.92rem}
 .site-foot a:hover{color:var(--accent-text)}
