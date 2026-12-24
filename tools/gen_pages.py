@@ -94,7 +94,7 @@ def page(path, title, desc, body, schema, current=None, wa_text="Hi TechVision! 
         <p style="margin-top:10px;font-size:.92rem">Meta Ads, on-site shoots and lead follow-up for real estate developers, channel partners and brokers in Nagpur and Pune.</p>
       </div>
       <div>
-        <h4>Services</h4>
+        <h3>Services</h3>
         <ul>
           <li><a href="/meta-ads-real-estate-nagpur/">Meta Ads for real estate</a></li>
           <li><a href="/on-site-shoot-nagpur/">On-site shoot &amp; drone</a></li>
@@ -109,7 +109,7 @@ def page(path, title, desc, body, schema, current=None, wa_text="Hi TechVision! 
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h3>Contact</h3>
         <ul>
           <li><a href="tel:+917905452254">+91 79054 52254</a></li>
           <li><a href="{wa(wa_text)}">WhatsApp</a></li>
