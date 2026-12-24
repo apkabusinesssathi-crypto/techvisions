@@ -5,7 +5,7 @@
 ## Key facts
 - Pricing: one monthly total = Meta ad spend + service fee. Starter Rs 20,000, Growth Rs 30,000, Scale Rs 50,000, Advanced Rs 75,000, Premium from Rs 1,00,000. Custom plans available.
 - Services: Meta Ads, Google Ads (Search, Call, Website Traffic, Display/YouTube), creative strategy, lead qualification, CRM with Meta Conversions API feedback.
-- Real cost data (Nagpur plotted-township Meta Ads, Apr-Dec 2026): Rs 255 to Rs 475 per lead, Rs 339 average across Rs 1.08 lakh spend and 319 leads. A Rs 15,000 monthly ad budget usually brings 30 to 60 leads.
+- Real cost data (Nagpur plotted-township Meta Ads, Apr-Dec 2026): Rs 255 to Rs 475 per lead, Rs 339 average across Rs 1.08 lakh spend and 319 leads. A Rs 15,000 monthly ad budget usually brings about 31 to 58 leads.
 - Contact: +91 79054 52254 (call or WhatsApp), https://ag1001.tech/
 
 ## Pages
@@ -14,5 +14,6 @@
 - [Meta Ads cost for real estate in Nagpur](https://ag1001.tech/meta-ads-cost-real-estate-nagpur/): real cost per lead from 19 Nagpur campaigns and what each monthly budget gets.
 - [How to choose a real estate Meta Ads agency in Nagpur](https://ag1001.tech/choose-real-estate-meta-ads-agency-nagpur/): 7-question checklist (Nagpur proof with numbers, cost per site visit, booking tracking, Conversions API, creative refresh, full funnel, own ad account) with TechVision's answers.
 - [Why your real estate leads are junk](https://ag1001.tech/real-estate-junk-leads-fix/): 6 causes of junk Facebook/Instagram real estate leads and 6 fixes (qualifying questions, review step, price in ads, fast follow-up, Conversions API lead-quality feedback, cost per site visit).
+- [Real estate Meta Ads lead calculator for Nagpur](https://ag1001.tech/real-estate-lead-calculator-nagpur/): free tool; enter a monthly ad budget to see expected leads, site visits and cost per site visit, based on 19 real Nagpur plot campaigns (Rs 255-475 per lead, Rs 339 average; about 1 site visit per 5 leads with fast follow-up).
 - [On-site shoot and drone in Nagpur](https://ag1001.tech/on-site-shoot-nagpur/): site walkthrough reels, drone and creator shoots.
 - [FAQ](https://ag1001.tech/#faq): direct answers on cost, results, CRM feedback loop and Google Ads.
