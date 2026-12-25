@@ -838,57 +838,35 @@ window.gtag = function(){ dataLayer.push(arguments); };
     background: var(--accent); animation: pulse 2s infinite;
   }
   .road-track {
+    --road-w: 58px; --road-time: 9s;
     position: relative;
-    padding: 0 0 20px 0;
+    padding: 0 0 34px 0;
   }
-  /* The vertical dashed road */
+  /* The road (assets/road.webp is a seamless tile of the highway strip) */
   .road-line {
     position: absolute;
-    left: 50%; transform: translateX(-50%);
-    top: 0; bottom: 0;
-    width: 4px;
-    background: repeating-linear-gradient(
-      to bottom,
-      var(--road-dash) 0px,
-      var(--road-dash) 12px,
-      transparent 12px,
-      transparent 24px
-    );
-    border-radius: 2px;
+    left: 50%; margin-left: calc(var(--road-w) / -2);
+    top: 6px; bottom: 0;
+    width: var(--road-w);
+    background: #262626 url("/assets/road.webp") center 24px / 100% auto repeat-y;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(15,23,42,0.16);
     z-index: 0;
   }
-  /* Road glow pulse */
-  .road-line::after {
-    content: '';
-    position: absolute;
-    top: 0; left: 50%; transform: translateX(-50%);
-    width: 4px; height: 60px;
-    background: linear-gradient(to bottom, var(--accent), transparent);
-    border-radius: 2px;
-    animation: roadGlow 3s linear infinite;
-  }
-  @keyframes roadGlow {
-    0%   { top: -60px; opacity: 0; }
-    10%  { opacity: 1; }
-    90%  { opacity: 1; }
-    100% { top: 100%; opacity: 0; }
-  }
-  /* Moving car */
+  /* The car: a full-height lane slides down, so the car keeps driving without repainting the page */
+  .road-lane { position: absolute; inset: 6px 0 0 0; z-index: 1; overflow: hidden; pointer-events: none; }
+  .road-drive { position: absolute; inset: 0; animation: roadDrive var(--road-time) linear infinite; }
   .road-car {
-    position: absolute;
-    left: 50%; transform: translateX(-50%);
-    top: 0;
-    font-size: 1.3rem;
-    z-index: 10;
-    filter: drop-shadow(0 0 8px rgba(255,92,40,0.7));
-    animation: carDrive 8s linear infinite;
+    position: absolute; top: 0; left: 50%;
+    width: calc(var(--road-w) * 0.34); margin-left: calc(var(--road-w) * 0.03);
+    transform: translateY(-100%);
+    filter: drop-shadow(0 3px 3px rgba(0,0,0,0.5));
   }
-  @keyframes carDrive {
-    0%   { top: 0%; opacity: 0; }
-    5%   { opacity: 1; }
-    95%  { opacity: 1; }
-    100% { top: 96%; opacity: 0; }
-  }
+  .road-car svg { display: block; width: 100%; height: auto; overflow: visible; }
+  @keyframes roadDrive { from { transform: translateY(0); } to { transform: translateY(108%); } }
+  /* Each stage gives a small bounce as the car reaches it */
+  .road-live .rn-dot { animation: roadHit var(--road-time) ease-out infinite; animation-delay: var(--hit, 0s); }
+  @keyframes roadHit { 0% { scale: 1; } 2.5% { scale: 1.2; } 6%, 100% { scale: 1; } }
   /* Road nodes */
   .road-node {
     display: flex;
@@ -905,31 +883,31 @@ window.gtag = function(){ dataLayer.push(arguments); };
 
   .rn-left {
     flex-direction: row;
-    padding-right: calc(50% + 28px);
+    padding-right: calc(50% + 38px);
   }
   .rn-right {
     flex-direction: row-reverse;
-    padding-left: calc(50% + 28px);
+    padding-left: calc(50% + 38px);
   }
   .rn-dot {
-    width: 44px; height: 44px; border-radius: 50%;
+    width: 54px; height: 54px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.1rem; flex-shrink: 0;
+    color: #fff; flex-shrink: 0;
     position: absolute;
-    left: 50%; transform: translateX(-50%);
+    left: 50%; margin-left: -27px;
     top: 0;
     z-index: 3;
-    border: 3px solid var(--bg);
+    border: 4px solid #fff;
   }
+  .rn-dot svg { width: 25px; height: 25px; display: block; }
   .rn-dot-finish {
     background: linear-gradient(135deg, #F59E0B, #D97706) !important;
     box-shadow: 0 0 24px rgba(245,158,11,0.7) !important;
-    width: 52px; height: 52px; font-size: 1.3rem;
     animation: finishPulse 1.5s ease-in-out infinite;
   }
   @keyframes finishPulse {
-    0%,100% { box-shadow: 0 0 24px rgba(245,158,11,0.7); transform: translateX(-50%) scale(1); }
-    50% { box-shadow: 0 0 40px rgba(245,158,11,1); transform: translateX(-50%) scale(1.1); }
+    0%,100% { box-shadow: 0 0 24px rgba(245,158,11,0.7); transform: scale(1); }
+    50% { box-shadow: 0 0 40px rgba(245,158,11,1); transform: scale(1.1); }
   }
   .rn-card {
     background: var(--surface);
@@ -943,9 +921,8 @@ window.gtag = function(){ dataLayer.push(arguments); };
   }
   .rn-card::before {
     content: '';
-    position: absolute; top: 0; left: 0; right: 0; height: 2px;
-    background: currentColor;
-    opacity: 0.3;
+    position: absolute; top: 0; left: 0; bottom: 0; width: 4px;
+    background: var(--c, var(--accent));
   }
   .rn-card:hover {
     border-color: rgba(255,92,40,0.3);
@@ -994,15 +971,15 @@ window.gtag = function(){ dataLayer.push(arguments); };
     .hero-two-col { grid-template-columns: 1fr; gap: 40px; }
     .rn-left { padding-right: 0; flex-direction: column; padding-left: 60px; }
     .rn-right { padding-left: 0; flex-direction: column; padding-left: 60px; }
-    .rn-dot { left: 22px; transform: none; }
-    .road-line { left: 22px; transform: none; }
-    .road-car { left: 22px; transform: none; }
+    .rn-left, .rn-right { padding-left: 72px; }
+    .rn-dot, .road-line, .road-car { left: 29px; }
   }
   @media (max-width: 480px) {
-    .rn-left, .rn-right { padding-left: 52px; }
-    .rn-dot { left: 14px; }
-    .road-line { left: 14px; }
-    .road-car { left: 14px; }
+    .road-track { --road-w: 48px; }
+    .rn-left, .rn-right { padding-left: 58px; }
+    .rn-dot { width: 46px; height: 46px; margin-left: -23px; border-width: 3px; }
+    .rn-dot svg { width: 21px; height: 21px; }
+    .rn-dot, .road-line, .road-car { left: 24px; }
   }
 
   /* CINEMATIC PRELOADER */
@@ -2051,14 +2028,13 @@ window.gtag = function(){ dataLayer.push(arguments); };
       <div class="road-funnel-label">How a Stranger Becomes Your Buyer</div>
 
       <div class="road-track">
-        <!-- Animated dashed road line -->
+        <!-- Road and the moving car -->
         <div class="road-line"></div>
-        <!-- Moving car -->
-        <div class="road-car" id="roadCar">🚗</div>
+        <div class="road-lane" aria-hidden="true"><div class="road-drive"><div class="road-car" id="roadCar"><svg viewBox="0 0 40 78" aria-hidden="true"><defs><linearGradient id="carBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A90F19"/><stop offset=".22" stop-color="#EF3B3B"/><stop offset=".5" stop-color="#FF6257"/><stop offset=".78" stop-color="#EF3B3B"/><stop offset="1" stop-color="#A90F19"/></linearGradient><linearGradient id="carBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1B8" stop-opacity=".75"/><stop offset="1" stop-color="#FFF1B8" stop-opacity="0"/></linearGradient></defs><path d="M5 73 L-4 112 H17 L14 73Z M35 73 L44 112 H23 L26 73Z" fill="url(#carBeam)"/><g fill="#15171C"><rect x="0" y="11" width="6" height="14" rx="2.5"/><rect x="34" y="11" width="6" height="14" rx="2.5"/><rect x="0" y="53" width="6" height="14" rx="2.5"/><rect x="34" y="53" width="6" height="14" rx="2.5"/></g><path d="M9 3 C14 0 26 0 31 3 C36 6 37 12 37 20 V60 C37 69 34 75 28 77 C23 78.500 17 78.500 12 77 C6 75 3 69 3 60 V20 C3 12 4 6 9 3Z" fill="url(#carBody)"/><path d="M8.500 15 C15 11 25 11 31.500 15 L29.500 23 C24 21 16 21 10.500 23Z" fill="#1B2433"/><path d="M7 50 C15 55 25 55 33 50 L30 41 C24 43.500 16 43.500 10 41Z" fill="#1B2433"/><path d="M11 49.500 C14 51 17 51.600 20 51.700 L18 43 C15.500 42.900 13 42.500 11.500 42Z" fill="#fff" opacity=".22"/><path d="M6 24 L9 25.500 V40 L6 47Z M34 24 L31 25.500 V40 L34 47Z" fill="#1B2433"/><rect x="10.500" y="23.500" width="19" height="18" rx="4" fill="#fff" opacity=".13"/><path d="M12 57 C13 65 14 70 15 74 M28 57 C27 65 26 70 25 74" stroke="#8E0C15" stroke-width="1" fill="none" opacity=".6"/><path d="M5.500 70 C7 74 10 75.500 13 76 L12 71.500Z M34.500 70 C33 74 30 75.500 27 76 L28 71.500Z" fill="#FFF6D6"/><path d="M6 7 L13 3.500 V6 L6 10Z M34 7 L27 3.500 V6 L34 10Z" fill="#FF9A8F"/><rect x="0" y="45" width="4" height="3.500" rx="1.500" fill="#C9252B"/><rect x="36" y="45" width="4" height="3.500" rx="1.500" fill="#C9252B"/></svg></div></div></div>
 
         <!-- STEP 1 -->
-        <div class="road-node rn-left" data-delay="0">
-          <div class="rn-dot" style="background:linear-gradient(135deg,#FF5C28,#FF8C5A);box-shadow:0 0 16px rgba(255,92,40,0.5);">📣</div>
+        <div class="road-node rn-left" style="--c:#FF5C28" data-delay="0">
+          <div class="rn-dot" style="background:linear-gradient(135deg,#FF5C28,#FF8C5A);box-shadow:0 0 16px rgba(255,92,40,0.5);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5a1 1 0 0 0 1 1h3l9 4.500V4L8 8.500H5a1 1 0 0 0-1 1Z" fill="currentColor"/><path d="m8 15.500 1.500 5H12l-1-4"/><path d="M20 9.500a4 4 0 0 1 0 5"/></svg></div>
           <div class="rn-card">
             <div class="rn-stage">Stage 1</div>
             <div class="rn-title">Ad Creative Goes Live</div>
@@ -2071,8 +2047,8 @@ window.gtag = function(){ dataLayer.push(arguments); };
         </div>
 
         <!-- STEP 2 -->
-        <div class="road-node rn-right" data-delay="150">
-          <div class="rn-dot" style="background:linear-gradient(135deg,#3B82F6,#6366F1);box-shadow:0 0 16px rgba(59,130,246,0.5);">🎯</div>
+        <div class="road-node rn-right" style="--c:#3B82F6" data-delay="150">
+          <div class="rn-dot" style="background:linear-gradient(135deg,#3B82F6,#6366F1);box-shadow:0 0 16px rgba(59,130,246,0.5);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12Z"/><circle cx="12" cy="12" r="3.200" fill="currentColor"/></svg></div>
           <div class="rn-card">
             <div class="rn-stage">Stage 2</div>
             <div class="rn-title">Buyer Sees Ad & Clicks</div>
@@ -2085,8 +2061,8 @@ window.gtag = function(){ dataLayer.push(arguments); };
         </div>
 
         <!-- STEP 3 -->
-        <div class="road-node rn-left" data-delay="300">
-          <div class="rn-dot" style="background:linear-gradient(135deg,#F59E0B,#FBBF24);box-shadow:0 0 16px rgba(245,158,11,0.5);">📋</div>
+        <div class="road-node rn-left" style="--c:#F59E0B" data-delay="300">
+          <div class="rn-dot" style="background:linear-gradient(135deg,#F59E0B,#FBBF24);box-shadow:0 0 16px rgba(245,158,11,0.5);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6Z"/><path d="M14.500 3v4.500H19"/><path d="M9.500 12h6M9.500 16h6"/></svg></div>
           <div class="rn-card">
             <div class="rn-stage">Stage 3</div>
             <div class="rn-title">Lead Submits Form</div>
@@ -2099,8 +2075,8 @@ window.gtag = function(){ dataLayer.push(arguments); };
         </div>
 
         <!-- STEP 4 -->
-        <div class="road-node rn-right" data-delay="450">
-          <div class="rn-dot" style="background:linear-gradient(135deg,#25D366,#128C7E);box-shadow:0 0 16px rgba(37,211,102,0.5);">💬</div>
+        <div class="road-node rn-right" style="--c:#16B257" data-delay="450">
+          <div class="rn-dot" style="background:linear-gradient(135deg,#25D366,#128C7E);box-shadow:0 0 16px rgba(37,211,102,0.5);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 11.500a8.500 8.500 0 0 1-12.600 7.400L3.500 20.500l1.600-4.300A8.500 8.500 0 1 1 20.500 11.500Z"/><path d="M9 8.200c-.8.700-.9 2 .6 4s3.300 3.100 4.500 2.900c.8-.1 1.400-.8 1.500-1.500l-1.900-1-.9.900c-.9-.4-1.700-1.200-2.200-2.200l.8-.9-.8-2c-.6-.3-1.200-.5-1.600-.2Z" fill="currentColor" stroke="none"/></svg></div>
           <div class="rn-card">
             <div class="rn-stage">Stage 4</div>
             <div class="rn-title">WhatsApp Automation Fires</div>
@@ -2114,8 +2090,8 @@ window.gtag = function(){ dataLayer.push(arguments); };
         </div>
 
         <!-- STEP 5 -->
-        <div class="road-node rn-left" data-delay="600">
-          <div class="rn-dot" style="background:linear-gradient(135deg,#8B5CF6,#7C3AED);box-shadow:0 0 16px rgba(139,92,246,0.5);">🤖</div>
+        <div class="road-node rn-left" style="--c:#8B5CF6" data-delay="600">
+          <div class="rn-dot" style="background:linear-gradient(135deg,#8B5CF6,#7C3AED);box-shadow:0 0 16px rgba(139,92,246,0.5);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.500" y="8" width="15" height="11" rx="3"/><path d="M12 8V4.500M2.500 12v3.500M21.500 12v3.500"/><circle cx="12" cy="3.700" r="1.200" fill="currentColor"/><circle cx="9.200" cy="13" r="1.300" fill="currentColor" stroke="none"/><circle cx="14.800" cy="13" r="1.300" fill="currentColor" stroke="none"/><path d="M9.800 16.200h4.400"/></svg></div>
           <div class="rn-card">
             <div class="rn-stage">Stage 5</div>
             <div class="rn-title">AI Qualifies the Lead</div>
@@ -2128,8 +2104,8 @@ window.gtag = function(){ dataLayer.push(arguments); };
         </div>
 
         <!-- STEP 6 -->
-        <div class="road-node rn-right" data-delay="750">
-          <div class="rn-dot" style="background:linear-gradient(135deg,#EC4899,#BE185D);box-shadow:0 0 16px rgba(236,72,153,0.5);">🔄</div>
+        <div class="road-node rn-right" style="--c:#EC4899" data-delay="750">
+          <div class="rn-dot" style="background:linear-gradient(135deg,#EC4899,#BE185D);box-shadow:0 0 16px rgba(236,72,153,0.5);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11.500" cy="12.500" r="8.500"/><circle cx="11.500" cy="12.500" r="4.200"/><path d="m11.500 12.500 8-8M17 3.500V7h3.500"/></svg></div>
           <div class="rn-card">
             <div class="rn-stage">Stage 6</div>
             <div class="rn-title">Retargeting Warm Leads</div>
@@ -2142,8 +2118,8 @@ window.gtag = function(){ dataLayer.push(arguments); };
         </div>
 
         <!-- STEP 7 -->
-        <div class="road-node rn-left" data-delay="900">
-          <div class="rn-dot" style="background:linear-gradient(135deg,#14B8A6,#0D9488);box-shadow:0 0 16px rgba(20,184,166,0.5);">🏠</div>
+        <div class="road-node rn-left" style="--c:#14B8A6" data-delay="900">
+          <div class="rn-dot" style="background:linear-gradient(135deg,#14B8A6,#0D9488);box-shadow:0 0 16px rgba(20,184,166,0.5);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 2.800V6.500M16 2.800V6.500"/><path d="m8.700 15 2.300 2.200 4.300-4.200"/></svg></div>
           <div class="rn-card">
             <div class="rn-stage">Stage 7</div>
             <div class="rn-title">Site Visit Confirmed</div>
@@ -2157,8 +2133,8 @@ window.gtag = function(){ dataLayer.push(arguments); };
         </div>
 
         <!-- STEP 8 — FINISH -->
-        <div class="road-node rn-right rn-finish" data-delay="1050">
-          <div class="rn-dot rn-dot-finish">🏆</div>
+        <div class="road-node rn-right rn-finish" style="--c:#F59E0B" data-delay="1050">
+          <div class="rn-dot rn-dot-finish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.500h10v6a5 5 0 0 1-10 0Z" fill="currentColor"/><path d="M7 5.500H3.500c0 3 1.300 5 4 5.300M17 5.500h3.500c0 3-1.300 5-4 5.300M12 14.500v3.500M8 20.500h8M9.500 18h5"/></svg></div>
           <div class="rn-card rn-card-finish">
             <div class="rn-stage" style="color:#F59E0B;">🎯 End Goal</div>
             <div class="rn-title" style="color:#F59E0B;font-size:1.05rem;">Booking / Purchase</div>
@@ -3565,6 +3541,23 @@ fill="#fff"/><path fill="#34a853" d="m90 341a192 192 0 00296 59v-48h-62c-53 35-1
     });
   }, { threshold: 0.15 });
   roadNodes.forEach(n => roadObs.observe(n));
+
+  // Time each stage's little bounce to the moment the car reaches it
+  (function () {
+    const track = document.querySelector('.road-track');
+    if (!track || !window.ResizeObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const secs = parseFloat(getComputedStyle(track).getPropertyValue('--road-time')) || 11;
+    const time = () => {
+      const h = track.offsetHeight * 1.08;
+      track.classList.remove('road-live');
+      roadNodes.forEach(n => n.style.setProperty('--hit', (n.offsetTop / h * secs).toFixed(2) + 's'));
+      const car = track.querySelector('.road-drive');
+      car.style.animation = 'none'; void track.offsetWidth; car.style.animation = '';
+      track.classList.add('road-live');
+    };
+    let w = 0;
+    new ResizeObserver(() => { if (track.offsetHeight !== w) { w = track.offsetHeight; time(); } }).observe(track);
+  })();
 
 
   // CONTACT FORM — opens WhatsApp with the details prefilled (no backend needed)
