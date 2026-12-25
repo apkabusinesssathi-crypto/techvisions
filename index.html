@@ -1695,6 +1695,65 @@ window.gtag = function(){ dataLayer.push(arguments); };
   .pn-cta-btns { display: flex; gap: 12px; flex-wrap: wrap; }
 
   /* ---------- free tools console ---------- */
+  /* ---------- work tools: quote maker, buyer game, message maker ---------- */
+  .wt-section { background: var(--bg2); }
+  .wt-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 48px; }
+  .wt-tab { display: flex; align-items: center; gap: 14px; text-align: left; padding: 18px 20px; border-radius: 20px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; transition: border-color .2s, transform .2s, box-shadow .2s; }
+  .wt-tab:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .wt-tab[aria-selected="true"] { border-color: var(--accent); box-shadow: 0 14px 34px -16px rgba(255,92,40,.55); }
+  .wt-ic { width: 46px; height: 46px; flex: none; border-radius: 14px; display: grid; place-items: center; background: rgba(255,92,40,.12); color: var(--accent-text); }
+  .wt-tab[aria-selected="true"] .wt-ic { background: linear-gradient(135deg, #E8501A, #CF3A08); color: #fff; }
+  .wt-tab b { display: block; font-family: 'Plus Jakarta Sans','Inter',sans-serif; font-size: 1.02rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+  .wt-tab small { display: block; color: var(--muted); font-size: .84rem; margin-top: 3px; line-height: 1.4; }
+  .wt-panel { display: grid; grid-template-columns: 1.08fr 1fr; gap: 40px; margin-top: 18px; padding: 34px; border-radius: 28px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+  .wt-panel[hidden], .wt-section [hidden] { display: none !important; }
+  .wt-form { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .wt-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .wt-f label, .wt-set legend { display: flex; justify-content: space-between; font-size: .88rem; font-weight: 600; color: var(--text); margin-bottom: 8px; padding: 0; }
+  .wt-f output { color: var(--accent-text); font-weight: 800; }
+  .wt-f input:not([type=range]), .wt-f select { width: 100%; min-width: 0; height: 50px; padding: 0 14px; border-radius: 13px; border: 1.5px solid var(--border-strong); background: var(--input-bg); color: var(--text); font: 600 16px 'Inter', sans-serif; }
+  .wt-f select option { color: #0B1220; background: #fff; }
+  .wt-f input:focus, .wt-f select:focus { outline: 3px solid rgba(255,92,40,.35); border-color: var(--accent); }
+  .wt-join { display: flex; } .wt-join input:not([type=range]) { border-radius: 13px 0 0 13px; border-right: 0; } .wt-join select { width: auto; flex: none; border-radius: 0 13px 13px 0; }
+  .wt-range { width: 100%; height: 30px; accent-color: #FF5C28; background: none; margin: 0; cursor: pointer; }
+  .wq-conv { margin: -8px 0 0; font-size: .88rem; font-weight: 600; color: var(--accent-text); white-space: pre-wrap; }
+  .wq-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -8px; }
+  .wq-chip, .wm-chip { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 99px; border: 1.5px solid var(--border-strong); background: transparent; color: var(--text); font: 600 .88rem 'Inter', sans-serif; cursor: pointer; }
+  .wq-chip[aria-pressed="true"], .ft-radio:checked + .wm-chip { border-color: var(--accent); background: rgba(255,92,40,.12); color: var(--accent-text); }
+  .ft-radio:focus-visible + .wm-chip { outline: 3px solid rgba(255,92,40,.5); outline-offset: 2px; }
+  .wq-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .wq-bill { color: #fff; border-radius: 24px; padding: 26px 26px 34px; background: radial-gradient(circle at 100% 0, rgba(255,122,60,.38), transparent 55%), #101828; -webkit-mask: radial-gradient(circle 9px at 50% 100%, transparent 98%, #000) 0 0 / 28px 100% repeat-x; mask: radial-gradient(circle 9px at 50% 100%, transparent 98%, #000) 0 0 / 28px 100% repeat-x; }
+  .wq-head span { font-size: .84rem; color: #FFC4A6; } .wq-head b { display: block; font: 800 1.3rem/1.3 'Plus Jakarta Sans', sans-serif; letter-spacing: -.02em; overflow-wrap: anywhere; }
+  .wq-bill dl { margin: 18px 0; border-top: 1px dashed rgba(255,255,255,.25); border-bottom: 1px dashed rgba(255,255,255,.25); padding: 8px 0; }
+  .wq-bill dl div { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; font-size: .94rem; } .wq-bill dt { color: #C9D2E3; } .wq-bill dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .wq-total span { font-size: .88rem; color: #C9D2E3; } .wq-total b { display: block; font: 800 clamp(1.9rem, 4vw, 2.5rem)/1.15 'Plus Jakarta Sans', sans-serif; letter-spacing: -.035em; color: #FF9A62; font-variant-numeric: tabular-nums; } .wq-total small { color: #C9D2E3; font-size: .86rem; }
+  .wq-pay { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; } .wq-pay div { background: rgba(255,255,255,.09); border-radius: 15px; padding: 13px 15px; } .wq-pay span { display: block; font-size: .8rem; color: #C9D2E3; } .wq-pay b { font: 800 1.14rem/1.4 'Plus Jakarta Sans', sans-serif; font-variant-numeric: tabular-nums; }
+  .wt-btns { display: flex; gap: 10px; } .wt-btns .btn-primary { flex: 1; white-space: nowrap; } .wt-section .btn-primary { min-height: 52px; justify-content: center; cursor: pointer; font-family: inherit; }
+  .wt-ghost { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--border-strong); background: transparent; color: var(--text); font: 600 .95rem 'Inter', sans-serif; text-decoration: none; cursor: pointer; }
+  .wt-ghost:hover { border-color: var(--accent); }
+  .wt-note { font-size: .84rem; line-height: 1.55; color: var(--muted); margin: 0; }
+  .wt-set { border: 0; padding: 0; margin: 0; min-width: 0; } .wm-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .wm-chat { flex: 1; min-height: 250px; border-radius: 24px; padding: 26px 20px; display: flex; align-items: center; justify-content: flex-end; background: radial-gradient(circle at 20% 20%, rgba(255,255,255,.5) 2px, transparent 3px) 0 0 / 26px 26px, #E6DDD0; }
+  .wm-out { max-width: 92%; background: #D7F8C8; color: #10231A; border-radius: 18px 18px 4px 18px; padding: 15px 17px; font-size: 1.02rem; line-height: 1.6; box-shadow: 0 3px 8px rgba(60,40,10,.14); overflow-wrap: anywhere; } .wm-out.pop { animation: wmPop .35s cubic-bezier(.2,1.400,.4,1); } @keyframes wmPop { from { transform: translateY(14px) scale(.96); opacity: .2; } }
+  .wt-game { display: block; background: radial-gradient(circle at 85% 10%, rgba(255,122,60,.32), transparent 45%), radial-gradient(circle at 0 100%, rgba(59,130,246,.25), transparent 45%), #101828; color: #fff; border: 0; }
+  .wg-start { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; min-height: 380px; } .wt-game h3 { font: 800 clamp(1.6rem, 3.500vw, 2.200rem)/1.150 'Plus Jakarta Sans', sans-serif; letter-spacing: -.03em; color: #fff; margin: 0 0 12px; } .wt-game p { color: #C9D2E3; line-height: 1.65; margin: 0 0 22px; } .wg-start small { display: block; margin-top: 14px; color: #AEB9CE; font-size: .84rem; }
+  .wg-art { display: grid; gap: 16px; } .wg-art i { font-style: normal; font-weight: 600; background: #fff; color: #0B1220; padding: 16px 20px; border-radius: 18px 18px 18px 4px; width: max-content; max-width: 90%; box-shadow: 0 16px 34px rgba(0,0,0,.35); animation: wgBob 4s ease-in-out infinite; } .wg-art i:nth-child(2) { background: #FF8A4F; margin-left: 14%; animation-delay: -1.300s; } .wg-art i:nth-child(3) { margin-left: 5%; animation-delay: -2.600s; } @keyframes wgBob { 50% { transform: translateY(-8px) rotate(.6deg); } }
+  .wg-play, .wg-end { max-width: 500px; margin: 0 auto; } .wg-hud { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 700; font-size: .92rem; } .wg-hud b { color: #FF9A62; font-size: 1.15rem; }
+  .wg-dots { display: flex; gap: 5px; } .wg-dots i { width: 12px; height: 6px; border-radius: 4px; background: rgba(255,255,255,.22); } .wg-dots .y { background: #34D399; } .wg-dots .n { background: #F87171; }
+  .wg-stage { min-height: 268px; padding: 18px 0; display: grid; } .wg-card { position: relative; background: #fff; color: #0B1220; border-radius: 24px; padding: 22px; box-shadow: 0 24px 50px rgba(0,0,0,.4); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; transition: transform .3s cubic-bezier(.2,1.300,.4,1), box-shadow .3s; animation: wmPop .35s cubic-bezier(.2,1.300,.4,1); }
+  .wg-card.ok { box-shadow: 0 0 0 4px #34D399, 0 24px 50px rgba(0,0,0,.4); cursor: default; } .wg-card.no { box-shadow: 0 0 0 4px #F87171, 0 24px 50px rgba(0,0,0,.4); cursor: default; }
+  .wg-top { display: flex; align-items: center; gap: 12px; } .wg-top b { display: block; font-weight: 800; } .wg-top small { color: #4A5468; font-size: .82rem; } .wg-av { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #E8501A, #CF3A08); color: #fff; font-weight: 800; }
+  .wg-time { position: relative; margin-left: auto; width: 44px; height: 44px; display: grid; place-items: center; } .wg-time svg { position: absolute; inset: 0; transform: rotate(-90deg); } .wg-time circle { fill: none; stroke: #E6EAF2; stroke-width: 3.500; } .wg-time .v { stroke: #E8501A; stroke-dasharray: 94.200; } .wg-time em { font-style: normal; font-weight: 800; font-size: .9rem; }
+  .wt-game .wg-msg { background: #F1F4FA; color: #0B1220; font-size: 1.14rem; font-weight: 600; line-height: 1.5; border-radius: 4px 18px 18px 18px; padding: 16px 18px; margin: 18px 0 0; } .wg-say { margin-top: 14px; font-size: .96rem; line-height: 1.5; color: #33405A; } .wg-card.ok .wg-say b { color: #047857; } .wg-card.no .wg-say b { color: #B91C1C; }
+  .wg-st { position: absolute; top: 40%; padding: 8px 14px; border: 3px solid; border-radius: 10px; font-weight: 800; background: #fff; opacity: 0; transition: opacity .15s; pointer-events: none; } .wg-st.call { left: 22px; color: #047857; transform: rotate(-10deg); } .wg-st.wait { right: 22px; color: #B91C1C; transform: rotate(10deg); } .go-call .call, .go-wait .wait { opacity: 1; }
+  .wg-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .wg-b { min-height: 56px; border-radius: 16px; border: 0; font: 800 1.02rem 'Plus Jakarta Sans', sans-serif; cursor: pointer; } .wg-b.wait { background: rgba(255,255,255,.14); color: #fff; } .wg-b.call { background: #34D399; color: #052E1E; } .wg-b:active { transform: scale(.97); } .wg-next { width: 100%; min-height: 56px !important; } .wt-game .wg-help { font-size: .84rem; text-align: center; margin: 14px 0 0; color: #AEB9CE; }
+  .wg-end { text-align: center; padding: 16px 0; } .wg-final { font: 800 5rem/1 'Plus Jakarta Sans', sans-serif; letter-spacing: -.05em; color: #FF9A62; margin-bottom: 14px; } .wt-game .wt-ghost { color: #fff; border-color: rgba(255,255,255,.35); } .wg-us { display: inline-block; margin-top: 22px; padding: 10px 0; color: #FFC4A6; font-weight: 600; font-size: .94rem; }
+  .wt-section :focus-visible { outline: 3px solid #FF8A4F; outline-offset: 2px; }
+  @media (max-width: 960px) { .wt-panel { grid-template-columns: 1fr; gap: 28px; } .wt-tabs { gap: 10px; } .wt-tab { flex-direction: column; align-items: flex-start; padding: 16px; } }
+  @media (max-width: 640px) {
+    .wt-tabs { grid-template-columns: 1fr; margin-top: 32px; } .wt-tab { flex-direction: row; align-items: center; padding: 13px 15px; } .wt-panel { padding: 20px 16px; border-radius: 24px; } .wt-two { gap: 12px; } .wt-stack { grid-template-columns: 1fr; gap: 18px; } .wt-btns .btn-primary { padding: 0 12px; } .wq-pay div { padding: 12px; } .wq-pay b { font-size: 1.05rem; }
+    .wg-start { grid-template-columns: 1fr; gap: 26px; min-height: 0; } .wg-start .btn-primary { width: 100%; } .wq-bill { padding: 22px 18px 32px; } .wt-ghost { padding: 0 14px; } .wg-end .wt-btns { flex-direction: column; }
+  }
   .ft-section { background: var(--bg2); }
   .ft-console {
     position: relative; margin-top: 48px; border-radius: 32px; padding: 10px; overflow: clip; color: #E6EAF5;
@@ -1962,7 +2021,7 @@ window.gtag = function(){ dataLayer.push(arguments); };
     <li><a href="#creatives">Creatives</a></li>
     <li><a href="#reels">Reels</a></li>
     <li><a href="#cases">Case Studies</a></li>
-    <li><a href="#experience">Services</a></li>
+    <li><a href="#experience">Sales Tools</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="nav-actions">
@@ -3021,53 +3080,79 @@ fill="#fff"/><path fill="#34a853" d="m90 341a192 192 0 00296 59v-48h-62c-53 35-1
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section id="experience" class="exp-section">
-  <div class="section-tag">What you get</div>
-  <h2 class="section-title">What We Handle For You</h2>
-  <p class="section-desc">Everything between your project and a booked site visit — you focus on selling.</p>
-  <div class="exp-grid">
-    <div class="exp-card reveal">
-      <div class="exp-card-title"><div class="icon">🏘️</div> Real Estate Marketing</div>
-      <ul class="exp-list">
-        <li>Managed 50+ real estate campaigns on Meta Ads</li>
-        <li>One team for everything: plan, ads, creatives and reports</li>
-        <li>Ad funnel built around site visits, not just form fills</li>
-        <li>New ad creatives tested every week so ads never go stale</li>
-        <li>Clear weekly updates on WhatsApp</li>
-        <li>Junk leads filtered out before they reach your sales team</li>
-      </ul>
+<!-- WORK TOOLS (assets/work-tools.js) -->
+<section id="experience" class="wt-section">
+  <div class="section-tag">Use these today</div>
+  <h2 class="section-title">Three things your sales team <span class="grad-text">needs every day.</span></h2>
+  <p class="section-desc">Make a full plot quote, train your team to spot real buyers, and get the right WhatsApp message. Free, no sign-up, and nothing you type is saved.</p>
+
+  <div class="wt-tabs" role="tablist" aria-label="Sales tools">
+    <button class="wt-tab" role="tab" type="button" id="wt-tab-quote" aria-controls="wt-panel-quote" aria-selected="true"><span class="wt-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9.500 8h5M9.500 12h5"/></svg></span><span><b>Plot Quote Maker</b><small>Stamp duty, registration and EMI included</small></span></button>
+    <button class="wt-tab" role="tab" type="button" id="wt-tab-game" aria-controls="wt-panel-game" aria-selected="false" tabindex="-1"><span class="wt-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.500"/><path d="M12 1.500V5M12 19v3.500M1.500 12H5M19 12h3.500"/></svg></span><span><b>Spot the Real Buyer</b><small>A 1-minute game for your team</small></span></button>
+    <button class="wt-tab" role="tab" type="button" id="wt-tab-msg" aria-controls="wt-panel-msg" aria-selected="false" tabindex="-1"><span class="wt-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.500 7.200L4 21l1.800-5.200A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg></span><span><b>WhatsApp Message Maker</b><small>English, Hinglish, Hindi and Marathi</small></span></button>
+  </div>
+
+  <div class="wt-panel" id="wt-panel-quote" role="tabpanel" aria-labelledby="wt-tab-quote">
+    <div class="wt-form">
+      <div class="wt-f"><label for="wqProj">Project name</label><input id="wqProj" type="text" maxlength="50" placeholder="Your project" autocomplete="off"></div>
+      <div class="wt-two wt-stack">
+        <div class="wt-f"><label for="wqArea">Plot size</label><span class="wt-join"><input id="wqArea" type="number" inputmode="decimal" min="0" step="any" value="1500"><select id="wqUnit" aria-label="Unit"><option value="sqft">sq ft</option><option value="sqm">sq m</option><option value="guntha">guntha</option><option value="acre">acre</option></select></span></div>
+        <div class="wt-f"><label for="wqRate">Rate per sq ft (₹)</label><input id="wqRate" type="number" inputmode="numeric" min="0" step="any" value="2000"></div>
+      </div>
+      <p class="wq-conv" id="wqConv" aria-live="polite"></p>
+      <div class="wt-two">
+        <div class="wt-f"><label for="wqDuty">Stamp duty (%)</label><input id="wqDuty" type="number" inputmode="decimal" min="0" max="20" step="0.5" value="7"></div>
+        <div class="wt-f"><label for="wqOther">Other charges (₹)</label><input id="wqOther" type="number" inputmode="numeric" min="0" step="any" placeholder="0"></div>
+      </div>
+      <div class="wq-chips"><button class="wq-chip" type="button" data-d="7">Nagpur or Pune city: 7%</button><button class="wq-chip" type="button" data-d="6">Woman buyer, sole name: 6%</button></div>
+      <div class="wt-f"><label for="wqDown">Booking amount <output id="wqDownO" for="wqDown"></output></label><input class="wt-range" id="wqDown" type="range" min="5" max="100" step="5" value="20"></div>
+      <div class="wt-two wt-stack">
+        <div class="wt-f"><label for="wqYears">Pay the rest in <output id="wqYearsO" for="wqYears"></output></label><input class="wt-range" id="wqYears" type="range" min="1" max="20" step="1" value="10"></div>
+        <div class="wt-f"><label for="wqInt">Interest (% a year)</label><input id="wqInt" type="number" inputmode="decimal" min="0" max="40" step="0.1" value="9"></div>
+      </div>
     </div>
-    <div class="exp-card reveal reveal-delay-1">
-      <div class="exp-card-title"><div class="icon">🤖</div> AI Creatives & Fast Follow-up</div>
-      <ul class="exp-list">
-        <li>Ad images and videos made for your project</li>
-        <li>Walkthrough and site-visit reels that build trust</li>
-        <li>Ad copy written in the language your buyers speak</li>
-        <li>Instant WhatsApp reply to every new lead</li>
-        <li>Project pages ready in days, not weeks</li>
-        <li>Creatives ready 60%+ faster than a normal agency</li>
-      </ul>
+    <div class="wq-side">
+      <div class="wq-bill" aria-live="polite">
+        <div class="wq-head"><span>Cost estimate</span><b id="wqName">Your project</b></div>
+        <dl><div><dt>Plot price</dt><dd id="wqPrice"></dd></div><div><dt id="wqStampL">Stamp duty</dt><dd id="wqStamp"></dd></div><div><dt>Registration (1%, up to ₹30,000)</dt><dd id="wqReg"></dd></div><div id="wqOtherR" hidden><dt>Other charges</dt><dd id="wqOtherV"></dd></div></dl>
+        <div class="wq-total"><span>Buyer pays in total</span><b id="wqTotal"></b><small id="wqWords"></small></div>
+        <div class="wq-pay"><div><span>Booking amount</span><b id="wqNow"></b></div><div><span>EMI a month</span><b id="wqEmi"></b></div></div>
+      </div>
+      <div class="wt-btns"><a class="btn-primary" id="wqSend" href="https://api.whatsapp.com/send" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.800-5.200A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg><span>Send to my buyer</span></a><button class="wt-ghost" id="wqCopy" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.500"/><path d="M5 15V6.500A2.500 2.500 0 0 1 7.500 4H15"/></svg><span>Copy</span></button></div>
+      <p class="wt-note">The numbers shown are an example, so type your own. Government charges use the higher of the deal price and the ready reckoner value, and villages can have a different rate. Check with the sub-registrar before you commit.</p>
     </div>
-    <div class="exp-card reveal">
-      <div class="exp-card-title"><div class="icon">📄</div> Project Landing Pages</div>
-      <ul class="exp-list">
-        <li>A dedicated page for your project, built to get enquiries</li>
-        <li>Price, location and amenities shown clearly</li>
-        <li>Short enquiry form that more buyers actually fill</li>
-        <li>Loads fast on mobile, where your buyers are</li>
-        <li>Every enquiry tracked back to the ad that brought it</li>
-      </ul>
+  </div>
+
+  <div class="wt-panel wt-game" id="wt-panel-game" role="tabpanel" aria-labelledby="wt-tab-game" hidden>
+    <div class="wg-start" id="wgStart">
+      <div class="wg-art" aria-hidden="true"><i>Price?</i><i>Can I visit on Sunday?</i><i>Is there any job?</i></div>
+      <div><h3>8 leads. 10 seconds each.</h3><p>Read what the lead says and decide: call first, or not now? Every answer tells you why.</p><button class="btn-primary" id="wgGo" type="button"><span>Start the game</span></button><small>These are practice leads, not real people.</small></div>
     </div>
-    <div class="exp-card reveal reveal-delay-1">
-      <div class="exp-card-title"><div class="icon">📊</div> Tracking & Reports</div>
-      <ul class="exp-list">
-        <li>Know exactly which ad brings each lead</li>
-        <li>Lead quality measured, not just lead count</li>
-        <li>CRM where your team marks each lead in one tap</li>
-        <li>Simple report: leads, site visits, bookings, cost</li>
-        <li>Budget moved to the ads that bring site visits</li>
-      </ul>
+    <div class="wg-play" id="wgPlay" hidden>
+      <div class="wg-hud"><span id="wgCount"></span><span class="wg-dots" id="wgDots" aria-hidden="true"></span><span>Score <b id="wgScore">0</b></span></div>
+      <div class="wg-stage" id="wgStage" aria-live="polite"></div>
+      <div class="wg-btns" id="wgBtns"><button class="wg-b wait" id="wgWait" type="button">Not now</button><button class="wg-b call" id="wgCall" type="button">Call first</button></div>
+      <button class="btn-primary wg-next" id="wgNext" type="button" hidden>Next lead</button>
+      <p class="wg-help">Tap a button, or swipe the card: right to call, left for not now.</p>
+    </div>
+    <div class="wg-end" id="wgEnd" hidden>
+      <div class="wg-final" id="wgFinal"></div><h3 id="wgTitle"></h3><p id="wgText"></p>
+      <div class="wt-btns"><button class="btn-primary" id="wgAgain" type="button"><span>Play again</span></button><a class="wt-ghost" id="wgShare" href="https://api.whatsapp.com/send" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.800-5.200A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg><span>Challenge my team</span></a></div>
+      <a class="wg-us" href="https://wa.me/917905452254?text=Hi%20TechVision%21%20I%20played%20the%20real%20buyer%20game.%20I%20want%20junk%20leads%20filtered%20before%20they%20reach%20my%20sales%20team.%20Project%3A%20___%2C%20city%3A%20___">Want junk leads filtered before they reach your team? Talk to us</a>
+    </div>
+  </div>
+
+  <div class="wt-panel" id="wt-panel-msg" role="tabpanel" aria-labelledby="wt-tab-msg" hidden>
+    <div class="wt-form">
+      <fieldset class="wt-set"><legend>What happened?</legend><div class="wm-row"><input class="ft-radio" type="radio" name="wms" id="wms-new" value="new" checked><label class="wm-chip" for="wms-new">New lead came</label><input class="ft-radio" type="radio" name="wms" id="wms-quiet" value="quiet"><label class="wm-chip" for="wms-quiet">No reply</label><input class="ft-radio" type="radio" name="wms" id="wms-visit" value="visit"><label class="wm-chip" for="wms-visit">Visit is tomorrow</label><input class="ft-radio" type="radio" name="wms" id="wms-after" value="after"><label class="wm-chip" for="wms-after">After the visit</label><input class="ft-radio" type="radio" name="wms" id="wms-price" value="price"><label class="wm-chip" for="wms-price">Says price is high</label><input class="ft-radio" type="radio" name="wms" id="wms-family" value="family"><label class="wm-chip" for="wms-family">Asking family</label></div></fieldset>
+      <fieldset class="wt-set"><legend>Language</legend><div class="wm-row"><input class="ft-radio" type="radio" name="wml" id="wml-en" value="en" checked><label class="wm-chip" for="wml-en">English</label><input class="ft-radio" type="radio" name="wml" id="wml-hl" value="hl"><label class="wm-chip" for="wml-hl">Hinglish</label><input class="ft-radio" type="radio" name="wml" id="wml-hi" value="hi"><label class="wm-chip" for="wml-hi">हिंदी</label><input class="ft-radio" type="radio" name="wml" id="wml-mr" value="mr"><label class="wm-chip" for="wml-mr">मराठी</label></div></fieldset>
+      <div class="wt-two"><div class="wt-f"><label for="wmB">Buyer&rsquo;s name</label><input id="wmB" type="text" maxlength="40" placeholder="Rahul" autocomplete="off"></div><div class="wt-f"><label for="wmM">Your name</label><input id="wmM" type="text" maxlength="40" placeholder="Amit" autocomplete="off"></div></div>
+      <div class="wt-f"><label for="wmP">Project name</label><input id="wmP" type="text" maxlength="50" placeholder="Your project" autocomplete="off"></div>
+    </div>
+    <div class="wq-side">
+      <div class="wm-chat"><div class="wm-out" id="wmOut" aria-live="polite"></div></div>
+      <div class="wt-btns"><a class="btn-primary" id="wmSend" href="https://api.whatsapp.com/send" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.800-5.200A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg><span>Open in WhatsApp</span></a><button class="wt-ghost" id="wmCopy" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.500"/><path d="M5 15V6.500A2.500 2.500 0 0 1 7.500 4H15"/></svg><span>Copy</span></button></div>
+      <p class="wt-note">Each message asks something easy to answer, so your buyer has a reason to reply.</p>
     </div>
   </div>
 </section>
@@ -3924,6 +4009,7 @@ fill="#fff"/><path fill="#34a853" d="m90 341a192 192 0 00296 59v-48h-62c-53 35-1
   }, true);
 })();
 </script>
+<script src="/assets/work-tools.js?v=1" defer></script>
 <!-- Festival surprises: only active on festival dates (see assets/festive.js) -->
 <script src="/assets/festive.js" defer></script>
 </body>
