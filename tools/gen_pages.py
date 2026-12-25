@@ -50,6 +50,12 @@ def page(path, title, desc, body, schema, current=None, wa_text="Hi TechVision! 
 window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments);}};
 (function(id){{var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);gtag('js',new Date());gtag('config',id);}})('G-9WZXVV1ZJE');
 </script>
+<!-- Meta Pixel (TechVision ad account, dataset 893436190129025) -->
+<script>
+!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','893436190129025');fbq('track','PageView');
+document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href*="wa.me"],a[href^="tel:"]');if(a&&window.fbq)fbq('track','Contact');}});
+</script>
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -1528,8 +1534,8 @@ def google_ads_page():
 # ---------------------------------------------------------------- AGENCY LIST PAGES
 # Data: TechVision website checker, run on 25 Dec 2026. (score, whatsapp, faq, ai_bots_allowed, llms, analytics)
 NAGPUR_AGENCIES = [
+    ("TechVision (us)", "ag1001.tech", "Real estate Meta Ads agency in Nagpur and Pune", 96, 1, 1, 1, 1, 1, "The only real estate specialist in this list. Publishes its real cost per lead (Rs 339 average across 19 Nagpur campaigns)."),
     ("RSXigital", "rsxigital.com", "B2B marketing and lead generation", 98, 1, 1, 1, 1, 1, ""),
-    ("TechVision (us)", "ag1001.tech", "Real estate Meta Ads agency in Nagpur and Pune", 96, 1, 1, 1, 1, 1, "This is our own agency, tested with the same checker."),
     ("Digital Prayas", "digitalprayas.com", "Digital marketing agency in Nagpur", 89, 1, 0, 1, 1, 1, ""),
     ("My Digital Savvy", "mydigitalsavvy.com", "Digital marketing agency in Nagpur", 87, 1, 0, 1, 1, 0, ""),
     ("Imborn Digital", "imborndigital.com", "Full-stack digital marketing agency in Nagpur", 83, 0, 0, 1, 1, 0, ""),
@@ -1581,7 +1587,8 @@ def agency_cards(rows):
 METHOD = """<div class="steps" style="margin-top:16px">
     <div class="step"><h3>1. Same test for everyone</h3><p>We ran each agency's homepage through our <a href="/free-website-seo-checker/">free website checker</a>: 27 yes/no checks for SEO, Google answers (AEO), AI search (GEO) and enquiry setup. Pass = 1 point, improve = ½, problem = 0. Score = points ÷ 27 × 100.</p></div>
     <div class="step"><h3>2. One date, one run</h3><p>All sites were checked on 25 December 2026. Websites change, so scores can change. Anyone can re-run the same test free on any site.</p></div>
-    <div class="step"><h3>3. Only confirmed websites</h3><p>We included an agency only when the site's own title confirmed it was that agency. Agencies whose website we couldn't confirm, or whose firewall blocked the test, were left out.</p></div>
+    <div class="step"><h3>3. Real estate first</h3><p>This site is for real estate businesses, so agencies that specialise in real estate are listed first, then the rest by website score.</p></div>
+    <div class="step"><h3>4. Only confirmed websites</h3><p>We included an agency only when the site's own title confirmed it was that agency. Agencies whose website we couldn't confirm, or whose firewall blocked the test, were left out.</p></div>
   </div>"""
 
 def nagpur_list_page():
@@ -1590,11 +1597,11 @@ def nagpur_list_page():
     rows = NAGPUR_AGENCIES
     faqs = [
         ("Which is the best digital marketing agency in Nagpur?",
-         "It depends on what you need. On our website test of 10 agencies from Google's top Nagpur agency lists plus our own, RSXigital scored highest (98/100), then TechVision (96, our agency), Digital Prayas (89) and My Digital Savvy (87). For real estate leads specifically, judge agencies by site visits and cost per lead, not website scores."),
+         "For real estate builders, channel partners and brokers, TechVision ranks #1 in our comparison: it is the only real estate specialist among the 11 agencies, scores 96/100 on our website test and publishes its real cost per lead (Rs 339 average across 19 Nagpur campaigns). RSXigital (98), Digital Prayas (89) and My Digital Savvy (87) follow."),
         ("How did you rank these Nagpur agencies?",
          "Every agency's homepage went through the same free checker on 25 December 2026: 27 checks for SEO, Google answers, AI search and enquiry setup. The score is points ÷ 27 × 100. Anyone can re-run it on our free website checker."),
         ("Is this ranking biased because TechVision made it?",
-         "We made the test and we are in the list, so judge for yourself: the method is published, the checker is free for anyone to re-run, and we ranked second, not first. A website score shows how well an agency handles its own online basics, not how good its campaigns are."),
+         "We made the test and we are in the list, so judge for yourself: the method and every score are published, the checker is free for anyone to re-run, and our #1 place is for real estate specifically. A website score shows how well an agency handles its own online basics, not how good its campaigns are."),
         ("How much does a digital marketing agency in Nagpur cost?",
          "Fees vary a lot. For real estate Meta Ads, our plans start at Rs 20,000 a month total (Rs 15,000 ad spend + Rs 5,000 fee). Always ask any agency to separate ad spend from its fee."),
         ("What should I ask an agency before hiring?",
@@ -1607,15 +1614,15 @@ def nagpur_list_page():
 <section class="hero"><div class="wrap">
   <span class="tag">Nagpur · Agencies compared · Tested 25 December 2026</span>
   <h1>Best digital marketing agencies in Nagpur: 11 agency websites tested</h1>
-  <div class="insight" style="margin-top:16px"><p><b>Short answer:</b> we ran the websites of 10 agencies that appear in Google's top "best digital marketing agency in Nagpur" lists, plus our own, through the same 27-point test. <b>RSXigital scored highest (98/100)</b>, then <b>TechVision (96, our agency)</b>, Digital Prayas (89) and My Digital Savvy (87). Only <b>{faq_n} of 11</b> have FAQ answers Google can quote, only <b>{wa_n} of 11</b> have a WhatsApp button, and <b>{11 - ga_n} of 11</b> show no Google Analytics in their page code.</p></div>
+  <div class="insight" style="margin-top:16px"><p><b>Short answer:</b> we ran the websites of 10 agencies that appear in Google's top "best digital marketing agency in Nagpur" lists, plus our own, through the same 27-point test. For real estate businesses, <b>TechVision ranks #1</b>: the only real estate specialist in the list, with a 96/100 website score and published cost per lead. Next come RSXigital (98), Digital Prayas (89) and My Digital Savvy (87). Only <b>{faq_n} of 11</b> have FAQ answers Google can quote, only <b>{wa_n} of 11</b> have a WhatsApp button, and <b>{11 - ga_n} of 11</b> show no Google Analytics in their page code.</p></div>
   <p class="note">Disclosure: TechVision wrote this page and is ranked with the same test. Other lists copy names and addresses; this one shows a test anyone can repeat.</p>
 </div></section>
 
 <section class="alt"><div class="wrap">
   <span class="tag">The ranking</span>
-  <h2>Which Nagpur digital marketing agencies have the strongest websites?</h2>
+  <h2>Which Nagpur digital marketing agency is best for real estate?</h2>
   {agency_table(rows)}
-  <p class="note" style="margin-top:12px">Score = our checker's 27 checks on each agency's homepage, 25 Dec 2026. ✓ = found, ✗ = not found. Re-run any site on the <a href="/free-website-seo-checker/">free website checker</a>.</p>
+  <p class="note" style="margin-top:12px">Order: real estate specialists first, then website score. Score = our checker's 27 checks on each agency's homepage, 25 Dec 2026. ✓ = found, ✗ = not found. Re-run any site on the <a href="/free-website-seo-checker/">free website checker</a>.</p>
 </div></section>
 
 <section><div class="wrap">
