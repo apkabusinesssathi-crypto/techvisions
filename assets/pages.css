@@ -382,3 +382,28 @@ html[data-theme="dark"] .chk-box.sol .chk-box-k{color:#93C5FD}html[data-theme="d
 .chk-ring.part{--c:var(--surface2)}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Readability pass: button contrast, small labels, comfortable taps */
+.btn-primary,.head-cta,.plan.star a,.plan .badge,.calc .seg button[aria-pressed=true],.step:before{background:#D63F0B}
+.plan.star a,.calc .seg button[aria-pressed=true]{border-color:#D63F0B}
+.btn-primary:hover,.head-cta:hover,.plan.star a:hover{background:#BE3506}
+.mbar .w{background:#0F7F43}
+.tag,.logo-band p{font-size:.8rem}
+.plan .badge{font-size:.78rem}
+.logo{display:inline-flex;align-items:center;min-height:44px}
+.logo-tile{height:92px}.logo-tile span{font-size:.75rem;color:#4A5468;white-space:normal;overflow:visible;line-height:1.2}.logo-tile img{max-height:42px}
+summary{padding:9px 0;margin:-9px 0}
+.cta-band{background:linear-gradient(120deg,#CB3A08,#A32C03)}.cta-band p{color:#fff}.crumbs a{min-width:44px}
+summary{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}summary:after{float:none;flex:none}
+@media (max-width:640px){
+  table.data.stack.rank-table tbody{counter-reset:r}
+  table.data.stack.rank-table tr{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;padding:16px 14px;counter-increment:r}
+  table.data.stack.rank-table td{padding:4px 0;width:auto;font-size:.93rem}
+  table.data.stack.rank-table td:first-child{display:none}
+  table.data.stack.rank-table td:nth-child(2){grid-column:1/-1;position:relative;padding-left:46px;min-height:42px}
+  table.data.stack.rank-table td:nth-child(2)::before{content:counter(r);position:absolute;left:0;top:4px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);color:var(--text);font-weight:800}
+  table.data.stack.rank-table td:nth-child(2) b{font-size:1.06rem;color:var(--text)}
+  table.data.stack.rank-table tr.us-row{background:rgba(255,92,40,.09)}
+  table.data.stack.rank-table tr.us-row td{background:none}
+  table.data.stack.rank-table tr.us-row td:nth-child(2)::before{background:#D63F0B;color:#fff}
+}
