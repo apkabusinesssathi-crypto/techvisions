@@ -97,6 +97,14 @@ function check(id, group, label, status, found, fix) { return { id, group, label
 
 function realText(p) { return p.ok && /text\/(plain|markdown)/i.test(p.type) && !/<html|<body|<!doctype/i.test(p.text) && !BOT_RE.test(p.text.slice(0, 3000)); }
 
+const PARKED_RE = /parked free|domain (?:name )?(?:is |may be )?for sale|get this domain|buy this domain|make an offer on this domain|sedoparking|parkingcrew|bodis\.com|afternic|domain parking|this domain has expired|courtesy of godaddy/i;
+
+function isParked(p) {
+  try { if (/^\/lander\/?$/i.test(new URL(p.url).pathname)) return true; } catch (e) {}
+  const h = (p.text || "").slice(0, 30000);
+  return PARKED_RE.test(h) || /location(?:\.href)?\s*=\s*["'][^"']*\/lander|wsimg\.com\/parking|parking-lander|["']\/lander["']/i.test(h);
+}
+
 function isBlocked(p) { return [401, 403, 429, 503].includes(p.status); }
 
 const BOT_RE = /captcha|robot check|not a robot|automated access|verify you are human|are you a human|unusual traffic|access denied|just a moment|checking your browser|enable javascript and cookies|attention required/i;
@@ -150,6 +158,7 @@ function summarise(url, c, extra) {
 
 async function analyse(u) {
   const page = await fetchPage(u);
+  if (page.ok && isParked(page)) return { parked: true, error: "This domain has no website. It is a parked or for-sale domain page, so there is nothing to check." };
   if (isBlocked(page)) return partialReport(u, page.status);
   if (page.ok && looksLikeBotWall(page.text)) return partialReport(u, "robot-check page");
   if (!page.ok || !/html/i.test(page.type)) {
@@ -244,7 +253,7 @@ export default {
     const target = normalise(url.searchParams.get("url"));
     if (!target) return json({ error: "Please enter a valid public website address, like example.com" }, 400, origin);
 
-    const cacheKey = new Request("https://cache.techvision/v3/check?u=" + encodeURIComponent(target.toString()));
+    const cacheKey = new Request("https://cache.techvision/v4/check?u=" + encodeURIComponent(target.toString()));
     const cache = caches.default;
     const hit = await cache.match(cacheKey);
     if (hit) { const body = await hit.text(); return new Response(body, { headers: { "Content-Type": "application/json; charset=utf-8", "X-Cache": "HIT", ...cors(origin) } }); }

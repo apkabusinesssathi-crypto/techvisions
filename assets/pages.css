@@ -14,7 +14,7 @@
 html[data-theme="dark"]{
   --bg:#0A0E17;--bg2:#0E1320;--surface:rgba(255,255,255,.045);--surface2:rgba(255,255,255,.075);
   --border:rgba(255,255,255,.09);--border-strong:rgba(255,255,255,.17);
-  --accent-text:#FF7A4D;--blue:#60A5FA;--text:#EEF0F6;--muted:#98A0B5;--dim:#7A829C;--green:#34D399;
+  --accent-text:#FF7A4D;--blue:#60A5FA;--text:#EEF0F6;--muted:#98A0B5;--dim:#98A2BB;--green:#34D399;
   --nav-bg:rgba(12,16,26,.8);--shadow-sm:0 1px 2px rgba(0,0,0,.4);--shadow-md:0 18px 44px -14px rgba(0,0,0,.65);
   color-scheme:dark;
 }
@@ -120,7 +120,7 @@ details p{margin:10px 0 0}
 .site-foot a{color:var(--muted);text-decoration:none;font-size:.92rem}
 .site-foot a:hover{color:var(--accent-text)}
 .foot-bottom{margin-top:26px;font-size:.82rem;color:var(--dim)}
-.wa-float{position:fixed;right:16px;bottom:16px;z-index:60;background:#25D366;color:#fff;border-radius:99px;padding:13px 18px;font-weight:700;text-decoration:none;box-shadow:0 12px 28px -10px rgba(0,0,0,.4);font-size:.95rem}
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:60;background:#25D366;color:#06281A;border-radius:99px;padding:13px 18px;font-weight:700;text-decoration:none;box-shadow:0 12px 28px -10px rgba(0,0,0,.4);font-size:.95rem}
 @media (max-width:600px){body{font-size:16px}section{padding:40px 0}.cta-band{padding:28px 22px}.step{padding-left:62px}}
 .shots{display:grid;gap:22px;margin-top:22px}
 @media (max-width:600px){.wa-float{padding:11px 15px;font-size:.88rem}main{padding-bottom:30px}}
@@ -262,7 +262,7 @@ html[data-theme="dark"] .chip{background:#141a28}
 
 .faq-q{display:inline;font-size:inherit;font-weight:inherit;line-height:inherit;margin:0;color:inherit;letter-spacing:0}
 .author-box{display:flex;gap:18px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px 22px}
-.author-mark{flex:0 0 56px;height:56px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
+.author-mark{flex:0 0 56px;height:56px;border-radius:50%;background:#C2410C;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
 .author-name{font-weight:700;color:var(--text);margin:0 0 6px}
 .author-box p{margin:0}
 .author-box p+p{margin-top:0}
@@ -378,3 +378,7 @@ html[data-theme="dark"] .chk-box.sol .chk-box-k{color:#93C5FD}html[data-theme="d
 .rank-table .dom{font-size:.82rem;color:var(--dim)}
 .rank-table .sc{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.05rem;color:var(--text)}
 .rank-table tr.us-row td{background:rgba(255,92,40,.07)}
+.chk-verdict.part{color:var(--muted);font-size:1.1rem}
+.chk-ring.part{--c:var(--surface2)}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

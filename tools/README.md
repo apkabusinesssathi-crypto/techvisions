@@ -16,3 +16,7 @@ It rewrites each page's `index.html`. The homepage (`index.html` at the root) is
 - Only ag1001.tech may call it from a browser (CORS). Results are cached for 1 hour per URL.
 - The front end is `assets/checker.js`; it sends GA4 events `site_check`, `site_check_whatsapp`, `site_check_show_all`, `site_check_error`.
 - To change the checks: edit the file, then redeploy it to the same Worker name (Cloudflare dashboard → Workers → techvision-site-checker → Edit code, paste, Deploy).
+
+## Analytics
+
+GA4 is loaded by `assets/pages.js` on every inner page. Do not add the GA4 snippet to the page template as well: it would load twice.
