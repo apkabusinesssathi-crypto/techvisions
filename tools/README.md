@@ -20,3 +20,11 @@ It rewrites each page's `index.html`. The homepage (`index.html` at the root) is
 ## Analytics
 
 GA4 is loaded by `assets/pages.js` on every inner page. Do not add the GA4 snippet to the page template as well: it would load twice.
+
+## Festival surprises
+
+`assets/festive.js` holds the festival calendar (India dates) and loads `assets/festive/<festival>.js` on those days only. Off-season it loads nothing else.
+
+- Preview any time: `https://ag1001.tech/?festive=christmas`
+- Switch everything off: set `ON` to `false` in `assets/festive.js`
+- Christmas runs 24 to 26 December every year
