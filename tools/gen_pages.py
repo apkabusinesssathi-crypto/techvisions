@@ -65,7 +65,7 @@ def page(path, title, desc, body, schema, current=None, wa_text="Hi TechVision! 
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/pages.css?v=8">
+<link rel="stylesheet" href="/assets/pages.css?v=12">
 <script>try{{if(localStorage.getItem('tv-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}}catch(e){{}}</script>
 <script src="/assets/pages.js?v=4" defer></script>
 <script type="application/ld+json">{ld}</script>

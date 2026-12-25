@@ -1995,6 +1995,52 @@ window.gtag = function(){ dataLayer.push(arguments); };
   @media (min-width: 1201px) {
     .nav-links a { white-space: nowrap; padding-left: 8px; padding-right: 8px; }
   }
+  /* =====================================================================
+     READABILITY PASS: no tiny text, no pale text, comfortable taps
+     ===================================================================== */
+  .zh-m { display: none; }
+  .pf-front .pf-tag { color: #B42318; } html[data-theme="dark"] .pf-front .pf-tag { color: #FCA5A5; }
+  .testi-stars { color: #B45309; } html[data-theme="dark"] .testi-stars { color: #FBBF24; }
+  .testi-avatar { text-shadow: 0 1px 2px rgba(0,0,0,.35); filter: brightness(.82); }
+  .btn-demo { background: linear-gradient(135deg, #067A55, #055E42) !important; color: #fff !important; }
+  .loop-core { background: linear-gradient(135deg, #08805A, #066B49) !important; }
+  .loop-caption b { color: #046B4B; } html[data-theme="dark"] .loop-caption b { color: #6EE7B7; }
+  .pl-tab em { font-size: .72rem; letter-spacing: .04em; background: linear-gradient(135deg, #D63F0B, #C23605); }
+  .btn-primary, .nav-cta, .form-submit { background: linear-gradient(135deg, #D63F0B 0%, #C23605 100%); }
+  .btn-primary:hover, .nav-cta:hover, .form-submit:hover { background: linear-gradient(135deg, #C93C0A 0%, #AE2F03 100%); }
+  .mb-wa { background: linear-gradient(135deg, #12833F, #0B6A33) !important; }
+  .theme-switch { position: relative; } .theme-switch::after { content: ''; position: absolute; inset: -7px -4px; }
+  .road-funnel-label, .section-tag, .sub-label, .case-section-label, .insight-label, .pt-lead, .pl-tag, .fq-glance dt, .loop-badge, .pf-tag { font-size: .78rem; }
+  .rn-stage, .rn-tag, .rn-highlight, .pl-proof > span, .pl-tot small, .pl-eq small, .zoom-hint, .ss-stat-lbl, .kpi-label, .creative-result-pill, .creative-cap, .lk-ring-c span, .loop-node .tt, .loop-core .lb, .es-note, .es-preset small, .ft-badge { font-size: .77rem; }
+  .rn-title { font-size: .98rem; } .rn-desc { font-size: .85rem; }
+  .rn-tag { color: color-mix(in srgb, var(--c, #FF5C28) 60%, #111827) !important; } .rn-highlight { color: color-mix(in srgb, var(--c, #FF5C28) 60%, #111827) !important; }
+  .rn-card-finish .rn-title, .rn-card-finish .rn-stage { color: #9A4B00 !important; }
+  .rn-highlight { background: color-mix(in srgb, var(--c, #FF5C28) 9%, transparent); border-color: color-mix(in srgb, var(--c, #FF5C28) 35%, transparent); }
+  .creative-result-pill, .loop-badge { color: #046B4B; }
+  .lc-card.bad .lc-title { color: #C62828; } .lc-card.good .lc-title { color: #046B4B; }
+  html[data-theme="dark"] .rn-tag, html[data-theme="dark"] .rn-highlight { color: color-mix(in srgb, var(--c, #FF5C28) 62%, #fff) !important; }
+  html[data-theme="dark"] .rn-card-finish .rn-title, html[data-theme="dark"] .rn-card-finish .rn-stage { color: #FBBF24 !important; }
+  html[data-theme="dark"] .creative-result-pill, html[data-theme="dark"] .loop-badge, html[data-theme="dark"] .lc-card.good .lc-title { color: #6EE7B7; }
+  html[data-theme="dark"] .lc-card.bad .lc-title { color: #FCA5A5; }
+  html { --c-blue: #1D4ED8; --c-green: #046B4B; --c-gold: #92400E; }
+  html[data-theme="dark"] { --dim: #98A2BB; --c-blue: #93C5FD; --c-green: #6EE7B7; --c-gold: #FCD34D; }
+  @media (max-width: 768px) {
+    .zh-d { display: none; } .zh-m { display: inline; }
+    .rn-title { font-size: 1.02rem; } .rn-desc { font-size: .9rem; line-height: 1.55; }
+    /* Ads Manager screenshots: big enough to read, swipe sideways */
+    .screenshot-img-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+    .screenshot-img-wrap img { width: 1100px; max-width: none; height: auto; }
+    .screenshot-card:hover .screenshot-img-wrap img { transform: none; }
+    .lb-wide { width: 100vw; align-items: flex-start !important; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .lb-wide .lightbox-img { width: 1300px; max-width: none; max-height: none; border-radius: 0; }
+    .lb-wide .lightbox-caption, .lb-wide .lightbox-sub { position: sticky; left: 0; width: 100vw; padding: 0 16px; }
+    /* one picture, or the last odd one, uses the full width */
+    .creative-card:only-child, .creative-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    /* five plans in two rows, so names and prices are readable */
+    .pl-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+    .pl-tab { grid-column: span 2; padding: 12px 4px; } .pl-tab:nth-child(n+4) { grid-column: span 3; }
+    .pl-tab b { font-size: .92rem; } .pl-tab small { font-size: .82rem; }
+  }
 </style>
 </head>
 <body>
@@ -2407,7 +2453,7 @@ fill="#fff"/><path fill="#34a853" d="m90 341a192 192 0 00296 59v-48h-62c-53 35-1
 
   <!-- CAMPAIGN SCREENSHOTS -->
   <div style="margin-top:72px;">
-    <div style="font-family:'Inter',sans-serif;font-size:0.7rem;letter-spacing:0.1em;color:var(--dim);text-transform:uppercase;margin-bottom:8px;">Live Campaign Proof</div>
+    <div style="font-family:'Inter',sans-serif;font-size:.78rem;letter-spacing:0.1em;color:var(--dim);text-transform:uppercase;margin-bottom:8px;">Live Campaign Proof</div>
     <h2 class="section-title" style="font-size:clamp(1.2rem,2.5vw,1.8rem);margin-bottom:8px;">Real Meta Ads Manager Screenshots</h2>
     <p style="color:var(--muted);font-size:0.9rem;margin-bottom:40px;max-width:560px;">Actual campaign data — no mockups, no stock images. These are real Ads Manager results from client campaigns we ran.</p>
 
@@ -2426,10 +2472,10 @@ fill="#fff"/><path fill="#34a853" d="m90 341a192 192 0 00296 59v-48h-62c-53 35-1
           </div>
           <div class="ss-badge">₹6,925 Spent</div>
         </div>
-        <div class="screenshot-img-wrap">
+        <div class="screenshot-img-wrap" tabindex="0" role="region" aria-label="Ads Manager screenshot">
           <img src="t2.webp" alt="Tejas Infra Tech - Vista Flat Campaign Meta Ads Manager" loading="lazy" onclick="openLightbox(0)" />
         </div>
-        <div class="zoom-hint">Click image to zoom &amp; view full detail</div>
+        <div class="zoom-hint"><span class="zh-d">Click image to zoom &amp; view full detail</span><span class="zh-m">Swipe sideways to read, or tap to open</span></div>
         <div class="screenshot-stats">
           <div class="ss-stat"><div class="ss-stat-val">197</div><div class="ss-stat-lbl">Leads</div></div>
           <div class="ss-stat"><div class="ss-stat-val">₹35</div><div class="ss-stat-lbl">Avg CPL</div></div>
@@ -2450,10 +2496,10 @@ fill="#fff"/><path fill="#34a853" d="m90 341a192 192 0 00296 59v-48h-62c-53 35-1
           </div>
           <div class="ss-badge">₹9,531 Spent</div>
         </div>
-        <div class="screenshot-img-wrap">
+        <div class="screenshot-img-wrap" tabindex="0" role="region" aria-label="Ads Manager screenshot">
           <img src="t3.webp" alt="Tejas Infra Tech - New Leads Campaign Meta Ads Manager" loading="lazy" onclick="openLightbox(1)" />
         </div>
-        <div class="zoom-hint">Click image to zoom &amp; view full detail</div>
+        <div class="zoom-hint"><span class="zh-d">Click image to zoom &amp; view full detail</span><span class="zh-m">Swipe sideways to read, or tap to open</span></div>
         <div class="screenshot-stats">
           <div class="ss-stat"><div class="ss-stat-val">87</div><div class="ss-stat-lbl">Leads</div></div>
           <div class="ss-stat"><div class="ss-stat-val">₹109</div><div class="ss-stat-lbl">Avg CPL</div></div>
@@ -2472,15 +2518,15 @@ fill="#fff"/><path fill="#34a853" d="m90 341a192 192 0 00296 59v-48h-62c-53 35-1
               <div style="font-size:0.75rem;color:var(--dim);">Lead Generation Campaign</div>
             </div>
           </div>
-          <div class="ss-badge" style="background:rgba(59,130,246,0.12);border-color:rgba(59,130,246,0.3);color:#3B82F6;">₹3,022 Spent</div>
+          <div class="ss-badge" style="background:rgba(59,130,246,0.12);border-color:rgba(59,130,246,0.3);color:var(--c-blue);">₹3,022 Spent</div>
         </div>
-        <div class="screenshot-img-wrap">
+        <div class="screenshot-img-wrap" tabindex="0" role="region" aria-label="Ads Manager screenshot">
           <img src="t4.webp" alt="Star Developer Campaign Meta Ads Manager" loading="lazy" onclick="openLightbox(2)" />
         </div>
-        <div class="zoom-hint">Click image to zoom &amp; view full detail</div>
+        <div class="zoom-hint"><span class="zh-d">Click image to zoom &amp; view full detail</span><span class="zh-m">Swipe sideways to read, or tap to open</span></div>
         <div class="screenshot-stats">
           <div class="ss-stat"><div class="ss-stat-val">20</div><div class="ss-stat-lbl">Leads</div></div>
-          <div class="ss-stat"><div class="ss-stat-val" style="color:#3B82F6;">₹151</div><div class="ss-stat-lbl">Avg CPL</div></div>
+          <div class="ss-stat"><div class="ss-stat-val" style="color:var(--c-blue);">₹151</div><div class="ss-stat-lbl">Avg CPL</div></div>
           <div class="ss-stat"><div class="ss-stat-val">11,062</div><div class="ss-stat-lbl">Impressions</div></div>
           <div class="ss-stat"><div class="ss-stat-val">2.13%</div><div class="ss-stat-lbl">CTR</div></div>
         </div>
@@ -2496,15 +2542,15 @@ fill="#fff"/><path fill="#34a853" d="m90 341a192 192 0 00296 59v-48h-62c-53 35-1
               <div style="font-size:0.75rem;color:var(--dim);">Video + Retargeting Campaign</div>
             </div>
           </div>
-          <div class="ss-badge" style="background:rgba(16,185,129,0.12);border-color:rgba(16,185,129,0.3);color:#10B981;">₹13,235 Spent</div>
+          <div class="ss-badge" style="background:rgba(16,185,129,0.12);border-color:rgba(16,185,129,0.3);color:var(--c-green);">₹13,235 Spent</div>
         </div>
-        <div class="screenshot-img-wrap">
+        <div class="screenshot-img-wrap" tabindex="0" role="region" aria-label="Ads Manager screenshot">
           <img src="t5.webp" alt="Mauli Infra campaign in Meta Ads Manager" loading="lazy" onclick="openLightbox(3)" />
         </div>
-        <div class="zoom-hint">Click image to zoom &amp; view full detail</div>
+        <div class="zoom-hint"><span class="zh-d">Click image to zoom &amp; view full detail</span><span class="zh-m">Swipe sideways to read, or tap to open</span></div>
         <div class="screenshot-stats">
           <div class="ss-stat"><div class="ss-stat-val">52</div><div class="ss-stat-lbl">Leads</div></div>
-          <div class="ss-stat"><div class="ss-stat-val" style="color:#10B981;">₹254</div><div class="ss-stat-lbl">Avg CPL</div></div>
+          <div class="ss-stat"><div class="ss-stat-val" style="color:var(--c-green);">₹254</div><div class="ss-stat-lbl">Avg CPL</div></div>
           <div class="ss-stat"><div class="ss-stat-val">2,57,035</div><div class="ss-stat-lbl">Impressions</div></div>
           <div class="ss-stat"><div class="ss-stat-val">4 Camps</div><div class="ss-stat-lbl">Active</div></div>
         </div>
@@ -2520,15 +2566,15 @@ fill="#fff"/><path fill="#34a853" d="m90 341a192 192 0 00296 59v-48h-62c-53 35-1
               <div style="font-size:0.75rem;color:var(--dim);">Booking Target + Retargeting Campaign</div>
             </div>
           </div>
-          <div class="ss-badge" style="background:rgba(245,158,11,0.12);border-color:rgba(245,158,11,0.3);color:#F59E0B;">₹6,355 Spent</div>
+          <div class="ss-badge" style="background:rgba(245,158,11,0.12);border-color:rgba(245,158,11,0.3);color:var(--c-gold);">₹6,355 Spent</div>
         </div>
-        <div class="screenshot-img-wrap">
+        <div class="screenshot-img-wrap" tabindex="0" role="region" aria-label="Ads Manager screenshot">
           <img src="t7.webp" alt="Shree Mangalmurti Buildcon Campaign Meta Ads Manager" loading="lazy" onclick="openLightbox(4)" />
         </div>
-        <div class="zoom-hint">Click image to zoom &amp; view full detail</div>
+        <div class="zoom-hint"><span class="zh-d">Click image to zoom &amp; view full detail</span><span class="zh-m">Swipe sideways to read, or tap to open</span></div>
         <div class="screenshot-stats">
           <div class="ss-stat"><div class="ss-stat-val">51</div><div class="ss-stat-lbl">Total Leads</div></div>
-          <div class="ss-stat"><div class="ss-stat-val" style="color:#F59E0B;">₹124</div><div class="ss-stat-lbl">Avg CPL</div></div>
+          <div class="ss-stat"><div class="ss-stat-val" style="color:var(--c-gold);">₹124</div><div class="ss-stat-lbl">Avg CPL</div></div>
           <div class="ss-stat"><div class="ss-stat-val">49,804</div><div class="ss-stat-lbl">Impressions</div></div>
           <div class="ss-stat"><div class="ss-stat-val">3</div><div class="ss-stat-lbl">Active Campaigns</div></div>
         </div>
@@ -3751,11 +3797,12 @@ fill="#fff"/><path fill="#34a853" d="m90 341a192 192 0 00296 59v-48h-62c-53 35-1
     setTimeout(() => {
       img.src = d.src;
       img.alt = d.caption;
+      img.onload = () => img.parentNode.classList.toggle('lb-wide', img.naturalWidth / img.naturalHeight > 2.2);
       img.style.opacity = '1';
     }, 160);
     document.getElementById('lightboxCaption').textContent = d.caption;
     document.getElementById('lightboxSub').textContent = d.sub;
-    document.getElementById('lightboxCounter').textContent = (lbCurrent + 1) + ' / ' + lbImages.length + ' — Press ← → to navigate · ESC to close';
+    document.getElementById('lightboxCounter').textContent = (lbCurrent + 1) + ' / ' + lbImages.length + (matchMedia('(hover: none)').matches ? '' : ' — Press ← → to navigate · ESC to close');
   }
   document.addEventListener('keydown', (e) => {
     const lb = document.getElementById('lightbox');
