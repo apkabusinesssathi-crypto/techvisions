@@ -95,12 +95,58 @@ function robotsBlocks(robots, agent) {
 
 function check(id, group, label, status, found, fix) { return { id, group, label, status, found, fix }; }
 
-async function analyse(u) {
-  let page = await get(u.toString());
-  if ([403, 429, 503].includes(page.status)) { await new Promise((r) => setTimeout(r, 1500)); page = await get(u.toString()); }
-  if ([401, 403, 429, 503].includes(page.status)) {
-    return { blocked: true, status: page.status, error: "This website blocked our checker (it answered " + page.status + "). Big sites like Google and Amazon, and some sites behind strict firewalls, refuse automated tools. It does not mean the site is broken." };
+function isBlocked(p) { return [401, 403, 429, 503].includes(p.status); }
+
+function looksLikeBotWall(html) {
+  const t = strip(html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " "));
+  const words = t ? t.split(" ").length : 0;
+  if (words > 400) return false;
+  return /captcha|robot check|not a robot|automated access|verify you are human|are you a human|unusual traffic|access denied|just a moment|checking your browser|enable javascript and cookies|attention required/i.test(t) || (words < 40 && !/<title[^>]*>[^<]{3,}/i.test(html));
+}
+
+async function fetchPage(u) {
+  const tries = [u.toString()];
+  const bust = new URL(u.toString()); bust.searchParams.set("_tv", String(Date.now() % 100000)); tries.push(bust.toString());
+  const alt = new URL(u.toString()); alt.hostname = alt.hostname.startsWith("www.") ? alt.hostname.slice(4) : "www." + alt.hostname; tries.push(alt.toString());
+  let page;
+  for (let i = 0; i < tries.length; i++) {
+    page = await get(tries[i]);
+    if (!isBlocked(page) && page.status !== 0) return page;
+    if (page.status === 0 && i >= 1) break;
+    await new Promise((r) => setTimeout(r, 900));
   }
+  return page;
+}
+
+async function partialReport(u, status) {
+  const origin = u.origin;
+  const [robots, llms, sitemap] = await Promise.all([get(origin + "/robots.txt", 6000), get(origin + "/llms.txt", 6000), get(origin + "/sitemap.xml", 6000)]);
+  const robotsTxt = robots.ok && /text\/plain/i.test(robots.type) ? robots.text : "";
+  const sitemapInRobots = /sitemap:\s*\S+/i.test(robotsTxt);
+  const blocked = AI_BOTS.filter((b) => robotsBlocks(robotsTxt, b));
+  const c = [];
+  c.push(check("https", "Basics", "Secure connection (HTTPS)", u.protocol === "https:" ? "pass" : "fail", u.protocol === "https:" ? "Yes" : "No — site loads over http", "Install an SSL certificate so the site opens on https://. Browsers mark http sites 'Not secure', and Google ranks them lower."));
+  c.push(check("sitemap", "SEO", "Sitemap", (sitemap.ok && /<urlset|<sitemapindex/i.test(sitemap.text)) || sitemapInRobots ? "pass" : "fail", sitemap.ok ? "Found" : sitemapInRobots ? "Listed in robots.txt" : "Not found at /sitemap.xml", "Create a sitemap.xml listing all pages and submit it in Google Search Console."));
+  c.push(check("robots", "SEO", "robots.txt file", robotsTxt ? "pass" : "warn", robotsTxt ? "Found" : "Not found", "Add a robots.txt that allows search engines and points to your sitemap."));
+  c.push(check("aibots", "GEO (AI tools)", "AI tools allowed to read the site", blocked.length === 0 ? "pass" : blocked.length < 3 ? "warn" : "fail", blocked.length ? ("Blocked: " + blocked.join(", ")) : "ChatGPT, Claude, Perplexity and Gemini crawlers allowed", "Allow AI crawlers in robots.txt so ChatGPT, Claude, Perplexity and Gemini can read and recommend you."));
+  c.push(check("llms", "GEO (AI tools)", "llms.txt (summary for AI tools)", llms.ok && llms.text.trim().length > 50 && !/<html/i.test(llms.text) ? "pass" : "fail", llms.ok && !/<html/i.test(llms.text) ? "Found" : "Not found", "Add an llms.txt file: a plain summary of who you are, what you offer and your key pages, written for AI tools."));
+  c.push(check("firewall", "Basics", "Readable by tools and crawlers", "warn", "The page refused our checker (" + (typeof status === "number" ? "status " + status : status) + ")", "Make sure your firewall or bot protection still lets Google, Bing and AI crawlers in. Over-strict protection can hide a site from search and AI tools."));
+  return summarise(u.toString(), c, { partial: true, blockedStatus: status });
+}
+
+function summarise(url, c, extra) {
+  const w = { pass: 1, warn: 0.5, fail: 0 };
+  const groups = {};
+  for (const x of c) { (groups[x.group] = groups[x.group] || []).push(x); }
+  const groupScores = Object.fromEntries(Object.entries(groups).map(([g, xs]) => [g, Math.round(100 * xs.reduce((s, x) => s + w[x.status], 0) / xs.length)]));
+  const score = Math.round(100 * c.reduce((s, x) => s + w[x.status], 0) / c.length);
+  return Object.assign({ url, checkedAt: new Date().toISOString(), score, groupScores, checks: c, counts: { pass: c.filter((x) => x.status === "pass").length, warn: c.filter((x) => x.status === "warn").length, fail: c.filter((x) => x.status === "fail").length } }, extra || {});
+}
+
+async function analyse(u) {
+  const page = await fetchPage(u);
+  if (isBlocked(page)) return partialReport(u, page.status);
+  if (page.ok && looksLikeBotWall(page.text)) return partialReport(u, "robot-check page");
   if (!page.ok || !/html/i.test(page.type)) {
     return { error: page.status ? ("The website answered with status " + (page.status) + (page.type && !/html/i.test(page.type) ? " (not a web page)" : "") + ".") : ("Could not reach the website (" + (page.error || "no response") + ")."), status: page.status };
   }
@@ -179,12 +225,8 @@ async function analyse(u) {
   c.push(check("ga", "Getting enquiries", "Visitor tracking (Google Analytics)", ga ? "pass" : "fail", ga ? "Yes" : "Not found", "Install Google Analytics so you know how many people visit and which pages bring enquiries."));
   c.push(check("pixel", "Getting enquiries", "Meta Pixel (for Facebook/Instagram ads)", pixel ? "pass" : "warn", pixel ? "Yes" : "Not found", "Install the Meta Pixel so Facebook and Instagram ads can retarget visitors and find similar buyers."));
 
-  const w = { pass: 1, warn: 0.5, fail: 0 };
-  const groups = {};
-  for (const x of c) { (groups[x.group] = groups[x.group] || []).push(x); }
-  const groupScores = Object.fromEntries(Object.entries(groups).map(([g, xs]) => [g, Math.round(100 * xs.reduce((s, x) => s + w[x.status], 0) / xs.length)]));
-  const score = Math.round(100 * c.reduce((s, x) => s + w[x.status], 0) / c.length);
-  return { url: final.toString(), checkedAt: new Date().toISOString(), score, groupScores, checks: c, counts: { pass: c.filter((x) => x.status === "pass").length, warn: c.filter((x) => x.status === "warn").length, fail: c.filter((x) => x.status === "fail").length } };
+  const fu = new URL(final.toString()); fu.searchParams.delete("_tv");
+  return summarise(fu.toString(), c);
 }
 
 export default {
@@ -197,7 +239,7 @@ export default {
     const target = normalise(url.searchParams.get("url"));
     if (!target) return json({ error: "Please enter a valid public website address, like example.com" }, 400, origin);
 
-    const cacheKey = new Request("https://cache.techvision/check?u=" + encodeURIComponent(target.toString()));
+    const cacheKey = new Request("https://cache.techvision/v2/check?u=" + encodeURIComponent(target.toString()));
     const cache = caches.default;
     const hit = await cache.match(cacheKey);
     if (hit) { const body = await hit.text(); return new Response(body, { headers: { "Content-Type": "application/json; charset=utf-8", "X-Cache": "HIT", ...cors(origin) } }); }
@@ -205,7 +247,7 @@ export default {
     let report;
     try { report = await analyse(target); } catch (e) { report = { error: "Something went wrong while checking this website. Please try again." }; }
     const status = report.error ? 422 : 200;
-    const res = json(report, status, origin, { "Cache-Control": "public, max-age=3600" });
+    const res = json(report, status, origin, { "Cache-Control": status === 200 ? "public, max-age=900" : "no-store" });
     if (status === 200) ctx.waitUntil(cache.put(cacheKey, res.clone()));
     return res;
   },

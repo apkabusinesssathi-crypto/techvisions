@@ -69,7 +69,7 @@ window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arg
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/pages.css?v=5">
+<link rel="stylesheet" href="/assets/pages.css?v=6">
 <script>try{{if(localStorage.getItem('tv-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}}catch(e){{}}</script>
 <script src="/assets/pages.js?v=4" defer></script>
 <script type="application/ld+json">{ld}</script>
@@ -1399,7 +1399,7 @@ def checker_page():
 </div></section>
 
 {cta("Want us to fix your website?", "Send your website on WhatsApp. We reply with the three fixes that will bring the most enquiries, free.", wa_text, "Get my free fixes")}
-<script src="/assets/checker.js?v=3" defer></script>
+<script src="/assets/checker.js?v=5" defer></script>
 """
     schema = {"_crumbs": [("Home", "/"), ("Free website checker", path)],
               "graph": [{"@type": "WebApplication", "name": "Free website SEO, AEO and GEO checker",
@@ -1509,7 +1509,7 @@ def google_ads_page():
 </div></section>
 
 {cta("Planning Google Ads for your project?", "Send your project, location and budget on WhatsApp. We check your landing page and share keyword volumes and click costs before you spend anything.", wa_text, "Check my project")}
-<script src="/assets/checker.js?v=3" defer></script>
+<script src="/assets/checker.js?v=5" defer></script>
 """
     schema = {"_crumbs": [("Home", "/"), ("Google Ads for real estate", path)],
               "graph": [{"@type": "Service", "name": "Google Ads for real estate", "serviceType": "Google Ads management for real estate",
