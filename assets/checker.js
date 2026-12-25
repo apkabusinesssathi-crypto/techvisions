@@ -138,7 +138,11 @@
         .then(function (data) {
           if (data.error) {
             box.innerHTML = '';
-            box.appendChild(el('p', 'chk-error', data.error + ' Check the address and try again, or send it to us on WhatsApp and we will check it by hand.'));
+            box.appendChild(el('p', 'chk-error', data.blocked ? data.error + ' Try your own website or a competitor\'s, or send this one to us and we will check it by hand.' : data.error + ' Check the address and try again, or send it to us on WhatsApp and we will check it by hand.'));
+            var eb = el('a', 'btn btn-ghost', 'Check it by hand on WhatsApp');
+            eb.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi TechVision! Your free checker could not read ' + url + '. Please check this website for me.');
+            eb.style.marginTop = '12px';
+            box.appendChild(eb);
             track('site_check_error', { page_context: context });
             return;
           }
