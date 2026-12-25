@@ -69,7 +69,7 @@ window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arg
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/pages.css?v=5">
+<link rel="stylesheet" href="/assets/pages.css?v=6">
 <script>try{{if(localStorage.getItem('tv-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}}catch(e){{}}</script>
 <script src="/assets/pages.js?v=4" defer></script>
 <script type="application/ld+json">{ld}</script>
@@ -111,6 +111,8 @@ window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arg
           <li><a href="/real-estate-lead-calculator-nagpur/">Lead calculator</a></li>
           <li><a href="/google-ads-real-estate/">Google Ads for real estate</a></li>
           <li><a href="/free-website-seo-checker/">Free website checker</a></li>
+          <li><a href="/best-digital-marketing-agencies-nagpur/">Nagpur agencies compared</a></li>
+          <li><a href="/real-estate-digital-marketing-agencies-india/">Real estate agencies compared</a></li>
           <li><a href="https://crm.ag1001.tech/">AG1001.CRM</a></li>
           <li><a href="https://calling.ag1001.tech/">AG Calling</a></li>
         </ul>
@@ -1399,7 +1401,7 @@ def checker_page():
 </div></section>
 
 {cta("Want us to fix your website?", "Send your website on WhatsApp. We reply with the three fixes that will bring the most enquiries, free.", wa_text, "Get my free fixes")}
-<script src="/assets/checker.js?v=3" defer></script>
+<script src="/assets/checker.js?v=5" defer></script>
 """
     schema = {"_crumbs": [("Home", "/"), ("Free website checker", path)],
               "graph": [{"@type": "WebApplication", "name": "Free website SEO, AEO and GEO checker",
@@ -1509,7 +1511,7 @@ def google_ads_page():
 </div></section>
 
 {cta("Planning Google Ads for your project?", "Send your project, location and budget on WhatsApp. We check your landing page and share keyword volumes and click costs before you spend anything.", wa_text, "Check my project")}
-<script src="/assets/checker.js?v=3" defer></script>
+<script src="/assets/checker.js?v=5" defer></script>
 """
     schema = {"_crumbs": [("Home", "/"), ("Google Ads for real estate", path)],
               "graph": [{"@type": "Service", "name": "Google Ads for real estate", "serviceType": "Google Ads management for real estate",
@@ -1523,8 +1525,234 @@ def google_ads_page():
                       "Google Search Ads for real estate projects in Nagpur & Pune: keyword research, project landing pages and tracking. Check your landing page free in 10 seconds.",
                       body, schema, current=None, wa_text=wa_text)
 
+# ---------------------------------------------------------------- AGENCY LIST PAGES
+# Data: TechVision website checker, run on 25 Dec 2026. (score, whatsapp, faq, ai_bots_allowed, llms, analytics)
+NAGPUR_AGENCIES = [
+    ("RSXigital", "rsxigital.com", "B2B marketing and lead generation", 98, 1, 1, 1, 1, 1, ""),
+    ("TechVision (us)", "ag1001.tech", "Real estate Meta Ads agency in Nagpur and Pune", 96, 1, 1, 1, 1, 1, "This is our own agency, tested with the same checker."),
+    ("Digital Prayas", "digitalprayas.com", "Digital marketing agency in Nagpur", 89, 1, 0, 1, 1, 1, ""),
+    ("My Digital Savvy", "mydigitalsavvy.com", "Digital marketing agency in Nagpur", 87, 1, 0, 1, 1, 0, ""),
+    ("Imborn Digital", "imborndigital.com", "Full-stack digital marketing agency in Nagpur", 83, 0, 0, 1, 1, 0, ""),
+    ("Tattvam Media", "tattvammedia.com", "B2B branding and digital marketing", 78, 0, 0, 1, 0, 1, ""),
+    ("Big Brancy", "bigbrancy.com", "Digital marketing company in Nagpur, direct-response marketing", 72, 0, 0, 0, 0, 0, "robots.txt blocks GPTBot, ClaudeBot, Google-Extended and CCBot."),
+    ("Digital Akshay", "digitalakshay.com", "Digital marketer", 70, 0, 0, 1, 1, 0, "No description for Google found."),
+    ("Grace AdSpace", "graceadspace.com", "Outdoor advertising: hoardings and billboards", 67, 0, 0, 1, 0, 1, "Homepage has about 260 readable words."),
+    ("Telzon Marketing", "telzonmarketing.in", "AI-powered digital growth agency", 59, 0, 0, 1, 1, 0, "Homepage shows almost no text to crawlers (built to load with JavaScript)."),
+    ("PearlRain Digital", "pearlraindigital.com", "Digital growth partner", 57, 0, 0, 1, 0, 0, "No business schema found."),
+]
+RE_AGENCIES = [
+    ("TechVision (us)", "ag1001.tech", "Real estate Meta Ads agency in Nagpur and Pune", 96, 1, 1, 1, 1, 1, "Our own agency, tested with the same checker. Publishes its cost per lead (Rs 339 average)."),
+    ("Shootorder", "shootorder.com", "Digital marketing agency in Hyderabad", 89, 1, 1, 0, 1, 1, "robots.txt blocks several AI crawlers."),
+    ("Orange Owl", "orangeowl.marketing", "Digital growth partner", 87, 0, 0, 1, 1, 1, ""),
+    ("Growth Pixel", "growthpixelagency.com", "Healthcare digital marketing agency", 85, 0, 1, 1, 1, 1, "Its homepage title says healthcare, not real estate."),
+    ("Digichefs", "digichefs.com", "Digital marketing agency in Andheri, Mumbai", 81, 0, 0, 1, 1, 1, ""),
+    ("Amura Marketing Technologies", "amuratech.com", "AI-powered growth marketing agency", 81, 0, 1, 1, 1, 1, ""),
+    ("A&B Digital", "abdigital.in", "Digital marketing agency in Mumbai", 76, 0, 0, 1, 0, 0, ""),
+    ("BeyondWalls", "beyondwalls.com", "Property portal: buy and compare projects in Pune and Mumbai", 76, 0, 0, 1, 1, 0, "Listed as an agency, but its homepage is a property-buying portal."),
+    ("Flags Communications", "flagscommunications.com", "Advertising agency in Delhi", 74, 1, 0, 1, 0, 1, "No business schema found."),
+    ("Digital Refresh Networks", "digitalf5.com", "Content-led digital marketing in Mumbai", 72, 0, 0, 1, 0, 1, "No business schema found."),
+    ("Realatte", "realatte.com", "Real estate digital marketing company", 69, 0, 0, 1, 0, 0, ""),
+]
+
+def yn(v):
+    return '<span class="yes" aria-label="Yes">✓</span>' if v else '<span class="no" aria-label="No">✗</span>'
+
+def agency_table(rows):
+    out = []
+    for i, (name, dom, focus, score, wa_, faq, ai, llms, ga, note) in enumerate(rows, 1):
+        us = ' class="us-row"' if dom == "ag1001.tech" else ""
+        nm = f'<b>{esc(name)}</b><br><span class="dom">{esc(dom)}</span>'
+        out.append(f'<tr{us}><td data-label="Rank">{i}</td><td data-label="Agency">{nm}</td><td data-label="Score"><b class="sc">{score}</b>/100</td>'
+                   f'<td data-label="WhatsApp button">{yn(wa_)}</td><td data-label="FAQ answers for Google">{yn(faq)}</td>'
+                   f'<td data-label="AI tools allowed">{yn(ai)}</td><td data-label="llms.txt">{yn(llms)}</td><td data-label="Google Analytics">{yn(ga)}</td></tr>')
+    return f"""<div class="table-wrap" style="margin-top:16px" tabindex="0" role="region" aria-label="Agency website scores"><table class="data stack rank-table">
+    <thead><tr><th>#</th><th>Agency</th><th>Website score</th><th>WhatsApp button</th><th>FAQ answers for Google</th><th>AI tools allowed</th><th>llms.txt</th><th>Google Analytics</th></tr></thead>
+    <tbody>{''.join(out)}</tbody></table></div>"""
+
+def agency_cards(rows):
+    cards = []
+    for i, (name, dom, focus, score, wa_, faq, ai, llms, ga, note) in enumerate(rows, 1):
+        missing = [lbl for v, lbl in [(wa_, "WhatsApp button"), (faq, "FAQ answers Google can quote"), (ai, "AI-crawler access"), (llms, "llms.txt"), (ga, "Google Analytics in the page code")] if not v]
+        miss = ("Missing: " + ", ".join(missing) + ".") if missing else "Passed all five key checks."
+        extra = f" {esc(note)}" if note else ""
+        cards.append(f"""<div class="card"><h3>{i}. {esc(name)} · {score}/100</h3><p><b>How they describe themselves:</b> {esc(focus)} (from their homepage title). <b>Website:</b> {esc(dom)}</p><p>{miss}{extra}</p></div>""")
+    return "\n".join(cards)
+
+METHOD = """<div class="steps" style="margin-top:16px">
+    <div class="step"><h3>1. Same test for everyone</h3><p>We ran each agency's homepage through our <a href="/free-website-seo-checker/">free website checker</a>: 27 yes/no checks for SEO, Google answers (AEO), AI search (GEO) and enquiry setup. Pass = 1 point, improve = ½, problem = 0. Score = points ÷ 27 × 100.</p></div>
+    <div class="step"><h3>2. One date, one run</h3><p>All sites were checked on 25 December 2026. Websites change, so scores can change. Anyone can re-run the same test free on any site.</p></div>
+    <div class="step"><h3>3. Only confirmed websites</h3><p>We included an agency only when the site's own title confirmed it was that agency. Agencies whose website we couldn't confirm, or whose firewall blocked the test, were left out.</p></div>
+  </div>"""
+
+def nagpur_list_page():
+    path = "/best-digital-marketing-agencies-nagpur/"
+    wa_text = "Hi TechVision! I saw your Nagpur agency comparison. My business: ___, city: ___"
+    rows = NAGPUR_AGENCIES
+    faqs = [
+        ("Which is the best digital marketing agency in Nagpur?",
+         "It depends on what you need. On our website test of 10 agencies from Google's top Nagpur agency lists plus our own, RSXigital scored highest (98/100), then TechVision (96, our agency), Digital Prayas (89) and My Digital Savvy (87). For real estate leads specifically, judge agencies by site visits and cost per lead, not website scores."),
+        ("How did you rank these Nagpur agencies?",
+         "Every agency's homepage went through the same free checker on 25 December 2026: 27 checks for SEO, Google answers, AI search and enquiry setup. The score is points ÷ 27 × 100. Anyone can re-run it on our free website checker."),
+        ("Is this ranking biased because TechVision made it?",
+         "We made the test and we are in the list, so judge for yourself: the method is published, the checker is free for anyone to re-run, and we ranked second, not first. A website score shows how well an agency handles its own online basics, not how good its campaigns are."),
+        ("How much does a digital marketing agency in Nagpur cost?",
+         "Fees vary a lot. For real estate Meta Ads, our plans start at Rs 20,000 a month total (Rs 15,000 ad spend + Rs 5,000 fee). Always ask any agency to separate ad spend from its fee."),
+        ("What should I ask an agency before hiring?",
+         "Ask for real campaign numbers from Ads Manager (cost per lead, not just reach), how they measure site visits or sales, who follows up on leads, and what you own if you leave: the ad account, pixel and data."),
+        ("My agency is listed and the score is wrong. What do I do?",
+         "Run your site through our free checker. If it scores differently now, WhatsApp us the result and we will update the table."),
+    ]
+    wa_n = sum(r[4] for r in rows); faq_n = sum(r[5] for r in rows); llms_n = sum(r[7] for r in rows); ga_n = sum(r[8] for r in rows)
+    body = f"""
+<section class="hero"><div class="wrap">
+  <span class="tag">Nagpur · Agencies compared · Tested 25 December 2026</span>
+  <h1>Best digital marketing agencies in Nagpur: 11 agency websites tested</h1>
+  <div class="insight" style="margin-top:16px"><p><b>Short answer:</b> we ran the websites of 10 agencies that appear in Google's top "best digital marketing agency in Nagpur" lists, plus our own, through the same 27-point test. <b>RSXigital scored highest (98/100)</b>, then <b>TechVision (96, our agency)</b>, Digital Prayas (89) and My Digital Savvy (87). Only <b>{faq_n} of 11</b> have FAQ answers Google can quote, only <b>{wa_n} of 11</b> have a WhatsApp button, and <b>{11 - ga_n} of 11</b> show no Google Analytics in their page code.</p></div>
+  <p class="note">Disclosure: TechVision wrote this page and is ranked with the same test. Other lists copy names and addresses; this one shows a test anyone can repeat.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <span class="tag">The ranking</span>
+  <h2>Which Nagpur digital marketing agencies have the strongest websites?</h2>
+  {agency_table(rows)}
+  <p class="note" style="margin-top:12px">Score = our checker's 27 checks on each agency's homepage, 25 Dec 2026. ✓ = found, ✗ = not found. Re-run any site on the <a href="/free-website-seo-checker/">free website checker</a>.</p>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">What we found</span>
+  <h2>What do most Nagpur agencies miss on their own websites?</h2>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><h3>{11 - faq_n} of 11: no FAQ answers</h3><p>Without FAQ answers and schema, Google and AI tools have nothing ready to quote when someone asks "which agency should I hire?"</p></div>
+    <div class="card"><h3>{11 - wa_n} of 11: no WhatsApp button</h3><p>In India most enquiries start on WhatsApp. An agency that misses this on its own site may miss it on yours.</p></div>
+    <div class="card"><h3>{11 - llms_n} of 11: no llms.txt</h3><p>llms.txt is a short summary of a business written for AI tools like ChatGPT and Claude. It is new, so many sites don't have one yet.</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <span class="tag">Agency by agency</span>
+  <h2>What did each agency's website test show?</h2>
+  <div class="grid g3" style="margin-top:16px">{agency_cards(rows)}</div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">Method</span>
+  <h2>How did we test these agencies?</h2>
+  {METHOD}
+  <p class="note" style="margin-top:12px">A website score is not campaign quality. It shows whether an agency gets its own online basics right. Before hiring, see <a href="/choose-real-estate-meta-ads-agency-nagpur/">how to choose an agency</a> and ask for real Ads Manager numbers.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <span class="tag">Test your own site</span>
+  <h2>How does your website compare?</h2>
+  {checker_form("agency-list", "listOut")}
+</div></section>
+
+{author_box(proof="He built the checker used for this ranking and ran every agency through it himself on 25 December 2026.")}
+
+<section><div class="wrap">
+  <h2>Questions about Nagpur digital marketing agencies</h2>
+  {faq_html(faqs)}
+</div></section>
+
+{cta("Looking for real estate leads in Nagpur?", "Send your project, location and budget on WhatsApp. We reply with a plan, expected leads and site visits, free.", wa_text, "Get my free plan")}
+<script src="/assets/checker.js?v=5" defer></script>
+"""
+    schema = {"_crumbs": [("Home", "/"), ("Best digital marketing agencies in Nagpur", path)],
+              "graph": [{"@type": "ItemList", "name": "Nagpur digital marketing agencies ranked by website test",
+                         "itemListOrder": "https://schema.org/ItemListOrderDescending", "numberOfItems": len(rows),
+                         "itemListElement": [{"@type": "ListItem", "position": i, "name": r[0].replace(" (us)", ""), "url": "https://" + r[1] + "/"} for i, r in enumerate(rows, 1)]},
+                        {"@type": "Article", "headline": "Best digital marketing agencies in Nagpur: 11 agency websites tested", "url": SITE + path,
+                         "author": AUTHOR, "publisher": ORG, "datePublished": "2026-12-25", "dateModified": "2026-12-25"},
+                        faq_ld(faqs)]}
+    return path, page(path, "Best Digital Marketing Agencies in Nagpur (Tested) | TechVision",
+                      "We tested the websites of 11 Nagpur digital marketing agencies with the same 27-point check. See the scores, who has WhatsApp, FAQs and AI access, and the method.",
+                      body, schema, current=None, wa_text=wa_text)
+
+def re_list_page():
+    path = "/real-estate-digital-marketing-agencies-india/"
+    wa_text = "Hi TechVision! I saw your real estate agency comparison. Project: ___, city: ___, monthly budget: ___"
+    rows = RE_AGENCIES
+    faqs = [
+        ("Which is the best real estate digital marketing agency in India?",
+         "There is no single best for every project. On our website test of 10 agencies named in Google's top real estate agency lists plus our own, TechVision (our agency) scored 96/100, Shootorder 89, Orange Owl 87 and Growth Pixel 85. For a real estate project, also compare cost per lead, site visits and who follows up on leads."),
+        ("Do real estate agencies publish their cost per lead?",
+         "Ask each agency directly; we did not check every site for this. TechVision publishes its real numbers: Rs 339 average cost per lead across 19 Nagpur plotted-township Meta campaigns (Rs 1.08 lakh spent, 319 leads, April to December 2026)."),
+        ("Are these agencies real estate specialists?",
+         "Mostly not. Only 2 of the 11 say real estate in their own homepage title: Realatte and TechVision. Growth Pixel's title says healthcare, BeyondWalls is a property-buying portal, and the rest describe themselves as general digital marketing or advertising agencies. A specialist usually knows site-visit follow-up and buyer intent better."),
+        ("How did you test these agencies?",
+         "Each homepage went through our free 27-point website checker on 25 December 2026. Score = points ÷ 27 × 100. The method is published and anyone can re-run it."),
+        ("What does a real estate agency charge?",
+         "TechVision's plans start at Rs 20,000 a month total (Rs 15,000 ad spend + Rs 5,000 fee), up to Premium from Rs 1,00,000. Ask any agency to separate ad spend from its fee."),
+    ]
+    wa_n = sum(r[4] for r in rows); faq_n = sum(r[5] for r in rows)
+    body = f"""
+<section class="hero"><div class="wrap">
+  <span class="tag">Real estate · Agencies compared · Tested 25 December 2026</span>
+  <h1>Real estate digital marketing agencies in India: 11 agency websites tested</h1>
+  <div class="insight" style="margin-top:16px"><p><b>Short answer:</b> we ran the websites of 10 agencies named in Google's top "real estate digital marketing agency" lists, plus our own, through the same 27-point test. <b>TechVision (our agency) scored 96/100</b>, then Shootorder (89), Orange Owl (87) and Growth Pixel (85). Only <b>{wa_n} of 11</b> have a WhatsApp button and only <b>{faq_n} of 11</b> have FAQ answers Google can quote. We also publish our real cost per lead: <b>Rs 339</b> across 19 Nagpur campaigns.</p></div>
+  <p class="note">Disclosure: TechVision wrote this page and is ranked with the same test. Check the method below and re-run any site yourself.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <span class="tag">The ranking</span>
+  <h2>Which real estate marketing agencies have the strongest websites?</h2>
+  {agency_table(rows)}
+  <p class="note" style="margin-top:12px">Score = our checker's 27 checks on each agency's homepage, 25 Dec 2026. ✓ = found, ✗ = not found.</p>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">What we found</span>
+  <h2>Are real estate marketing agencies really real estate specialists?</h2>
+  <p>Mostly not. We read each agency's own homepage title. Only <b>2 of the 11</b> say real estate: TechVision and Realatte. Growth Pixel's title says <b>healthcare</b>. BeyondWalls is a <b>property-buying portal</b>, not a marketing agency. The other seven call themselves general digital marketing or advertising agencies. That matters because property leads depend on things general agencies rarely handle: calling every lead within minutes, booking site visits and judging campaigns by visits, not form fills.</p>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><h3>{11 - wa_n} of 11: no WhatsApp button</h3><p>Property buyers in India ask on WhatsApp first. Missing it on their own site is a warning sign.</p></div>
+    <div class="card"><h3>{11 - faq_n} of 11: no FAQ answers</h3><p>No ready answers for Google or AI tools to quote when a builder asks which agency to hire.</p></div>
+    <div class="card"><h3>Ask for real numbers</h3><p>We publish our cost per lead from Ads Manager. Ask every agency for the same: spend, leads, qualified leads, site visits.</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <span class="tag">Agency by agency</span>
+  <h2>What did each agency's website test show?</h2>
+  <div class="grid g3" style="margin-top:16px">{agency_cards(rows)}</div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">Method</span>
+  <h2>How did we test these agencies?</h2>
+  {METHOD}
+  <p class="note" style="margin-top:12px">A website score is not campaign quality. Compare campaign numbers too: our <a href="/meta-ads-cost-real-estate-nagpur/">Meta Ads cost guide</a> shows ours, and <a href="/real-estate-junk-leads-fix/">why real estate leads go junk</a> explains what to ask.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <span class="tag">Test your own site</span>
+  <h2>How does your project website compare?</h2>
+  {checker_form("re-agency-list", "reOut", "yourproject.com")}
+</div></section>
+
+{author_box(proof="He built the checker used for this ranking and ran every agency through it himself on 25 December 2026.")}
+
+<section><div class="wrap">
+  <h2>Questions about real estate marketing agencies</h2>
+  {faq_html(faqs)}
+</div></section>
+
+{cta("Want leads judged by site visits?", "Send your project, city and monthly budget on WhatsApp. We reply with a plan, expected leads and site visits, free.", wa_text, "Get my free plan")}
+<script src="/assets/checker.js?v=5" defer></script>
+"""
+    schema = {"_crumbs": [("Home", "/"), ("Real estate digital marketing agencies in India", path)],
+              "graph": [{"@type": "ItemList", "name": "Real estate digital marketing agencies ranked by website test",
+                         "itemListOrder": "https://schema.org/ItemListOrderDescending", "numberOfItems": len(rows),
+                         "itemListElement": [{"@type": "ListItem", "position": i, "name": r[0].replace(" (us)", ""), "url": "https://" + r[1] + "/"} for i, r in enumerate(rows, 1)]},
+                        {"@type": "Article", "headline": "Real estate digital marketing agencies in India: 11 agency websites tested", "url": SITE + path,
+                         "author": AUTHOR, "publisher": ORG, "datePublished": "2026-12-25", "dateModified": "2026-12-25"},
+                        faq_ld(faqs)]}
+    return path, page(path, "Real Estate Digital Marketing Agencies in India (Tested) | TechVision",
+                      "11 real estate digital marketing agencies' websites tested with one 27-point check: scores, WhatsApp, FAQs, AI access, and how to compare them.",
+                      body, schema, current=None, wa_text=wa_text)
+
 if __name__ == "__main__":
-    built = [meta_ads_page(), shoot_page(), cost_page(), choose_page(), junk_page(), calc_page(), leadgen_page(), agency_page(), checker_page(), google_ads_page()]
+    built = [meta_ads_page(), shoot_page(), cost_page(), choose_page(), junk_page(), calc_page(), leadgen_page(), agency_page(), checker_page(), google_ads_page(), nagpur_list_page(), re_list_page()]
     for p, html_ in built:
         write(p, html_)
     with open("/home/claude/build/pages.json", "w") as f:
