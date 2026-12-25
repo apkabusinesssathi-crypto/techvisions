@@ -133,7 +133,7 @@
       box.hidden = false; box.innerHTML = '';
       box.appendChild(el('p', 'chk-loading', 'Reading the page, robots.txt, sitemap and llms.txt… this takes 5–15 seconds.'));
       box.setAttribute('aria-busy', 'true');
-      fetch(API + encodeURIComponent(url))
+      fetch(API + encodeURIComponent(url), { cache: 'no-store' })
         .then(function (r) { return r.json(); })
         .then(function (data) {
           if (data.error) {
