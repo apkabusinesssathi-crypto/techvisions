@@ -3,7 +3,7 @@
 // Deployed to the indiasolu@gmail.com Cloudflare account as "techvision-site-checker".
 
 const ALLOWED_ORIGINS = ["https://ag1001.tech", "https://www.ag1001.tech", "http://localhost:8765"];
-const UA = "TechVisionSiteChecker/1.0 (+https://ag1001.tech/free-website-seo-checker/)";
+const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 const AI_BOTS = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "CCBot"];
 const MAX_BYTES = 1500000;
 
@@ -49,7 +49,7 @@ async function get(url, ms = 10000) {
   const t = setTimeout(() => ctrl.abort(), ms);
   const start = Date.now();
   try {
-    const r = await fetch(url, { headers: { "User-Agent": UA, "Accept": "text/html,text/plain,*/*" }, redirect: "follow", signal: ctrl.signal });
+    const r = await fetch(url, { headers: { "User-Agent": UA, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "en-IN,en;q=0.9" }, redirect: "follow", signal: ctrl.signal });
     const reader = r.body ? r.body.getReader() : null;
     let size = 0, chunks = [];
     if (reader) {
@@ -96,7 +96,11 @@ function robotsBlocks(robots, agent) {
 function check(id, group, label, status, found, fix) { return { id, group, label, status, found, fix }; }
 
 async function analyse(u) {
-  const page = await get(u.toString());
+  let page = await get(u.toString());
+  if ([403, 429, 503].includes(page.status)) { await new Promise((r) => setTimeout(r, 1500)); page = await get(u.toString()); }
+  if ([401, 403, 429, 503].includes(page.status)) {
+    return { blocked: true, status: page.status, error: "This website blocked our checker (it answered " + page.status + "). Big sites like Google and Amazon, and some sites behind strict firewalls, refuse automated tools. It does not mean the site is broken." };
+  }
   if (!page.ok || !/html/i.test(page.type)) {
     return { error: page.status ? ("The website answered with status " + (page.status) + (page.type && !/html/i.test(page.type) ? " (not a web page)" : "") + ".") : ("Could not reach the website (" + (page.error || "no response") + ")."), status: page.status };
   }
