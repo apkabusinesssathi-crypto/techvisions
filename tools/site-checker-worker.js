@@ -95,13 +95,17 @@ function robotsBlocks(robots, agent) {
 
 function check(id, group, label, status, found, fix) { return { id, group, label, status, found, fix }; }
 
+function realText(p) { return p.ok && /text\/(plain|markdown)/i.test(p.type) && !/<html|<body|<!doctype/i.test(p.text) && !BOT_RE.test(p.text.slice(0, 3000)); }
+
 function isBlocked(p) { return [401, 403, 429, 503].includes(p.status); }
+
+const BOT_RE = /captcha|robot check|not a robot|automated access|verify you are human|are you a human|unusual traffic|access denied|just a moment|checking your browser|enable javascript and cookies|attention required/i;
 
 function looksLikeBotWall(html) {
   const t = strip(html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " "));
   const words = t ? t.split(" ").length : 0;
   if (words > 400) return false;
-  return /captcha|robot check|not a robot|automated access|verify you are human|are you a human|unusual traffic|access denied|just a moment|checking your browser|enable javascript and cookies|attention required/i.test(t) || (words < 40 && !/<title[^>]*>[^<]{3,}/i.test(html));
+  return BOT_RE.test(t) || (words < 40 && !/<title[^>]*>[^<]{3,}/i.test(html));
 }
 
 async function fetchPage(u) {
@@ -121,15 +125,16 @@ async function fetchPage(u) {
 async function partialReport(u, status) {
   const origin = u.origin;
   const [robots, llms, sitemap] = await Promise.all([get(origin + "/robots.txt", 6000), get(origin + "/llms.txt", 6000), get(origin + "/sitemap.xml", 6000)]);
-  const robotsTxt = robots.ok && /text\/plain/i.test(robots.type) ? robots.text : "";
+  const robotsTxt = realText(robots) ? robots.text : "";
   const sitemapInRobots = /sitemap:\s*\S+/i.test(robotsTxt);
+  const smOk = sitemap.ok && /<urlset|<sitemapindex/i.test(sitemap.text);
   const blocked = AI_BOTS.filter((b) => robotsBlocks(robotsTxt, b));
   const c = [];
   c.push(check("https", "Basics", "Secure connection (HTTPS)", u.protocol === "https:" ? "pass" : "fail", u.protocol === "https:" ? "Yes" : "No — site loads over http", "Install an SSL certificate so the site opens on https://. Browsers mark http sites 'Not secure', and Google ranks them lower."));
-  c.push(check("sitemap", "SEO", "Sitemap", (sitemap.ok && /<urlset|<sitemapindex/i.test(sitemap.text)) || sitemapInRobots ? "pass" : "fail", sitemap.ok ? "Found" : sitemapInRobots ? "Listed in robots.txt" : "Not found at /sitemap.xml", "Create a sitemap.xml listing all pages and submit it in Google Search Console."));
+  c.push(check("sitemap", "SEO", "Sitemap", smOk || sitemapInRobots ? "pass" : "warn", smOk ? "Found" : sitemapInRobots ? "Listed in robots.txt" : "Could not confirm (firewall or missing)", "Create a sitemap.xml listing all pages and submit it in Google Search Console."));
   c.push(check("robots", "SEO", "robots.txt file", robotsTxt ? "pass" : "warn", robotsTxt ? "Found" : "Not found", "Add a robots.txt that allows search engines and points to your sitemap."));
-  c.push(check("aibots", "GEO (AI tools)", "AI tools allowed to read the site", blocked.length === 0 ? "pass" : blocked.length < 3 ? "warn" : "fail", blocked.length ? ("Blocked: " + blocked.join(", ")) : "ChatGPT, Claude, Perplexity and Gemini crawlers allowed", "Allow AI crawlers in robots.txt so ChatGPT, Claude, Perplexity and Gemini can read and recommend you."));
-  c.push(check("llms", "GEO (AI tools)", "llms.txt (summary for AI tools)", llms.ok && llms.text.trim().length > 50 && !/<html/i.test(llms.text) ? "pass" : "fail", llms.ok && !/<html/i.test(llms.text) ? "Found" : "Not found", "Add an llms.txt file: a plain summary of who you are, what you offer and your key pages, written for AI tools."));
+  c.push(check("aibots", "GEO (AI tools)", "AI tools allowed to read the site", !robotsTxt ? "warn" : blocked.length === 0 ? "pass" : blocked.length < 3 ? "warn" : "fail", !robotsTxt ? "Could not read robots.txt (firewall)" : blocked.length ? ("Blocked: " + blocked.join(", ")) : "ChatGPT, Claude, Perplexity and Gemini crawlers allowed", "Allow AI crawlers in robots.txt so ChatGPT, Claude, Perplexity and Gemini can read and recommend you."));
+  c.push(check("llms", "GEO (AI tools)", "llms.txt (summary for AI tools)", realText(llms) && llms.text.trim().length > 50 ? "pass" : "fail", realText(llms) ? "Found" : "Not found", "Add an llms.txt file: a plain summary of who you are, what you offer and your key pages, written for AI tools."));
   c.push(check("firewall", "Basics", "Readable by tools and crawlers", "warn", "The page refused our checker (" + (typeof status === "number" ? "status " + status : status) + ")", "Make sure your firewall or bot protection still lets Google, Bing and AI crawlers in. Over-strict protection can hide a site from search and AI tools."));
   return summarise(u.toString(), c, { partial: true, blockedStatus: status });
 }
@@ -154,7 +159,7 @@ async function analyse(u) {
   const final = new URL(page.url || u.toString());
   const origin = final.origin;
   const [robots, llms, sitemap] = await Promise.all([get(origin + "/robots.txt", 6000), get(origin + "/llms.txt", 6000), get(origin + "/sitemap.xml", 6000)]);
-  const robotsTxt = robots.ok && /text\/plain/i.test(robots.type) ? robots.text : "";
+  const robotsTxt = realText(robots) ? robots.text : "";
   const sitemapInRobots = /sitemap:\s*\S+/i.test(robotsTxt);
 
   const head = (html.match(/<head[\s\S]*?<\/head>/i) || [html])[0];
@@ -215,7 +220,7 @@ async function analyse(u) {
   c.push(check("words", "AEO (Google answers)", "Enough useful text", words >= 600 ? "pass" : words >= 300 ? "warn" : "fail", ((words) + " words"), "Thin pages rarely rank or get quoted. Add real detail: prices, process, results, FAQs."));
   // GEO
   c.push(check("aibots", "GEO (AI tools)", "AI tools allowed to read the site", blocked.length === 0 ? "pass" : blocked.length < 3 ? "warn" : "fail", blocked.length ? ("Blocked: " + (blocked.join(", "))) : "ChatGPT, Claude, Perplexity and Gemini crawlers allowed", "Allow AI crawlers in robots.txt so ChatGPT, Claude, Perplexity and Gemini can read and recommend you."));
-  c.push(check("llms", "GEO (AI tools)", "llms.txt (summary for AI tools)", llms.ok && llms.text.trim().length > 50 && !/<html/i.test(llms.text) ? "pass" : "fail", llms.ok && !/<html/i.test(llms.text) ? "Found" : "Not found", "Add an llms.txt file: a plain summary of who you are, what you offer and your key pages, written for AI tools."));
+  c.push(check("llms", "GEO (AI tools)", "llms.txt (summary for AI tools)", realText(llms) && llms.text.trim().length > 50 ? "pass" : "fail", realText(llms) ? "Found" : "Not found", "Add an llms.txt file: a plain summary of who you are, what you offer and your key pages, written for AI tools."));
   c.push(check("dated", "GEO (AI tools)", "Shows when it was updated", dated ? "pass" : "warn", dated ? "Date found" : "No date found", "Show an 'Updated <month year>' line and keep it fresh. AI tools and Google prefer current information."));
   c.push(check("author", "GEO (AI tools)", "Real person or author shown", author ? "pass" : "warn", author ? "Yes" : "Not found", "Show who is behind the business (founder name, short bio). It builds trust with buyers and AI tools."));
   // Conversion
@@ -239,7 +244,7 @@ export default {
     const target = normalise(url.searchParams.get("url"));
     if (!target) return json({ error: "Please enter a valid public website address, like example.com" }, 400, origin);
 
-    const cacheKey = new Request("https://cache.techvision/v2/check?u=" + encodeURIComponent(target.toString()));
+    const cacheKey = new Request("https://cache.techvision/v3/check?u=" + encodeURIComponent(target.toString()));
     const cache = caches.default;
     const hit = await cache.match(cacheKey);
     if (hit) { const body = await hit.text(); return new Response(body, { headers: { "Content-Type": "application/json; charset=utf-8", "X-Cache": "HIT", ...cors(origin) } }); }

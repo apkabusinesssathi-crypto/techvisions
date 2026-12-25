@@ -371,3 +371,10 @@ html[data-theme="dark"] .chk-box.sol .chk-box-k{color:#93C5FD}html[data-theme="d
 }
 
 .chk-more{margin-top:12px;background:none;cursor:pointer;font:inherit;font-weight:700}
+
+/* Agency ranking tables */
+.rank-table .yes{color:var(--green);font-weight:800}
+.rank-table .no{color:#DC2626;font-weight:800}
+.rank-table .dom{font-size:.82rem;color:var(--dim)}
+.rank-table .sc{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.05rem;color:var(--text)}
+.rank-table tr.us-row td{background:rgba(255,92,40,.07)}
