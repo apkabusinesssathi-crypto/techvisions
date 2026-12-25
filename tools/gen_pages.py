@@ -45,6 +45,11 @@ def page(path, title, desc, body, schema, current=None, wa_text="Hi TechVision! 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<script>
+window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments);}};
+(function(id){{var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);gtag('js',new Date());gtag('config',id);}})('G-9WZXVV1ZJE');
+</script>
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -64,7 +69,7 @@ def page(path, title, desc, body, schema, current=None, wa_text="Hi TechVision! 
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/pages.css?v=4">
+<link rel="stylesheet" href="/assets/pages.css?v=5">
 <script>try{{if(localStorage.getItem('tv-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}}catch(e){{}}</script>
 <script src="/assets/pages.js?v=4" defer></script>
 <script type="application/ld+json">{ld}</script>
@@ -104,6 +109,8 @@ def page(path, title, desc, body, schema, current=None, wa_text="Hi TechVision! 
           <li><a href="/real-estate-digital-marketing-agency/">Real estate digital marketing agency</a></li>
           <li><a href="/real-estate-lead-generation/">Real estate lead generation</a></li>
           <li><a href="/real-estate-lead-calculator-nagpur/">Lead calculator</a></li>
+          <li><a href="/google-ads-real-estate/">Google Ads for real estate</a></li>
+          <li><a href="/free-website-seo-checker/">Free website checker</a></li>
           <li><a href="https://crm.ag1001.tech/">AG1001.CRM</a></li>
           <li><a href="https://calling.ag1001.tech/">AG Calling</a></li>
         </ul>
@@ -136,11 +143,11 @@ def write(path, content):
 ORG = {"@id": SITE + "/#org"}
 AUTHOR = {"@type": "Person", "name": "Aditya Chaurasiya", "jobTitle": "Founder, TechVision", "worksFor": ORG, "url": SITE + "/"}
 
-def author_box(updated="December 2026"):
+def author_box(updated="December 2026", proof="Every number on this page comes from campaigns his team ran."):
     return f"""<section class="alt"><div class="wrap"><div class="author-box">
   <div class="author-mark" aria-hidden="true">AC</div>
   <div><p class="author-name">Written by Aditya Chaurasiya, Founder of TechVision</p>
-  <p>Aditya runs Meta Ads for real estate developers, channel partners and brokers in Nagpur and Pune, and built AG1001.CRM, which sends lead quality back to Meta so campaigns find better buyers. Every number on this page comes from campaigns his team ran. Updated {updated}.</p></div>
+  <p>Aditya runs Meta Ads for real estate developers, channel partners and brokers in Nagpur and Pune, and built AG1001.CRM, which sends lead quality back to Meta so campaigns find better buyers. {proof} Updated {updated}.</p></div>
 </div></div></section>"""
 
 def faq_html(items):
@@ -1310,8 +1317,214 @@ def agency_page():
                       "Real estate digital marketing agency for builders, channel partners and brokers: Meta Ads, Google Ads, site shoots and a lead CRM. ₹339 avg cost per lead across 19 Nagpur campaigns. Plans from ₹20,000.",
                       body, schema, current=None, wa_text=wa_text)
 
+def checker_form(context, out_id, placeholder="yourwebsite.com"):
+    return f"""<form class="chk-form" data-out="{out_id}" data-context="{context}" novalidate>
+    <label for="url-{out_id}">Website address</label>
+    <input id="url-{out_id}" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="{placeholder}" required>
+    <button class="btn btn-primary" type="submit">Check my website</button>
+  </form>
+  <p class="chk-hint">Free. No sign-up. Paste any website or landing page link.</p>
+  <div class="chk-out" id="{out_id}" hidden aria-live="polite"></div>"""
+
+CHECKS_TABLE = """<div class="table-wrap" style="margin-top:16px"><table class="data stack">
+    <thead><tr><th>Area</th><th>What we check</th><th>Why it matters</th></tr></thead>
+    <tbody>
+    <tr><td data-label="Area"><b>Basics</b></td><td data-label="What we check">HTTPS, server response time, page weight, mobile viewport, noindex</td><td data-label="Why it matters">A slow or broken page loses visitors before they read a word</td></tr>
+    <tr><td data-label="Area"><b>SEO</b></td><td data-label="What we check">Title, description, one H1, canonical, image alt text, sitemap, robots.txt, language, WhatsApp/Facebook preview</td><td data-label="Why it matters">What Google reads to decide when to show your page</td></tr>
+    <tr><td data-label="Area"><b>AEO</b> (Google answers)</td><td data-label="What we check">Business schema, FAQ schema, question headings, amount of useful text</td><td data-label="Why it matters">Lets Google quote your answer directly in results and AI Overviews</td></tr>
+    <tr><td data-label="Area"><b>GEO</b> (AI tools)</td><td data-label="What we check">ChatGPT, Claude, Perplexity and Gemini crawler access, llms.txt, update date, named author</td><td data-label="Why it matters">AI assistants can only recommend what they are allowed to read and can trust</td></tr>
+    <tr><td data-label="Area"><b>Getting enquiries</b></td><td data-label="What we check">WhatsApp button, click-to-call, enquiry form, Google Analytics, Meta Pixel</td><td data-label="Why it matters">Traffic is useless if visitors can't reach you and you can't measure it</td></tr>
+    </tbody>
+  </table></div>"""
+
+def checker_page():
+    path = "/free-website-seo-checker/"
+    wa_text = "Hi TechVision! I want help fixing my website. Website: ___"
+    faqs = [
+        ("Is this website checker really free?",
+         "Yes. It is free, needs no sign-up and has no limit for normal use. It checks one page at a time and shows every problem with a plain-language fix."),
+        ("What is the difference between SEO, AEO and GEO?",
+         "SEO helps your page rank in Google's normal results. AEO (answer engine optimisation) helps Google quote your answer directly, in featured snippets and AI Overviews. GEO (generative engine optimisation) helps AI assistants like ChatGPT, Claude, Perplexity and Gemini read, trust and recommend your business."),
+        ("Does it check my website speed?",
+         "It measures how fast your server answers and how heavy the page's code is. Full loading speed on a phone needs a browser test, so the report links straight to Google PageSpeed Insights for your page."),
+        ("Why does my site fail the llms.txt check?",
+         "llms.txt is a plain-text summary of your business and key pages, written for AI tools. It is new, so most websites don't have one yet. Adding it takes about an hour and makes it easier for AI assistants to describe you correctly."),
+        ("Can TechVision fix the problems for me?",
+         "Yes. We fix titles, descriptions, schema, FAQs, llms.txt, AI-bot access, WhatsApp buttons and tracking, and build landing pages for ads. Send your report on WhatsApp from the results box and we reply with what we would fix first."),
+        ("Is my website data stored?",
+         "No. The checker reads the public page, robots.txt, sitemap.xml and llms.txt, the same files Google sees, and shows the result to you. We don't save the address unless you send it to us on WhatsApp."),
+    ]
+    body = f"""
+<section class="hero"><div class="wrap">
+  <span class="tag">Free tool · Updated December 2026</span>
+  <h1>Free website checker: SEO, Google answers (AEO) and AI search (GEO)</h1>
+  <div class="insight" style="margin-top:16px"><p><b>Short answer:</b> paste your website below. In about 10 seconds you get a score out of 100 and a list of what stops Google, ChatGPT and other AI tools from showing your business, and what stops visitors from contacting you, with a plain fix for each. 27 checks, free, no sign-up.</p></div>
+  {checker_form("checker", "chkOut")}
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <span class="tag">What it checks</span>
+  <h2>What does the website checker test?</h2>
+  <p>It reads your page the way Google and AI crawlers do, then checks five areas:</p>
+  {CHECKS_TABLE}
+  <p class="note" style="margin-top:12px">It checks one page, not your whole site. Run your homepage first, then your most important service or project page.</p>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">Reading your score</span>
+  <h2>What is a good website score?</h2>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><h3>85–100: Strong</h3><p>The basics are in place. Gains now come from better content, more pages that answer buyer questions, and ads.</p></div>
+    <div class="card"><h3>65–84: Needs work</h3><p>Google can read you, but you are missing answers, schema or AI access. These fixes are usually quick.</p></div>
+    <div class="card"><h3>Below 65: Losing enquiries</h3><p>Missing basics like a description, mobile tag, WhatsApp button or tracking. Fix these before spending on ads.</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <span class="tag">How we help</span>
+  <h2>How does TechVision fix these problems?</h2>
+  <div class="steps" style="margin-top:16px">
+    <div class="step"><h3>1. Fix the basics</h3><p>Titles, descriptions, headings, image alt text, sitemap, robots.txt, mobile and speed problems.</p></div>
+    <div class="step"><h3>2. Make Google and AI tools understand you</h3><p>Business and FAQ schema, question-and-answer sections, llms.txt and AI-crawler access, the same setup our own site uses (it scores 96 on this checker).</p></div>
+    <div class="step"><h3>3. Turn visitors into enquiries</h3><p>WhatsApp and call buttons, a short enquiry form, Google Analytics and Meta Pixel, so every enquiry is tracked.</p></div>
+    <div class="step"><h3>4. Bring the right visitors</h3><p>Pages that answer what buyers search, plus <a href="/meta-ads-real-estate-nagpur/">Meta Ads</a> and <a href="/google-ads-real-estate/">Google Ads</a> sent to a landing page built to convert.</p></div>
+  </div>
+</div></section>
+
+{author_box(proof="He built this checker from the same checklist he uses on TechVision's own pages.")}
+
+<section><div class="wrap">
+  <h2>Questions about the website checker</h2>
+  {faq_html(faqs)}
+</div></section>
+
+{cta("Want us to fix your website?", "Send your website on WhatsApp. We reply with the three fixes that will bring the most enquiries, free.", wa_text, "Get my free fixes")}
+<script src="/assets/checker.js?v=2" defer></script>
+"""
+    schema = {"_crumbs": [("Home", "/"), ("Free website checker", path)],
+              "graph": [{"@type": "WebApplication", "name": "Free website SEO, AEO and GEO checker",
+                         "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "url": SITE + path,
+                         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
+                         "description": "Free tool: paste a website and get a score out of 100 with 27 checks across SEO, Google answers (AEO), AI search (GEO) and enquiry setup, each with a plain-language fix.",
+                         "author": AUTHOR, "publisher": ORG, "dateModified": "2026-12-25"},
+                        faq_ld(faqs)]}
+    return path, page(path, "Free Website SEO, AEO & GEO Checker | TechVision",
+                      "Paste your website and get a free score out of 100: 27 checks for SEO, Google answers (AEO), AI search (GEO), WhatsApp and tracking, each with a plain fix.",
+                      body, schema, current=None, wa_text=wa_text)
+
+def google_ads_page():
+    path = "/google-ads-real-estate/"
+    wa_text = "Hi TechVision! I want to run Google Ads for my real estate project. Project: ___, location: ___, monthly budget: ___"
+    faqs = [
+        ("Is Google Ads or Meta Ads better for real estate?",
+         "They do different jobs. Google Search ads reach people already searching, like “plots in Besa Nagpur”, so intent is high but volume is limited to what people search. Meta Ads reach buyers before they search and create demand. Most projects do best with Meta for volume and Google Search to catch active searchers."),
+        ("How much should I spend on Google Ads for a real estate project?",
+         "It depends on how many people search for your area and project type, and what each click costs there. Before you spend, we pull search volumes and expected click costs for your keywords from Google Keyword Planner and share them with you, so the budget is set from real numbers, not a guess."),
+        ("Why do real estate Google Ads get no leads?",
+         "The usual causes are sending clicks to a slow homepage instead of a project landing page, broad keywords that bring renters and job seekers, no negative keywords, no call or WhatsApp option, and no conversion tracking, so Google can't learn which clicks turn into enquiries. Run the checker on this page to see which apply to your landing page."),
+        ("What landing page do I need for Google Ads?",
+         "One page per project that loads fast on a phone, matches the search (location, plot or flat, price range), shows price and location up front, and has WhatsApp, call and a short form. It should also have tracking installed so every enquiry is counted."),
+        ("Do you show Google Ads results on this page?",
+         "No. We only publish numbers from campaigns we have run and can show in Ads Manager. Our proven numbers today are on Meta Ads: ₹339 average cost per lead across 19 Nagpur plot campaigns. We will add Google Ads results here once we have them to show."),
+        ("How are Google Ads charged with TechVision?",
+         "The same plans as Meta: total monthly cost = ad spend paid to Google + our service fee. Starter is ₹20,000 total (₹15,000 ad spend + ₹5,000 fee). Ad spend can be split between Google and Meta."),
+    ]
+    body = f"""
+<section class="hero"><div class="wrap">
+  <span class="tag">Google Ads · Real estate · Nagpur &amp; Pune · Updated December 2026</span>
+  <h1>Google Ads for real estate: fix the landing page before you spend</h1>
+  <div class="insight" style="margin-top:16px"><p><b>Short answer:</b> Google Search ads put your project in front of people already searching for it, like "plots near Wardha Road Nagpur". They work only when the click lands on a fast, matching project page with WhatsApp, call and tracking. A weak landing page wastes most of the budget. Check yours free below in 10 seconds.</p></div>
+  {checker_form("google", "gOut", "yourproject.com")}
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <span class="tag">Google vs Meta</span>
+  <h2>Google Ads vs Meta Ads for real estate: which one do I need?</h2>
+  <div class="table-wrap" style="margin-top:16px"><table class="data stack">
+    <thead><tr><th></th><th>Google Search Ads</th><th>Meta Ads (Facebook &amp; Instagram)</th></tr></thead>
+    <tbody>
+    <tr><td data-label=""><b>Who sees it</b></td><td data-label="Google Search Ads">People searching for property right now</td><td data-label="Meta Ads">People likely to buy, before they search</td></tr>
+    <tr><td data-label=""><b>Buyer intent</b></td><td data-label="Google Search Ads">High: they typed what they want</td><td data-label="Meta Ads">Mixed: needs good creatives and follow-up</td></tr>
+    <tr><td data-label=""><b>Volume</b></td><td data-label="Google Search Ads">Limited to how many people search your area</td><td data-label="Meta Ads">Large: you create the demand</td></tr>
+    <tr><td data-label=""><b>What makes it work</b></td><td data-label="Google Search Ads">Tight keywords, negative keywords, a matching landing page</td><td data-label="Meta Ads">Creatives, audience, fast follow-up</td></tr>
+    <tr><td data-label=""><b>Our proof</b></td><td data-label="Google Search Ads">No published results yet (see below)</td><td data-label="Meta Ads"><a href="/meta-ads-cost-real-estate-nagpur/">₹339 average per lead, 19 Nagpur campaigns</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:12px">For most projects: Meta for volume, Google Search to catch the people who are already looking.</p>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">Landing page</span>
+  <h2>What does Google check on a real estate landing page?</h2>
+  <p>Google rates your landing page as part of each ad's Quality Score. A better page means cheaper clicks and higher positions. These are the parts that matter most for property ads:</p>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><h3>Matches the search</h3><p>The page says the same location, property type and price range as the keyword and the ad.</p></div>
+    <div class="card"><h3>Fast on a phone</h3><p>Most property searches happen on mobile. A page that takes several seconds loses people before it loads.</p></div>
+    <div class="card"><h3>Price and location up front</h3><p>Buyers decide in seconds. Hiding price behind a form brings fewer, angrier leads.</p></div>
+    <div class="card"><h3>WhatsApp, call and a short form</h3><p>Three ways to reach you, all one tap away. Indian buyers prefer WhatsApp.</p></div>
+    <div class="card"><h3>Conversion tracking</h3><p>Google Ads must count calls, WhatsApp clicks and forms, or it can't learn which clicks become enquiries.</p></div>
+    <div class="card"><h3>Trust signals</h3><p>RERA number, real site photos, builder name and address, and a named contact person.</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <span class="tag">Our setup</span>
+  <h2>How does TechVision set up Google Ads for a real estate project?</h2>
+  <div class="steps" style="margin-top:16px">
+    <div class="step"><h3>1. Keyword research from real data</h3><p>Search volumes and click costs for your area and property type from Google Keyword Planner, shared with you before any spend.</p></div>
+    <div class="step"><h3>2. A landing page per project</h3><p>Built or fixed to pass every check above: fast, matching, price and location up front, WhatsApp, call and form.</p></div>
+    <div class="step"><h3>3. Tight keywords and a long negative list</h3><p>Location-plus-type keywords in phrase and exact match. Negatives like rent, jobs, PG, free and PDF keep budget off people who will never buy.</p></div>
+    <div class="step"><h3>4. Tracking before launch</h3><p>Calls, WhatsApp clicks and form leads counted as conversions in Google Ads and Google Analytics.</p></div>
+    <div class="step"><h3>5. Judged by site visits</h3><p>Leads go into <a href="https://crm.ag1001.tech/">AG1001.CRM</a>, every lead is followed up, and we report spend, leads, qualified leads and site visits.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">Honest note</span>
+  <h2>Do you have Google Ads case studies?</h2>
+  <p>Not yet published. We only show numbers we can open in Ads Manager, and our proven results today are on Meta: ₹1.08 lakh spent across 19 Nagpur plotted-township campaigns for 319 leads, ₹339 each on average. See the full table in our <a href="/meta-ads-cost-real-estate-nagpur/">Meta Ads cost guide</a> and our <a href="/meta-ads-real-estate-nagpur/#recent-work">recent work</a>. When our Google Ads campaigns have results worth showing, they go on this page.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <span class="tag">Pricing</span>
+  <h2>How much does Google Ads management cost with TechVision?</h2>
+  <p>Same plans as our Meta Ads work. Total monthly cost = ad spend paid to Google + our fee, and the ad spend can be split between Google and Meta.</p>
+  <div class="table-wrap" style="margin-top:16px" tabindex="0" role="region" aria-label="Google Ads plans"><table class="data">
+    <thead><tr><th>Plan</th><th>Total / month</th><th>Ad spend</th><th>Our fee</th></tr></thead>
+    <tbody>
+    <tr><td>Starter</td><td>₹20,000</td><td>₹15,000</td><td>₹5,000</td></tr>
+    <tr><td>Growth</td><td>₹30,000</td><td>₹22,500</td><td>₹7,500</td></tr>
+    <tr><td>Scale</td><td>₹50,000</td><td>₹37,500</td><td>₹12,500</td></tr>
+    <tr><td>Advanced</td><td>₹75,000</td><td>₹55,000</td><td>₹20,000</td></tr>
+    <tr><td>Premium</td><td>From ₹1,00,000</td><td>₹75,000+</td><td>₹25,000+</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+{author_box(proof="This page shows only what his team can prove; Google Ads results will be added once there are results to show.")}
+
+<section><div class="wrap">
+  <h2>Questions about Google Ads for real estate</h2>
+  {faq_html(faqs)}
+</div></section>
+
+{cta("Planning Google Ads for your project?", "Send your project, location and budget on WhatsApp. We check your landing page and share keyword volumes and click costs before you spend anything.", wa_text, "Check my project")}
+<script src="/assets/checker.js?v=2" defer></script>
+"""
+    schema = {"_crumbs": [("Home", "/"), ("Google Ads for real estate", path)],
+              "graph": [{"@type": "Service", "name": "Google Ads for real estate", "serviceType": "Google Ads management for real estate",
+                         "provider": ORG, "areaServed": [{"@type": "City", "name": "Nagpur"}, {"@type": "City", "name": "Pune"}, {"@type": "State", "name": "Maharashtra"}],
+                         "url": SITE + path,
+                         "description": "Google Search Ads for real estate builders, channel partners and brokers: keyword research, project landing pages, negative keywords, conversion tracking and site-visit reporting.",
+                         "offers": {"@type": "Offer", "price": "20000", "priceCurrency": "INR", "description": "Starter plan per month, including ₹15,000 ad spend"}},
+                        {"@type": "WebPage", "name": "Google Ads for real estate", "url": SITE + path, "author": AUTHOR, "publisher": ORG, "dateModified": "2026-12-25"},
+                        faq_ld(faqs)]}
+    return path, page(path, "Google Ads for Real Estate in Nagpur & Pune | TechVision",
+                      "Google Search Ads for real estate projects in Nagpur & Pune: keyword research, project landing pages and tracking. Check your landing page free in 10 seconds.",
+                      body, schema, current=None, wa_text=wa_text)
+
 if __name__ == "__main__":
-    built = [meta_ads_page(), shoot_page(), cost_page(), choose_page(), junk_page(), calc_page(), leadgen_page(), agency_page()]
+    built = [meta_ads_page(), shoot_page(), cost_page(), choose_page(), junk_page(), calc_page(), leadgen_page(), agency_page(), checker_page(), google_ads_page()]
     for p, html_ in built:
         write(p, html_)
     with open("/home/claude/build/pages.json", "w") as f:
