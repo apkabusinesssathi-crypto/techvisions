@@ -378,3 +378,5 @@ html[data-theme="dark"] .chk-box.sol .chk-box-k{color:#93C5FD}html[data-theme="d
 .rank-table .dom{font-size:.82rem;color:var(--dim)}
 .rank-table .sc{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.05rem;color:var(--text)}
 .rank-table tr.us-row td{background:rgba(255,92,40,.07)}
+.chk-verdict.part{color:var(--muted);font-size:1.1rem}
+.chk-ring.part{--c:var(--surface2)}

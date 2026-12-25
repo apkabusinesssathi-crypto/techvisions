@@ -52,14 +52,14 @@
   function waLink(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
 
   function scoreCard(data) {
-    var v = verdict(data.score);
+    var v = data.partial ? ['Partial check: not scored', 'part'] : verdict(data.score);
     var card = el('div', 'chk-score');
     var main = el('div', 'chk-score-main');
     var ring = el('div', 'chk-ring ' + v[1]);
-    ring.style.setProperty('--p', data.score);
+    ring.style.setProperty('--p', data.partial ? 0 : data.score);
     var rin = el('div', 'chk-ring-in');
-    rin.appendChild(el('b', null, String(data.score)));
-    rin.appendChild(el('span', null, data.partial ? 'partial score' : 'out of 100'));
+    rin.appendChild(el('b', null, data.partial ? '–' : String(data.score)));
+    rin.appendChild(el('span', null, data.partial ? 'not scored' : 'out of 100'));
     ring.appendChild(rin);
     main.appendChild(ring);
     var sum = el('div', 'chk-sum');
@@ -83,7 +83,7 @@
       var bar = el('span', 'bar'); var i = el('i'); i.style.width = s + '%'; bar.appendChild(i); t.appendChild(bar);
       tiles.appendChild(t);
     });
-    card.appendChild(tiles);
+    if (!data.partial) card.appendChild(tiles);
     return card;
   }
 
@@ -121,7 +121,7 @@
     if (data.partial) {
       var pb = el('div', 'chk-partial');
       pb.appendChild(el('b', null, 'Partial report: '));
-      pb.appendChild(document.createTextNode('this website blocks automated tools, so we checked only what is public (' + data.checks.length + ' of 27 checks). Send it on WhatsApp and we will check the rest by hand.'));
+      pb.appendChild(document.createTextNode('this website blocked our checker, so we could check only ' + data.checks.length + ' of 27 items and we do not give it a score. Send it on WhatsApp and we will check it by hand.'));
       box.appendChild(pb);
     }
 
@@ -204,8 +204,8 @@
         .then(function (r) { return r.json(); })
         .then(function (data) {
           if (data.error) {
-            showError(box, data.error + ' Check the address and try again, or send it to us and we will check it by hand.', url);
-            track('site_check_error', { page_context: context });
+            showError(box, data.parked ? data.error + ' Check that you typed the right address.' : data.error + ' Check the address and try again, or send it to us and we will check it by hand.', url);
+            track(data.parked ? 'site_check_parked' : 'site_check_error', { page_context: context });
             return;
           }
           render(box, data, context);

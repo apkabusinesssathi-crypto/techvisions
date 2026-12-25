@@ -75,7 +75,7 @@ document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/pages.css?v=6">
+<link rel="stylesheet" href="/assets/pages.css?v=7">
 <script>try{{if(localStorage.getItem('tv-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}}catch(e){{}}</script>
 <script src="/assets/pages.js?v=4" defer></script>
 <script type="application/ld+json">{ld}</script>
@@ -1407,7 +1407,7 @@ def checker_page():
 </div></section>
 
 {cta("Want us to fix your website?", "Send your website on WhatsApp. We reply with the three fixes that will bring the most enquiries, free.", wa_text, "Get my free fixes")}
-<script src="/assets/checker.js?v=5" defer></script>
+<script src="/assets/checker.js?v=6" defer></script>
 """
     schema = {"_crumbs": [("Home", "/"), ("Free website checker", path)],
               "graph": [{"@type": "WebApplication", "name": "Free website SEO, AEO and GEO checker",
@@ -1517,7 +1517,7 @@ def google_ads_page():
 </div></section>
 
 {cta("Planning Google Ads for your project?", "Send your project, location and budget on WhatsApp. We check your landing page and share keyword volumes and click costs before you spend anything.", wa_text, "Check my project")}
-<script src="/assets/checker.js?v=5" defer></script>
+<script src="/assets/checker.js?v=6" defer></script>
 """
     schema = {"_crumbs": [("Home", "/"), ("Google Ads for real estate", path)],
               "graph": [{"@type": "Service", "name": "Google Ads for real estate", "serviceType": "Google Ads management for real estate",
@@ -1662,7 +1662,7 @@ def nagpur_list_page():
 </div></section>
 
 {cta("Looking for real estate leads in Nagpur?", "Send your project, location and budget on WhatsApp. We reply with a plan, expected leads and site visits, free.", wa_text, "Get my free plan")}
-<script src="/assets/checker.js?v=5" defer></script>
+<script src="/assets/checker.js?v=6" defer></script>
 """
     schema = {"_crumbs": [("Home", "/"), ("Best digital marketing agencies in Nagpur", path)],
               "graph": [{"@type": "ItemList", "name": "Nagpur digital marketing agencies ranked by website test",
@@ -1745,7 +1745,7 @@ def re_list_page():
 </div></section>
 
 {cta("Want leads judged by site visits?", "Send your project, city and monthly budget on WhatsApp. We reply with a plan, expected leads and site visits, free.", wa_text, "Get my free plan")}
-<script src="/assets/checker.js?v=5" defer></script>
+<script src="/assets/checker.js?v=6" defer></script>
 """
     schema = {"_crumbs": [("Home", "/"), ("Real estate digital marketing agencies in India", path)],
               "graph": [{"@type": "ItemList", "name": "Real estate digital marketing agencies ranked by website test",
