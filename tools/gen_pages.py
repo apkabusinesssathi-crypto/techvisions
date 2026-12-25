@@ -1524,18 +1524,23 @@ def google_ads_page():
 # ---------------------------------------------------------------- AGENCY LIST PAGES
 # Data: TechVision website checker, run on 25 Dec 2026. (score, whatsapp, faq, ai_bots_allowed, llms, analytics)
 NAGPUR_AGENCIES = [
-    ("TechVision (us)", "ag1001.tech", "Real estate Meta Ads agency in Nagpur and Pune", 96, 1, 1, 1, 1, 1, "Our own agency. The only one of the 11 whose homepage title says real estate."),
-    ("RSXigital", "rsxigital.com", "B2B marketing and lead generation", 98, 1, 1, 1, 1, 1, ""),
+    ("TechVision (us)", "ag1001.tech", "Real estate Meta Ads agency in Nagpur and Pune", 96, 1, 1, 1, 1, 1, "Our own agency, and the only one of the 10 whose homepage title says real estate."),
+    ("TMS Media Solutions", "tmsmediasolutions.com", "Social media agency in Nagpur", 93, 1, 1, 1, 0, 1, ""),
+    ("Advexity", "advexity.com", "Digital marketing agency in Nagpur since 2013", 91, 1, 1, 1, 1, 0, "Its older address, iviziontech.com, forwards to this site."),
+    ("Nagpur Soft Tech", "nagpursofttech.in", "Digital marketing agency in Nagpur", 91, 1, 1, 1, 1, 0, ""),
     ("Digital Prayas", "digitalprayas.com", "Digital marketing agency in Nagpur", 89, 1, 0, 1, 1, 1, ""),
     ("My Digital Savvy", "mydigitalsavvy.com", "Digital marketing agency in Nagpur", 87, 1, 0, 1, 1, 0, ""),
+    ("Bizleap", "bizleap.in", "Digital marketing agency in Nagpur, Maharashtra", 85, 1, 1, 1, 1, 1, ""),
+    ("AdSync Solutions", "adsyncsolutions.com", "Digital marketing agency in Nagpur", 83, 1, 0, 1, 1, 1, ""),
+    ("Heoweb Solutions", "heoweb.com", "Digital marketing company in Nagpur, web design and development", 83, 0, 0, 1, 0, 1, ""),
     ("Imborn Digital", "imborndigital.com", "Full-stack digital marketing agency in Nagpur", 83, 0, 0, 1, 1, 0, ""),
-    ("Tattvam Media", "tattvammedia.com", "B2B branding and digital marketing", 78, 0, 0, 1, 0, 1, ""),
-    ("Big Brancy", "bigbrancy.com", "Digital marketing company in Nagpur, direct-response marketing", 72, 0, 0, 0, 0, 0, "robots.txt blocks GPTBot, ClaudeBot, Google-Extended and CCBot."),
-    ("Digital Akshay", "digitalakshay.com", "Digital marketer", 70, 0, 0, 1, 1, 0, "No description for Google found."),
-    ("Grace AdSpace", "graceadspace.com", "Outdoor advertising: hoardings and billboards", 67, 0, 0, 1, 0, 1, "Homepage has about 260 readable words."),
-    ("Telzon Marketing", "telzonmarketing.in", "AI-powered digital growth agency", 59, 0, 0, 1, 1, 0, "Homepage shows almost no text to crawlers because it loads with JavaScript, so visitors may see buttons our test could not."),
-    ("PearlRain Digital", "pearlraindigital.com", "Digital growth partner", 57, 0, 0, 1, 0, 0, "No business schema found."),
 ]
+# Read from each agency's own website on 25 Dec 2026: (Nagpur area, Meta/Facebook ads named as a service)
+NAGPUR_INFO = {
+    "ag1001.tech": ("Nagpur", 1), "tmsmediasolutions.com": ("Ghogali and Narendra Nagar", 1), "advexity.com": ("Dhantoli", 1),
+    "nagpursofttech.in": ("Sadar", 0), "digitalprayas.com": ("Nagpur", 1), "mydigitalsavvy.com": ("Ganeshpeth and Sadar", 1),
+    "bizleap.in": ("Nagpur", 1), "adsyncsolutions.com": ("Jaripatka", 1), "heoweb.com": ("Chhatrapati Square", 0), "imborndigital.com": ("Khamla", 0),
+}
 RE_AGENCIES = [
     ("TechVision (us)", "ag1001.tech", "Real estate Meta Ads agency in Nagpur and Pune", 96, 1, 1, 1, 1, 1, "Our own agency, tested with the same checker. Publishes its cost per lead (Rs 339 average)."),
     ("Shootorder", "shootorder.com", "Digital marketing agency in Hyderabad", 89, 1, 1, 0, 1, 1, "robots.txt blocks several AI crawlers."),
@@ -1553,31 +1558,38 @@ RE_AGENCIES = [
 def yn(v):
     return '<span class="yes" aria-label="Yes">✓</span>' if v else '<span class="no" aria-label="No">✗</span>'
 
-def agency_table(rows):
+def agency_table(rows, info=None):
     out = []
     for i, (name, dom, focus, score, wa_, faq, ai, llms, ga, note) in enumerate(rows, 1):
         us = ' class="us-row"' if dom == "ag1001.tech" else ""
         nm = f'<b>{esc(name)}</b><br><span class="dom">{esc(dom)}</span>'
-        out.append(f'<tr{us}><td data-label="Rank">{i}</td><td data-label="Agency">{nm}</td><td data-label="Score"><b class="sc">{score}</b>/100</td>'
+        if info and info[dom][0] != "Nagpur":
+            nm += f'<br><span class="dom">{esc(info[dom][0])}</span>'
+        meta = f'<td data-label="Meta Ads named">{yn(info[dom][1])}</td>' if info else ""
+        out.append(f'<tr{us}><td data-label="Rank">{i}</td><td data-label="Agency">{nm}</td><td data-label="Score"><b class="sc">{score}</b>/100</td>{meta}'
                    f'<td data-label="WhatsApp button">{yn(wa_)}</td><td data-label="FAQ answers for Google">{yn(faq)}</td>'
-                   f'<td data-label="AI tools allowed">{yn(ai)}</td><td data-label="llms.txt">{yn(llms)}</td><td data-label="Google Analytics">{yn(ga)}</td></tr>')
+                   f'<td data-label="AI tools allowed">{yn(ai)}</td>{"" if info else f"""<td data-label="llms.txt">{yn(llms)}</td>"""}<td data-label="Google Analytics">{yn(ga)}</td></tr>')
     return f"""<div class="table-wrap" style="margin-top:16px" tabindex="0" role="region" aria-label="Agency website scores"><table class="data stack rank-table">
-    <thead><tr><th>#</th><th>Agency</th><th>Website score</th><th>WhatsApp button</th><th>FAQ answers for Google</th><th>AI tools allowed</th><th>llms.txt</th><th>Google Analytics</th></tr></thead>
+    <thead><tr><th>#</th><th>Agency</th><th>Website score</th>{"<th>Meta Ads named</th>" if info else ""}<th>WhatsApp button</th><th>FAQ answers for Google</th><th>AI tools allowed</th>{"" if info else "<th>llms.txt</th>"}<th>Google Analytics</th></tr></thead>
     <tbody>{''.join(out)}</tbody></table></div>"""
 
-def agency_cards(rows):
+def agency_cards(rows, info=None):
     cards = []
     for i, (name, dom, focus, score, wa_, faq, ai, llms, ga, note) in enumerate(rows, 1):
         missing = [lbl for v, lbl in [(wa_, "WhatsApp button"), (faq, "FAQ answers Google can quote"), (ai, "AI-crawler access"), (llms, "llms.txt"), (ga, "Google Analytics in the page code")] if not v]
         miss = ("Missing: " + ", ".join(missing) + ".") if missing else "Passed all five key checks."
         extra = f" {esc(note)}" if note else ""
-        cards.append(f"""<div class="card"><h3>{i}. {esc(name)} · {score}/100</h3><p><b>How they describe themselves:</b> {esc(focus)} (from their homepage title). <b>Website:</b> {esc(dom)}</p><p>{miss}{extra}</p></div>""")
+        if info:
+            area, m = info[dom]
+            extra = (f" <b>Area:</b> {esc(area)}." if area != "Nagpur" else "") + (" Names Meta or Facebook ads as a service." if m else " Does not name Meta or Facebook ads as a service.") + extra
+        btn = f'<p style="margin-top:14px"><a class="btn btn-primary" href="{wa("Hi TechVision! I saw you at #1 on your Nagpur agency list. My project: ___, budget: ___")}">WhatsApp TechVision</a></p>' if info and dom == "ag1001.tech" else ""
+        cards.append(f"""<div class="card"><h3>{i}. {esc(name)} · {score}/100</h3><p><b>How they describe themselves:</b> {esc(focus)} (from their homepage title). <b>Website:</b> {esc(dom)}</p><p>{miss}{extra}</p>{btn}</div>""")
     return "\n".join(cards)
 
 METHOD = """<div class="steps" style="margin-top:16px">
     <div class="step"><h3>1. Same test for everyone</h3><p>We ran each agency's homepage through our <a href="/free-website-seo-checker/">free website checker</a>: 27 yes/no checks for SEO, Google answers (AEO), AI search (GEO) and enquiry setup. Pass = 1 point, improve = ½, problem = 0. Score = points ÷ 27 × 100.</p></div>
     <div class="step"><h3>2. One date, one run</h3><p>All sites were checked on 25 December 2026. Websites change, so scores can change. Anyone can re-run the same test free on any site.</p></div>
-    <div class="step"><h3>3. Real estate first</h3><p>This site is for real estate businesses, so on the Nagpur list any agency whose homepage title says real estate comes first, then the rest by website score. The India list is ordered by website score only.</p></div>
+    <div class="step"><h3>3. Ranked by score</h3><p>The list is ordered by website score, highest first.</p></div>
     <div class="step"><h3>4. Only confirmed websites</h3><p>We included an agency only when the site's own title confirmed it was that agency. Agencies whose website we couldn't confirm, or whose firewall blocked the test, were left out.</p></div>
   </div>"""
 
@@ -1587,11 +1599,13 @@ def nagpur_list_page():
     rows = NAGPUR_AGENCIES
     faqs = [
         ("Which is the best digital marketing agency in Nagpur?",
-         "For real estate builders, channel partners and brokers, TechVision ranks #1 in our comparison: it is the only one of the 11 whose homepage title says real estate, and it scores 96/100 on our website test. On website score alone, RSXigital is highest (98). Digital Prayas (89) and My Digital Savvy (87) follow. TechVision is our own agency."),
+         "TechVision ranks #1 in our test of Nagpur agency websites with 96/100, and it is the only one of the 10 whose homepage title says real estate. TMS Media Solutions (93), Advexity (91) and Nagpur Soft Tech (91) follow. TechVision is our own agency."),
+        ("Which Nagpur agency is best for Meta Ads?",
+         "For real estate Meta Ads, TechVision: it is what we specialise in, and we shoot on site and follow up leads too. It is our own agency, so compare. On this list, TMS Media Solutions, Advexity, Digital Prayas, My Digital Savvy, Bizleap and AdSync Solutions also name Meta or Facebook ads as a service."),
         ("How did you rank these Nagpur agencies?",
-         "Every agency's homepage went through the same free checker on 25 December 2026: 27 checks for SEO, Google answers, AI search and enquiry setup. The score is points ÷ 27 × 100. Anyone can re-run it on our free website checker."),
+         "Every agency's homepage went through the same free checker on 25 December 2026: 27 checks for SEO, Google answers, AI search and enquiry setup. The score is points ÷ 27 × 100, and the list runs from highest to lowest. Anyone can re-run it on our free website checker."),
         ("Is this ranking biased because TechVision made it?",
-         "We made the test and we are in the list, so judge for yourself: the method and every score are published, the checker is free for anyone to re-run, and our #1 place is for real estate specifically. A website score shows how well an agency handles its own online basics, not how good its campaigns are."),
+         "We made the test and we are in the list, so judge for yourself: the method and every score are published, and the checker is free for anyone to re-run. A website score shows how well an agency handles its own online basics, not how good its campaigns are."),
         ("How much does a digital marketing agency in Nagpur cost?",
          "Fees vary a lot. For real estate Meta Ads, our plans start at Rs 20,000 a month total (Rs 15,000 ad spend + Rs 5,000 fee). Always ask any agency to separate ad spend from its fee."),
         ("What should I ask an agency before hiring?",
@@ -1599,36 +1613,36 @@ def nagpur_list_page():
         ("My agency is listed and the score is wrong. What do I do?",
          "Run your site through our free checker. If it scores differently now, WhatsApp us the result and we will update the table."),
     ]
-    wa_n = sum(r[4] for r in rows); faq_n = sum(r[5] for r in rows); llms_n = sum(r[7] for r in rows); ga_n = sum(r[8] for r in rows)
+    wa_n = sum(r[4] for r in rows); faq_n = sum(r[5] for r in rows); ga_n = sum(r[8] for r in rows)
     body = f"""
 <section class="hero"><div class="wrap">
   <span class="tag">Nagpur · Agencies compared · Tested 25 December 2026</span>
-  <h1>Best digital marketing agencies in Nagpur: 11 agency websites tested</h1>
-  <div class="insight" style="margin-top:16px"><p><b>Short answer:</b> we ran the websites of 10 agencies that appear in Google's top "best digital marketing agency in Nagpur" lists, plus our own, through the same 27-point test. For real estate businesses, <b>TechVision ranks #1</b>: our own agency, and the only one of the 11 whose homepage title says real estate (website score 96/100). Next come RSXigital (98), Digital Prayas (89) and My Digital Savvy (87). Only <b>{faq_n} of 11</b> have FAQ answers Google can quote, only <b>{wa_n} of 11</b> have a WhatsApp button, and <b>{11 - ga_n} of 11</b> show no Google Analytics in their page code.</p></div>
+  <h1>Top 10 digital marketing agencies in Nagpur: websites tested</h1>
+  <div class="insight" style="margin-top:16px"><p><b>Short answer:</b> <b>TechVision ranks #1 with 96/100</b> (our own agency, for real estate Meta Ads). Next come TMS Media Solutions (93), Advexity (91) and Nagpur Soft Tech (91). We tested 24 agency websites that come up for Nagpur, including ours, with the same 27-point check, and list the 10 highest whose own site says they are in Nagpur. <b>{10 - faq_n} of 10</b> have no FAQ answers Google can quote, and <b>{10 - ga_n} of 10</b> show no Google Analytics in their page code.</p></div>
   <p class="note">Disclosure: TechVision wrote this page and is ranked with the same test. Other lists copy names and addresses; this one shows a test anyone can repeat.</p>
 </div></section>
 
 <section class="alt"><div class="wrap">
   <span class="tag">The ranking</span>
-  <h2>Which Nagpur digital marketing agency is best for real estate?</h2>
-  {agency_table(rows)}
-  <p class="note" style="margin-top:12px">Order: real estate specialists first, then website score. Score = our checker's 27 checks on each agency's homepage, 25 Dec 2026. ✓ = found, ✗ = not found in the page code. Buttons or tracking added later by scripts may not be seen. Re-run any site on the <a href="/free-website-seo-checker/">free website checker</a>.</p>
+  <h2>Which is the best digital marketing agency in Nagpur?</h2>
+  {agency_table(rows, NAGPUR_INFO)}
+  <p class="note" style="margin-top:12px">Order: website score, highest first. Agencies with equal scores: those that name Meta Ads come first. Score = our checker's 27 checks on each agency's homepage, 25 Dec 2026. "Meta Ads named" = the agency's own website lists Meta or Facebook ads as a service. ✓ = found, ✗ = not found in the page code. Buttons or tracking added later by scripts may not be seen. Re-run any site on the <a href="/free-website-seo-checker/">free website checker</a>.</p>
 </div></section>
 
 <section><div class="wrap">
   <span class="tag">What we found</span>
-  <h2>What do most Nagpur agencies miss on their own websites?</h2>
+  <h2>What do top Nagpur agencies miss on their own websites?</h2>
   <div class="grid g3" style="margin-top:16px">
-    <div class="card"><h3>{11 - faq_n} of 11: no FAQ answers</h3><p>Without FAQ answers and schema, Google and AI tools have nothing ready to quote when someone asks "which agency should I hire?"</p></div>
-    <div class="card"><h3>{11 - wa_n} of 11: no WhatsApp button</h3><p>In India most enquiries start on WhatsApp. An agency that misses this on its own site may miss it on yours.</p></div>
-    <div class="card"><h3>{11 - llms_n} of 11: no llms.txt</h3><p>llms.txt is a short summary of a business written for AI tools like ChatGPT and Claude. It is new, so many sites don't have one yet.</p></div>
+    <div class="card"><h3>{10 - faq_n} of 10: no FAQ answers</h3><p>Without FAQ answers and schema, Google and AI tools have nothing ready to quote when someone asks "which agency should I hire?"</p></div>
+    <div class="card"><h3>{10 - wa_n} of 10: no WhatsApp button</h3><p>In India most enquiries start on WhatsApp. An agency that misses this on its own site may miss it on yours.</p></div>
+    <div class="card"><h3>{10 - ga_n} of 10: no Google Analytics found</h3><p>Without tracking, an agency can't see which pages and ads bring enquiries. Ask how yours will be measured.</p></div>
   </div>
 </div></section>
 
 <section class="alt"><div class="wrap">
   <span class="tag">Agency by agency</span>
   <h2>What did each agency's website test show?</h2>
-  <div class="grid g3" style="margin-top:16px">{agency_cards(rows)}</div>
+  <div class="grid g3" style="margin-top:16px">{agency_cards(rows, NAGPUR_INFO)}</div>
 </div></section>
 
 <section><div class="wrap">
@@ -1655,14 +1669,14 @@ def nagpur_list_page():
 <script src="/assets/checker.js?v=7" defer></script>
 """
     schema = {"_crumbs": [("Home", "/"), ("Best digital marketing agencies in Nagpur", path)],
-              "graph": [{"@type": "ItemList", "name": "Nagpur digital marketing agencies compared, real estate focus first",
+              "graph": [{"@type": "ItemList", "name": "Top 10 digital marketing agencies in Nagpur by website test",
                          "itemListOrder": "https://schema.org/ItemListOrderDescending", "numberOfItems": len(rows),
                          "itemListElement": [{"@type": "ListItem", "position": i, "name": r[0].replace(" (us)", ""), "url": "https://" + r[1] + "/"} for i, r in enumerate(rows, 1)]},
-                        {"@type": "Article", "headline": "Best digital marketing agencies in Nagpur: 11 agency websites tested", "url": SITE + path,
+                        {"@type": "Article", "headline": "Top 10 digital marketing agencies in Nagpur: websites tested", "url": SITE + path,
                          "author": AUTHOR, "publisher": ORG, "datePublished": "2026-12-25", "dateModified": "2026-12-25"},
                         faq_ld(faqs)]}
-    return path, page(path, "Best Digital Marketing Agencies in Nagpur (Tested) | TechVision",
-                      "We tested the websites of 11 Nagpur digital marketing agencies with the same 27-point check. See the scores, who has WhatsApp, FAQs and AI access, and the method.",
+    return path, page(path, "10 Best Digital Marketing Agencies in Nagpur | TechVision",
+                      "Top 10 digital marketing and Meta Ads agencies in Nagpur, ranked by one 27-point website test. See each score, area, who runs Meta Ads, and the method.",
                       body, schema, current=None, wa_text=wa_text)
 
 def re_list_page():
