@@ -2054,18 +2054,22 @@ window.gtag = function(){ dataLayer.push(arguments); };
   #tvIntro .in-skip:hover { background: #0B1220; } #tvIntro .in-skip:focus-visible { outline: 3px solid #FF8A4F; outline-offset: 3px; }
   #tvIntro .in-bar { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: #FF5C28; transform: scaleX(0); transform-origin: 0 50%; z-index: 3; }
   @media (min-aspect-ratio: 43/20) { #tvIntro video { object-fit: contain; } }
-  @media (max-aspect-ratio: 1/1) {                       /* phone and upright tablet: the scene fills the whole screen */
-    #tvIntro video { object-position: 50% 70%; transform-origin: 30% 40%; }
-    #tvIntro .in-name { display: block; position: absolute; left: 18px; top: max(14px, env(safe-area-inset-top)); z-index: 2; color: #0B1220; font: 800 27px/44px 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; letter-spacing: -.035em; } #tvIntro .in-name i { color: #FF5C28; font-style: normal; }
-    #tvIntro .in-text { display: block; position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 0 16px calc(14px + min(2.4vh, 20px) + env(safe-area-inset-bottom)); text-align: center; color: #fff; }
-    #tvIntro .in-text b { display: block; font: 800 clamp(19px, 5.7vw, 34px)/1.2 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; letter-spacing: -.025em; margin-bottom: 10px; }
-    #tvIntro .in-text ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 460px; margin: 0 auto; padding: 0; }
-    #tvIntro .in-text li { background: #fff; color: #0B1220; border-radius: 11px; padding: 8px 4px; font-weight: 700; font-size: clamp(14px, 3.9vw, 17px); line-height: 1.25; white-space: nowrap; }
-    #tvIntro:not(.play) .in-text { visibility: hidden; } #tvIntro.play .in-text b { animation: inPop .5s .3s cubic-bezier(.2,1.3,.4,1) both; }
-    #tvIntro.play .in-text li { animation: inPop .5s cubic-bezier(.2,1.5,.4,1) both; }
-    #tvIntro.play .in-text li:nth-child(1) { animation-delay: 1.7s; } #tvIntro.play .in-text li:nth-child(2) { animation-delay: 2s; } #tvIntro.play .in-text li:nth-child(3) { animation-delay: 2.3s; } #tvIntro.play .in-text li:nth-child(4) { animation-delay: 2.6s; }
+  @media (max-aspect-ratio: 1/1) {                       /* phone and upright tablet: the whole video, smaller, nothing cut off */
+    html.intro-on, html.intro-ready, #tvIntro { background: radial-gradient(60vmax 50vmax at 12% 8%, #FFC9A8 0, transparent 70%), radial-gradient(60vmax 50vmax at 92% 92%, #B9CCFF 0, transparent 70%), #F6EEE8; }
+    #tvIntro { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 64px 12px 24px; }
+    #tvIntro .in-bg { display: none; }
+    #tvIntro .in-name { display: block; order: 1; margin-bottom: clamp(14px, 3vh, 30px); color: #0B1220; font: 800 clamp(32px, 9.4vw, 56px)/1.1 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; letter-spacing: -.04em; } #tvIntro .in-name i { color: #FF5C28; font-style: normal; }
+    #tvIntro video { order: 2; position: relative; inset: auto; flex: none; width: 100%; max-width: 720px; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 18px; background: #A9B3BF; box-shadow: 0 26px 50px -18px rgba(15,23,42,.5), 0 0 0 5px #fff; transform-origin: 50% 40%; }
+    #tvIntro .in-text { display: block; order: 3; width: 100%; max-width: 520px; padding: clamp(20px, 4vh, 38px) 4px 0; text-align: center; color: #0B1220; }
+    #tvIntro .in-text b { display: block; font: 800 clamp(20px, 6.2vw, 36px)/1.2 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; letter-spacing: -.03em; margin-bottom: clamp(12px, 2.2vh, 20px); }
+    #tvIntro .in-text ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; }
+    #tvIntro .in-text li { background: #fff; color: #0B1220; border-radius: 13px; padding: 13px 4px; font-weight: 700; font-size: clamp(14px, 4vw, 18px); line-height: 1.25; white-space: nowrap; box-shadow: 0 6px 16px -8px rgba(15,23,42,.35); }
+    #tvIntro:not(.play) .in-text li { opacity: 0; }
+    #tvIntro.play .in-text li { animation: inPop .5s cubic-bezier(.2,1.5,.4,1) both; }          /* one by one, as the shutter goes up */
+    #tvIntro.play .in-text li:nth-child(1) { animation-delay: 2.9s; } #tvIntro.play .in-text li:nth-child(2) { animation-delay: 3.4s; } #tvIntro.play .in-text li:nth-child(3) { animation-delay: 3.9s; } #tvIntro.play .in-text li:nth-child(4) { animation-delay: 4.4s; }
+    html[data-theme="dark"].intro-on, html[data-theme="dark"].intro-ready, html[data-theme="dark"] #tvIntro { background: radial-gradient(60vmax 50vmax at 12% 8%, #6B2A12 0, transparent 70%), radial-gradient(60vmax 50vmax at 92% 92%, #1E3A8A 0, transparent 70%), #05070D; }
+    html[data-theme="dark"] #tvIntro .in-name, html[data-theme="dark"] #tvIntro .in-text { color: #fff; }
   }
-  @media (max-aspect-ratio: 1/1) and (min-aspect-ratio: 5/8) { #tvIntro video { object-position: 50% 55%; } }
   @keyframes inPop { from { transform: translateY(22px) scale(.7); opacity: 0; } }
 
   /* the video zooms into the shop and clears */
@@ -2125,11 +2129,11 @@ window.gtag = function(){ dataLayer.push(arguments); };
     if (!force && (nav === 'back_forward' || (nav !== 'reload' && /(^|\.)ag1001\.tech$/.test(from)) || location.hash || n.saveData || /2g/.test(n.effectiveType || '') ||
       matchMedia('(prefers-reduced-motion: reduce)').matches || /bot|crawl|spider|google-|inspection|lighthouse|pagespeed|headless-check/i.test(navigator.userAgent))) return;
   } catch (e) { return; }
-  var tall = matchMedia('(max-aspect-ratio: 1/1)').matches, f = '/assets/intro/shop-' + (tall ? 'phone' : 'wide'), q = '?v=3',
-    tiny = tall ? 'data:image/webp;base64,UklGRrABAABXRUJQVlA4IKQBAAAwCACdASokAE4APtlWokyoJKMiMzjsAQAbCWMAxbxfVgCGaUG8fnHjXkdBSVEH2uCbGlDkExwiji0gHyuYZtTImkRWfuv05l1+0AD+7juJEY6THL8H4S284UU7r/VdkLFo5f4z2qrbmf2R80M1z9NSLLeKaVUmSmtscJ8Jqg91Mu5DgfYMEeTnQWBA4fOWzKDyiSGcE8ZgYegyU2fVUqLIKd7GHvEB62zzfF8kYfVdKS77vsn/1Inx90fCglBfc0XRm0FUPmckilzpIW4GCAxbc2xILzWiAQ5VLxi/o/cwX/mz9toD0TyfDAdGC8z6Rkvrji9M5IL71vI4iCQGe0irs2nYKMxocppXcayUUOowaP0sNmXNVIe02ncye4txo9djLZ98GfgkZRCcj9aHMVCktULIqY3+uTQc3QyrLGthyzf8w7z9YmUTF1map8BZCwi5OTzM34sdrKQ0XDckEY4Kmu9MkpUMwUW7yuwhpVhl/+b8Ln2a0zMlfjRVy0JcHMT4/zK7xOnuVs1hXTd4tuz/DfWXYrq9u+UWagfErd3keKYHAAA=' : 'data:image/webp;base64,UklGRm4BAABXRUJQVlA4IGIBAADQCACdASpAACQAPt1eqE2opSOiMBVaqRAbiUAY9YEBy5w/TQIxG0SeSxNyXBxPKL+JB+66E30EODhwEPPVfalilJsT868/QG8Q/zVFeUMQAP7x187DUoyEE+098xmycVNmW7Jf3wiQP5NMm408Rojp6C4Q5eLR1v3LFkdDEAhASl04OHPAdVE/maWx3o/SWeRNcC5y4buU1oXSkFAFvArnqyf3j+IqV/fFlNXDJ5+5GimHYiUjK70uwpu4QaF1O0ACSH3hUqJanUcRQ2wHknu6fsMAU5YayCXjYWXdO6aaGY3HcORmZZium3EBp44gFFklHza629zg+FQMIXrrPpt4vCoZwFuCldtbBShxyhW7uFjLmQSqmkD6/0CcoIXHwbIVfABC3Bw8/cKtJ/Y/MQU0cMFKX6oJWCp6OeJWA5/D3Gs29kp+MsUvcRTNIXsLf4U4tS7uJ9nMKFTXmXvtQsegAAA=';   // blurred first picture, so even a slow phone shows the shop at once
+  var tall = matchMedia('(max-aspect-ratio: 1/1)').matches, f = '/assets/intro/shop-' + (tall ? 'phone' : 'wide'), q = '?v=4',
+    tiny = 'data:image/webp;base64,UklGRm4BAABXRUJQVlA4IGIBAADQCACdASpAACQAPt1eqE2opSOiMBVaqRAbiUAY9YEBy5w/TQIxG0SeSxNyXBxPKL+JB+66E30EODhwEPPVfalilJsT868/QG8Q/zVFeUMQAP7x187DUoyEE+098xmycVNmW7Jf3wiQP5NMm408Rojp6C4Q5eLR1v3LFkdDEAhASl04OHPAdVE/maWx3o/SWeRNcC5y4buU1oXSkFAFvArnqyf3j+IqV/fFlNXDJ5+5GimHYiUjK70uwpu4QaF1O0ACSH3hUqJanUcRQ2wHknu6fsMAU5YayCXjYWXdO6aaGY3HcORmZZium3EBp44gFFklHza629zg+FQMIXrrPpt4vCoZwFuCldtbBShxyhW7uFjLmQSqmkD6/0CcoIXHwbIVfABC3Bw8/cKtJ/Y/MQU0cMFKX6oJWCp6OeJWA5/D3Gs29kp+MsUvcRTNIXsLf4U4tS7uJ9nMKFTXmXvtQsegAAA=';   // blurred first picture, so even a slow phone shows the shop at once
   var box = document.createElement('div'); box.id = 'tvIntro'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Opening animation');
   box.innerHTML = '<div class="in-bg" style="background-image:url(' + tiny + ')"></div>' +
-    '<video muted playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture poster="' + f + '.webp' + q + '" src="' + f + '.mp4' + q + '"></video>' +
+    '<video style="background:center/cover url(' + tiny + ')" muted playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture poster="' + f + '.webp' + q + '" src="' + f + '.mp4' + q + '"></video>' +
     '<div class="in-name" aria-hidden="true">TechVision<i>.</i></div>' +
     '<div class="in-text"><b>Open your doors to real buyers</b><ul><li>Meta Ads</li><li>Instagram Ads</li><li>WhatsApp Marketing</li><li>Lead Generation</li></ul></div>' +
     '<button class="in-skip" type="button">Skip</button><div class="in-bar"></div>';
@@ -2174,11 +2178,14 @@ window.gtag = function(){ dataLayer.push(arguments); };
     t0 = Date.now(); track('intro_shown');
     v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () { end('intro_blocked'); });
     setTimeout(function () { if (!playing && v.readyState < 3) end('intro_slow'); }, 4500);   // slow network: never keep a visitor waiting
-    setTimeout(function () { end('intro_slow'); }, 11000);
+    var last = -1, stuck = 0, w = setInterval(function () {                                    // never cut the video short: leave only if it truly stops moving
+      if (over) return clearInterval(w);
+      stuck = v.currentTime === last ? stuck + 1 : 0; last = v.currentTime; if (stuck >= 6 && !v.ended) end('intro_slow');
+    }, 1000);
   }
   v.addEventListener('playing', function () { playing = true; box.classList.add('play'); });
   v.addEventListener('timeupdate', function () { if (v.duration) bar.style.cssText = 'transition:transform .28s linear;transform:scaleX(' + Math.min(1, (v.currentTime + .25) / v.duration) + ')'; });
-  v.addEventListener('ended', function () { ready(function () { if (!over) show(); }); setTimeout(function () { end('intro_finished'); }, 650); });
+  v.addEventListener('ended', function () { ready(function () { if (!over) show(); }); setTimeout(function () { end('intro_finished'); }, 350); });
   v.addEventListener('error', function () { end('intro_blocked'); });
   box.addEventListener('click', function (e) { e.stopPropagation(); end('intro_skipped'); });   // so Skip does not also start the music
   box.addEventListener('touchstart', function (e) { e.stopPropagation(); }, { passive: true });
