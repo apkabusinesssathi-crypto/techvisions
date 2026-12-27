@@ -20,6 +20,7 @@
     document.head.appendChild(s);
   }
   // Wait until the page itself has finished, so the site is never slowed down.
-  function later() { setTimeout(load, 1200); }
+  // and until the opening scene has finished.
+  function later() { if (document.documentElement.classList.contains('intro-on')) setTimeout(later, 400); else setTimeout(load, 1200); }
   if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
 })();

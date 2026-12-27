@@ -2041,9 +2041,87 @@ window.gtag = function(){ dataLayer.push(arguments); };
     .pl-tab { grid-column: span 2; padding: 12px 4px; } .pl-tab:nth-child(n+4) { grid-column: span 3; }
     .pl-tab b { font-size: .92rem; } .pl-tab small { font-size: .82rem; }
   }
+  /* =====================================================================
+     OPENING SCENE: the shop shutter goes up, then the camera walks in to the site
+     ===================================================================== */
+  html.intro-on { overflow: hidden; }
+  #tvIntro { position: fixed; inset: 0; z-index: 9990; background: #12202F; display: grid; place-items: center; overflow: hidden; cursor: pointer; }
+  #tvIntro .in-bg { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: blur(26px) brightness(.8); }
+  #tvIntro .in-stage { position: relative; width: min(100vw, 177.78vh); width: min(100vw, 177.78dvh); }
+  #tvIntro video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; transform-origin: 49% 47%; }
+  #tvIntro .in-top, #tvIntro .in-text { display: none; }
+  #tvIntro .in-skip { position: absolute; right: max(18px, env(safe-area-inset-right)); top: max(18px, env(safe-area-inset-top)); z-index: 3; min-height: 46px; padding: 0 20px; border: 0; border-radius: 99px; background: rgba(11,18,32,.82); color: #fff; font: 700 15px 'Inter', sans-serif; cursor: pointer; }
+  #tvIntro .in-skip:hover { background: #0B1220; } #tvIntro .in-skip:focus-visible { outline: 3px solid #FF8A4F; outline-offset: 3px; }
+  #tvIntro .in-bar { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: #FF5C28; transform: scaleX(0); transform-origin: 0 50%; z-index: 3; }
+  #tvIntro.go video { transform: scale(3.4); transition: transform .85s cubic-bezier(.6,.02,.8,.4); }
+  #tvIntro.go { opacity: 0; transition: opacity .5s .38s ease; pointer-events: none; }
+  #tvIntro.skip { opacity: 0; transition: opacity .28s ease; pointer-events: none; }
+  @media (max-aspect-ratio: 1/1) {
+    #tvIntro { align-content: center; justify-items: stretch; }
+    #tvIntro .in-bg { filter: blur(30px) brightness(.32) saturate(1.2); }
+    #tvIntro .in-stage { width: 100%; max-width: 620px; justify-self: center; overflow: hidden; }
+    #tvIntro video { aspect-ratio: 8 / 9; max-height: 56vh; object-fit: cover; object-position: 50% 60%; transform-origin: 28% 40%; }
+    #tvIntro .in-top { display: block; position: relative; text-align: center; padding: 0 20px 18px; color: #fff; font: 800 30px/1.1 'Plus Jakarta Sans', 'Inter', sans-serif; letter-spacing: -.03em; } #tvIntro .in-top i { color: #FF7A45; font-style: normal; }
+    #tvIntro .in-text { display: block; position: relative; padding: 20px 20px 0; text-align: center; color: #fff; }
+    #tvIntro .in-text b { display: block; font: 800 24px/1.2 'Plus Jakarta Sans', 'Inter', sans-serif; letter-spacing: -.025em; margin-bottom: 14px; }
+    #tvIntro .in-text ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 9px; max-width: 420px; margin: 0 auto; padding: 0; }
+    #tvIntro .in-text li { background: rgba(255,255,255,.14); border-radius: 13px; padding: 12px 6px; font: 700 15px/1.25 'Inter', sans-serif; animation: inPop .45s cubic-bezier(.2,1.4,.4,1) both; }
+    #tvIntro .in-text li:nth-child(1) { animation-delay: 2.0s; } #tvIntro .in-text li:nth-child(2) { animation-delay: 2.3s; } #tvIntro .in-text li:nth-child(3) { animation-delay: 2.6s; } #tvIntro .in-text li:nth-child(4) { animation-delay: 2.9s; }
+  }
+  /* most phones, once the browser's own bars are counted: name and Skip share one row, so the whole shop sign fits */
+  @media (max-aspect-ratio: 1/1) and (max-width: 560px) and (max-height: 780px) {
+    #tvIntro { align-content: start; }
+    #tvIntro .in-skip { top: 10px; right: 14px; }
+    #tvIntro .in-top { text-align: left; padding: 18px 16px 16px; font-size: 26px; height: 66px; }
+    #tvIntro video { max-height: calc(100vh - 252px); max-height: calc(100dvh - 252px); object-position: 50% 0; }
+    #tvIntro .in-text { padding-top: 14px; } #tvIntro .in-text b { font-size: 21px; margin-bottom: 11px; } #tvIntro .in-text li { padding: 9px 4px; }
+  }
+  @keyframes inPop { from { transform: translateY(18px) scale(.8); opacity: 0; } }
 </style>
 </head>
 <body>
+<!-- OPENING SCENE: once per visit. Skipped for slow or data-saver connections, reduced motion, and links that point to a section.
+     Preview any time: /?intro=1   Switch off: set ON to false -->
+<script>
+(function () {
+  var ON = true, d = document.documentElement, force = /[?&]intro=1/.test(location.search), t0 = Date.now();
+  try {
+    var n = navigator.connection || {};
+    if (!ON) return;
+    if (!force && (sessionStorage.getItem('tvIntro') || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches || n.saveData || /2g/.test(n.effectiveType || ''))) return;
+    sessionStorage.setItem('tvIntro', '1');
+  } catch (e) { return; }
+  var tall = matchMedia('(max-aspect-ratio: 1/1)').matches, f = '/assets/intro/shop-' + (tall ? 'phone' : 'wide');
+  var box = document.createElement('div'); box.id = 'tvIntro'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Opening animation');
+  box.innerHTML = '<div class="in-bg" style="background-image:url(' + f + '.webp)"></div>' +
+    '<div class="in-top" aria-hidden="true">TechVision<i>.</i></div>' +
+    '<div class="in-stage"><video muted playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture poster="' + f + '.webp" src="' + f + '.mp4"></video></div>' +
+    '<div class="in-text"><b>Open your doors to real buyers</b><ul><li>Meta Ads</li><li>Instagram Ads</li><li>WhatsApp Marketing</li><li>Lead Generation</li></ul></div>' +
+    '<button class="in-skip" type="button">Skip</button><div class="in-bar"></div>';
+  d.classList.add('intro-on'); document.body.appendChild(box);
+  var v = box.querySelector('video'), bar = box.querySelector('.in-bar'), over = false, playing = false;
+  function track(name) { if (window.gtag) gtag('event', name, { seconds: Math.round((Date.now() - t0) / 1000) }); }
+  function end(how) {
+    if (over) return; over = true;
+    box.classList.add(how); d.classList.remove('intro-on'); track(how === 'go' ? 'intro_finished' : 'intro_skipped');
+    document.removeEventListener('keydown', key);
+    setTimeout(function () { v.pause(); box.remove(); }, how === 'go' ? 950 : 320);
+  }
+  function key(e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); end('skip'); } }
+  v.muted = true;
+  v.addEventListener('playing', function () { playing = true; });
+  v.addEventListener('timeupdate', function () { if (v.duration) bar.style.cssText = 'transition:transform .28s linear;transform:scaleX(' + Math.min(1, (v.currentTime + .25) / v.duration) + ')'; });
+  v.addEventListener('ended', function () { setTimeout(function () { end('go'); }, 900); });
+  v.addEventListener('error', function () { end('skip'); });
+  box.addEventListener('click', function (e) { e.stopPropagation(); end('skip'); });   // so Skip does not also start the music
+  box.addEventListener('touchstart', function (e) { e.stopPropagation(); }, { passive: true });
+  document.addEventListener('keydown', key);
+  var p = v.play(); if (p && p.catch) p.catch(function () { end('skip'); });
+  setTimeout(function () { if (!playing) end('skip'); }, 3000);   // slow network: never keep a visitor waiting
+  setTimeout(function () { end('skip'); }, 9000);
+  track('intro_shown');
+})();
+</script>
 
 <div class="cursor-glow" id="cursorGlow"></div>
 
