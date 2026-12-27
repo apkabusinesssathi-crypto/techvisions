@@ -21,6 +21,6 @@
   }
   // Wait until the page itself has finished, so the site is never slowed down.
   // and until the opening scene has finished.
-  function later() { if (document.documentElement.classList.contains('intro-on')) setTimeout(later, 400); else setTimeout(load, 1200); }
+  function later() { if (/intro-|site-/.test(document.documentElement.className)) setTimeout(later, 400); else setTimeout(load, 1200); }
   if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
 })();
