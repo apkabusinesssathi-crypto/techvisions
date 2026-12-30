@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027: write your name in fireworks and send it</title>
+<meta name="description" content="Write your name or shop name in New Year fireworks, send it on WhatsApp, and play the 30-second fireworks game. Free, no login. Made by TechVision, Nagpur.">
+<link rel="canonical" href="https://ag1001.tech/new-year/">
+<meta name="referrer" content="strict-origin">
+<meta name="theme-color" content="#070B1E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechVision">
+<meta property="og:url" content="https://ag1001.tech/new-year/">
+<meta property="og:title" content="A New Year surprise is waiting for you">
+<meta property="og:description" content="Tap to light the rocket and see who sent it.">
+<meta property="og:image" content="https://ag1001.tech/assets/new-year/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Happy New Year 2027 written in fireworks over a city at night">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preload" href="/fonts/baloo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Analytics. The page address is sent without the part after #, so the names people type never leave their phone.
+  window.dataLayer = window.dataLayer || []; function gtag(){ dataLayer.push(arguments); }
+  if (location.hostname === 'ag1001.tech') {
+    var ga = document.createElement('script'); ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-9WZXVV1ZJE'; document.head.appendChild(ga);
+    gtag('js', new Date()); gtag('config', 'G-9WZXVV1ZJE', { page_location: 'https://ag1001.tech/new-year/' });
+  }
+</script>
+<style>
+  @font-face { font-family: 'Baloo 2'; font-weight: 400 800; font-display: swap; src: url(/fonts/baloo-2-devanagari-wght-normal.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+  @font-face { font-family: 'Baloo 2'; font-weight: 400 800; font-display: swap; src: url(/fonts/baloo-2-latin-wght-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+200E-206F, U+20AC, U+2122, U+2212; }
+  :root { --night: #070B1E; --ground: #0A0F26; --line: #2A3566; --ink: #F4F1E8; --soft: #B9C1E4; --gold: #FFC83D; --coral: #FF6B4A; --wa: #0B7A3B; }
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; overflow: hidden; background: var(--night); color: var(--ink); font-family: 'Baloo 2', 'Noto Sans Devanagari', system-ui, sans-serif; overscroll-behavior: none; }
+  button, input, a { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 0; background: none; touch-action: manipulation; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  canvas { position: absolute; left: 0; display: block; pointer-events: none; }
+  #world { position: fixed; inset: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; background: linear-gradient(#050817 0%, #0C1440 38%, #2B2766 66%, #6E3F78 84%, #C8655E 100%); }
+  #sky, #fx, #mk { top: 0; width: 100%; height: 100%; }
+  #flash { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(70vmax 60vmax at 50% 30%, rgba(255,214,150,.55), transparent 70%); }
+  #txt { left: 50%; opacity: 0; transition: opacity .7s, top .7s cubic-bezier(.2,.9,.3,1), transform .7s cubic-bezier(.2,.9,.3,1); }
+  #txt.on { opacity: 1; }
+  #cityBox { position: absolute; left: 0; right: 0; transition: bottom .7s cubic-bezier(.2,.9,.3,1); pointer-events: none; }
+  #cityBox canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  #cityBox::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 70vh; background: var(--ground); }
+  #glow { opacity: 0; mix-blend-mode: screen; }
+
+  .top { position: fixed; z-index: 5; left: 0; right: 0; top: 0; padding: max(10px, env(safe-area-inset-top)) 14px 0; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+  .top > * { pointer-events: auto; }
+  .brand { display: flex; align-items: center; gap: 9px; min-height: 44px; font-weight: 700; font-size: 18px; text-decoration: none; }
+  .brand i { width: 30px; height: 30px; border-radius: 9px; background: var(--coral); color: #1B0A05; display: grid; place-items: center; font: 800 14px/1 'Baloo 2', sans-serif; padding-top: 2px; }
+  .round { width: 44px; height: 44px; border-radius: 50%; background: rgba(8,12,34,.62); display: grid; place-items: center; }
+
+  /* arrival */
+  #arrive { position: fixed; z-index: 3; left: 0; right: 0; top: 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 74px 22px 0; transition: opacity .3s; }
+  #arrive h1 { font-weight: 800; font-size: clamp(30px, 9vw, 54px); line-height: 1.08; letter-spacing: -.01em; max-width: 13em; text-wrap: balance; }
+  #arrive h1 em { font-style: normal; color: var(--gold); overflow-wrap: anywhere; }
+  #rocket { position: fixed; z-index: 3; left: 50%; width: 128px; margin-left: -64px; padding: 0; transition: bottom .7s; }
+  #rocket svg { display: block; width: 100%; overflow: visible; }
+  #rocket .fz { opacity: 0; } #rocket.lit .fz { opacity: 1; animation: fz .12s infinite alternate; } @keyframes fz { to { transform: scale(1.7) rotate(40deg); } }
+  #rocket:not(.lit) svg { animation: wob 2.6s ease-in-out infinite; transform-origin: 50% 100%; } @keyframes wob { 0%, 62%, 100% { transform: none; } 68% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } 82% { transform: rotate(-3deg); } }
+  #rocket.lit svg { animation: shk .09s infinite; } @keyframes shk { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+
+  /* ground: the controls stand on it, under the city */
+  #panel { position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; background: var(--ground); padding: 14px 18px max(14px, env(safe-area-inset-bottom)); display: flex; justify-content: center; }
+  .pane { width: 100%; max-width: 460px; text-align: center; animation: up .5s cubic-bezier(.2,.9,.3,1) both; } @keyframes up { from { transform: translateY(24px); opacity: 0; } }
+  .pane h2 { font-weight: 800; font-size: clamp(22px, 6.2vw, 28px); line-height: 1.15; text-wrap: balance; }
+  .pane p { color: var(--soft); font-size: 16px; line-height: 1.35; margin-top: 3px; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 52px; padding: 9px 16px 7px; border-radius: 15px; font-weight: 800; font-size: 19px; line-height: 1.2; text-decoration: none; margin-top: 10px; transition: transform .12s; }
+  .btn:active { transform: scale(.97); }
+  .gold { background: var(--gold); color: #221500; } .wa { background: var(--wa); color: #fff; } .line { background: #18204A; color: var(--ink); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .two .btn { font-size: 17px; min-height: 48px; padding-inline: 8px; }
+  .field { display: block; text-align: left; margin-top: 9px; } .field span { display: block; font-size: 15px; color: var(--soft); margin-bottom: 3px; }
+  .field input { width: 100%; height: 52px; border-radius: 15px; border: 2px solid #4A58A0; background: #11183C; padding: 4px 16px 0; font-size: 20px; font-weight: 700; } .field input::placeholder { color: #8E99CC; font-weight: 500; }
+  .field input:focus { outline: none; border-color: var(--gold); }
+  .langs { display: flex; gap: 8px; margin-top: 10px; } .langs button { flex: 1; min-height: 44px; border-radius: 12px; background: #11183C; color: var(--soft); font-weight: 700; font-size: 16px; padding-top: 3px; border: 2px solid transparent; } .langs [aria-pressed=true] { border-color: var(--gold); color: #fff; }
+  .made { display: inline-flex; align-items: center; min-height: 40px; margin-top: 6px; font-size: 15px; color: var(--soft); text-decoration: none; } .made b { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; margin-left: 5px; }
+  .err { color: #FFB3A1 !important; }
+
+  /* game */
+  #hud { position: fixed; z-index: 4; left: 0; right: 0; top: max(62px, calc(env(safe-area-inset-top) + 56px)); padding: 0 16px; pointer-events: none; display: flex; justify-content: space-between; align-items: flex-start; }
+  #hud b { display: block; font-weight: 800; font-size: 40px; line-height: .95; font-variant-numeric: tabular-nums; } #hud small { font-size: 15px; color: var(--soft); font-weight: 600; } #hud div:last-child { text-align: right; } #hud .low { color: #FF9A7E; }
+  .pop { position: fixed; z-index: 4; pointer-events: none; font-weight: 800; font-size: 26px; transform: translate(-50%,-50%); animation: pop .85s ease-out both; white-space: nowrap; text-shadow: 0 2px 8px #050817; } @keyframes pop { 0% { transform: translate(-50%,-30%) scale(.4); opacity: 0; } 25% { transform: translate(-50%,-70%) scale(1.15); opacity: 1; } 100% { transform: translate(-50%,-190%) scale(1); opacity: 0; } }
+  #count { position: fixed; z-index: 4; inset: 0; display: grid; place-items: center; pointer-events: none; font-weight: 800; font-size: 34vmin; color: var(--gold); padding-bottom: 14vh; } #count span { animation: cnt .8s both; text-align: center; line-height: 1; } @keyframes cnt { from { transform: scale(2.2); opacity: 0; } 40% { transform: scale(1); opacity: 1; } to { opacity: 0; transform: scale(.8); } }
+  .score { font-weight: 800; font-size: 60px; line-height: .95; color: var(--gold); } .score small { font-size: 22px; color: var(--ink); margin-left: 8px; }
+
+  /* the status picture */
+  #pic { position: fixed; inset: 0; z-index: 9; background: rgba(4,7,20,.9); display: grid; place-items: center; padding: 16px; } #pic > div { width: min(360px, 100%); text-align: center; } #pic img { display: block; margin: 0 auto; height: min(62vh, 560px); border-radius: 18px; box-shadow: 0 20px 60px #000; }
+  @media (min-width: 900px) and (min-height: 620px) { #rocket { width: 160px; margin-left: -80px; } .pane { padding-block: 4px; } }
+  @media (max-height: 600px) { .pane h2 { font-size: 21px; } .btn { min-height: 46px; margin-top: 8px; font-size: 17px; } .two .btn { min-height: 44px; font-size: 16px; } .field input { height: 46px; } #rocket { width: 96px; margin-left: -48px; } #arrive { padding-top: 62px; } .score { font-size: 46px; } }
+  @media (orientation: landscape) and (max-height: 500px) { #panel { padding-block: 8px; } .pane { max-width: 760px; } .pane p, .made { display: none; } #arrive h1 { font-size: 26px; max-width: none; } #rocket { width: 72px; margin-left: -36px; } .wide2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; } }
+  @media (prefers-reduced-motion: reduce) { #rocket svg { animation: none !important; } }
+</style>
+</head>
+<body>
+<div id="world">
+  <canvas id="sky"></canvas><div id="flash"></div><canvas id="fx"></canvas><canvas id="mk"></canvas><canvas id="txt"></canvas>
+  <div id="cityBox"><canvas id="city"></canvas><canvas id="glow"></canvas><canvas id="win"></canvas></div>
+</div>
+
+<div class="top">
+  <a class="brand" href="/" id="home"><i aria-hidden="true">TV</i>TechVision</a>
+  <button class="round" id="snd" type="button"></button>
+</div>
+
+<main>
+  <div id="arrive"><h1 id="hello"></h1></div>
+  <button id="rocket" type="button" aria-label="Light the rocket">
+    <svg viewBox="0 0 128 250" aria-hidden="true">
+      <rect x="61" y="120" width="6" height="130" rx="3" fill="#A9743F"/>
+      <path d="M40 60 h48 v92 a8 8 0 0 1-8 8 H48 a8 8 0 0 1-8-8Z" fill="#FF6B4A"/><path d="M40 78h48v18H40zM40 118h48v18H40z" fill="#FFC83D"/><path d="M40 60h12v100h-4a8 8 0 0 1-8-8Z" fill="#fff" opacity=".22"/>
+      <path d="M64 4 C74 22 92 42 94 60 H34 C36 42 54 22 64 4Z" fill="#F4F1E8"/><path d="M64 4 C58 22 48 42 47 60 H34 C36 42 54 22 64 4Z" fill="#C9CFEA"/>
+      <path d="M80 160 c2 16 18 10 20 24 s-12 12-10 24" fill="none" stroke="#F4F1E8" stroke-width="4" stroke-linecap="round"/>
+      <g class="fz" style="transform-origin:90px 208px"><path d="M90 190l5 12 13 1-10 8 4 13-12-8-12 8 4-13-10-8 13-1z" fill="#FFE27A"/></g>
+    </svg>
+  </button>
+  <div id="hud" hidden><div><b id="hs">0</b><small id="hc">Score</small></div><div><b id="ht">30</b><small id="hl">City lit 0%</small></div></div>
+  <div id="count" hidden></div>
+</main>
+
+<section id="panel" aria-live="polite">
+  <div class="pane" id="p-tap"><button class="btn gold" id="tapBtn" type="button">Light the rocket</button></div>
+
+  <div class="pane" id="p-beat" hidden>
+    <h2 id="beatT"></h2>
+    <button class="btn gold" id="beatPlay" type="button">Play and beat it</button>
+    <button class="btn line" id="beatMake" type="button">Send my own wish</button>
+  </div>
+
+  <form class="pane" id="p-make" hidden autocomplete="off">
+    <h2 id="makeT">Now write your name in the sky</h2>
+    <label class="field"><span id="hint">Your name or shop name</span><input id="name" maxlength="24" enterkeyhint="go" placeholder="Example: Sharma Sweets" autocapitalize="words" spellcheck="false"></label>
+    <div class="wide2"><div class="langs" role="group" aria-label="Language of the wish"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="hi" aria-pressed="false" lang="hi">हिन्दी</button><button type="button" data-l="mr" aria-pressed="false" lang="mr">मराठी</button></div>
+    <button class="btn gold" type="submit">Light it up</button></div>
+    <a class="made" href="/">Made by <b>TechVision, Nagpur</b></a>
+  </form>
+
+  <div class="pane" id="p-send" hidden>
+    <h2>Your wish is ready</h2>
+    <a class="btn wa" id="waBtn" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.700-6.100c-.3-.1-1.500-.8-1.800-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.6.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.6-1.300.1-.2 0-.3 0-.5l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200c0 1.300.9 2.500 1 2.700.200.200 1.900 2.900 4.600 4 1.700.7 2.300.8 3.200.6.5 0 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.7-.300Z"/></svg>Send on WhatsApp</a>
+    <div class="two"><button class="btn line" id="picBtn" type="button">Status picture</button><button class="btn line" id="copyBtn" type="button">Copy link</button></div>
+    <div class="two"><button class="btn line" id="playBtn" type="button">Play the game</button><button class="btn line" id="againBtn" type="button">Change name</button></div>
+    <a class="made" href="/">Made by <b>TechVision, Nagpur</b></a>
+  </div>
+
+  <div class="pane" id="p-how" hidden>
+    <h2>Light up the city</h2>
+    <p>Tap rockets to burst them. Wait until the gold ring shows for 3 points. Gold rockets give 5.</p>
+    <button class="btn gold" id="goBtn" type="button">Start, 30 seconds</button>
+  </div>
+
+  <div class="pane" id="p-game" hidden><p id="tip">Tap the rockets</p></div>
+
+  <div class="pane" id="p-end" hidden>
+    <div class="score"><span id="es">0</span><small id="er"></small></div>
+    <p id="em"></p>
+    <a class="btn wa" id="dareBtn" target="_blank" rel="noopener">Challenge friends on WhatsApp</a>
+    <div class="two"><button class="btn gold" id="reBtn" type="button">Play again</button><button class="btn line" id="wishBtn" type="button">Send a wish</button></div>
+    <a class="made" href="/" id="cta">We bring buyers with ads. <b>See TechVision</b></a>
+  </div>
+</section>
+
+<div id="pic" hidden role="dialog" aria-modal="true" aria-label="Your status picture"><div><img id="picImg" alt="Your New Year wish as a picture"><button class="btn gold" id="picShare" type="button">Share or save</button><button class="btn line" id="picClose" type="button">Close</button></div></div>
+<noscript><p style="position:fixed;inset:40% 20px auto;text-align:center">Happy New Year 2027 from TechVision, Nagpur.</p></noscript>
+<script src="/assets/new-year/new-year.js?v=1"></script>
+</body>
+</html>
