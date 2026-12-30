@@ -6,12 +6,13 @@
   'use strict';
   var ON = true;
   var FESTIVALS = [
-    { id: 'christmas', from: '12-24', to: '12-26' }
+    { id: 'christmas', from: '12-24', to: '12-26' },
+    { id: 'newyear', from: '12-30', to: '01-03' }            // runs over the end of the year
   ];
   if (!ON) return;
   var ist = new Date(Date.now() + 19800000).toISOString().slice(5, 10);
   var ask = (/[?&]festive=([a-z-]+)/.exec(location.search) || [])[1];
-  var f = FESTIVALS.filter(function (x) { return ask ? x.id === ask : ist >= x.from && ist <= x.to; })[0];
+  var f = FESTIVALS.filter(function (x) { return ask ? x.id === ask : x.from <= x.to ? ist >= x.from && ist <= x.to : ist >= x.from || ist <= x.to; })[0];
   if (!f) return;
   function load() {
     var s = document.createElement('script');
@@ -21,6 +22,7 @@
   }
   // Wait until the page itself has finished, so the site is never slowed down.
   // and until the opening scene has finished.
-  function later() { if (/intro-|site-/.test(document.documentElement.className)) setTimeout(later, 400); else setTimeout(load, 1200); }
+  var seen = 0;
+  function later() { if (/intro-|site-/.test(document.documentElement.className)) { seen = 1; setTimeout(later, 200); } else setTimeout(load, seen ? 250 : 1200); }
   if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
 })();
