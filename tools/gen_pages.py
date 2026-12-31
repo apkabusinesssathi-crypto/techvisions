@@ -65,7 +65,7 @@ def page(path, title, desc, body, schema, current=None, wa_text="Hi TechVision! 
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/pages.css?v=12">
+<link rel="stylesheet" href="/assets/pages.css?v=13">
 <script>try{{if(localStorage.getItem('tv-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}}catch(e){{}}</script>
 <script src="/assets/pages.js?v=4" defer></script>
 <script type="application/ld+json">{ld}</script>
@@ -104,6 +104,7 @@ def page(path, title, desc, body, schema, current=None, wa_text="Hi TechVision! 
           <li><a href="/real-estate-junk-leads-fix/">Why leads are junk</a></li>
           <li><a href="/real-estate-digital-marketing-agency/">Real estate digital marketing agency</a></li>
           <li><a href="/real-estate-lead-generation/">Real estate lead generation</a></li>
+          <li><a href="/digital-marketing-for-real-estate/">Digital marketing for real estate</a></li>
           <li><a href="/real-estate-lead-calculator-nagpur/">Lead calculator</a></li>
           <li><a href="/google-ads-real-estate/">Google Ads for real estate</a></li>
           <li><a href="/free-website-seo-checker/">Free website checker</a></li>
@@ -360,7 +361,7 @@ def meta_ads_page():
 <section class="hero2"><div class="wrap">
   <div>
     <span class="tag">Meta Ads · Real estate · Nagpur &amp; Pune</span>
-    <h1>Real estate leads in Nagpur that <em>turn into site visits</em></h1>
+    <h1>Meta Ads for real estate in Nagpur that <em>turn into site visits</em></h1>
     <p class="lead">Facebook and Instagram campaigns for developers, channel partners and brokers. Every lead is tagged in your CRM and the result goes back to Meta, so your ads keep finding real buyers, not form-fillers.</p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="{wa(wa_text)}">Get a free campaign plan</a>
@@ -1107,13 +1108,15 @@ def leadgen_page():
          "Using our real Nagpur plot numbers, about 31 to 58 leads a month, and roughly 6 to 11 site visits if your team calls fast. Try your own budget in our free lead calculator."),
         ("Are portal leads or my own ad leads better?",
          "Leads from your own ads come only to you. Portal enquiries are often shared with several sellers, so the buyer may already be talking to someone else. Many builders use both, but judge each on site visits."),
+        ("How do I generate real estate leads without a big budget?",
+         "Fix the free parts first. Show the price and MahaRERA number on your homepage, add a WhatsApp button, and post one real site video a week. When we opened 22 Nagpur builder websites in December 2026, 17 showed no price and 11 had no WhatsApp button. Then put a small daily budget behind the video that gets the most messages."),
         ("How fast should I call a real estate lead?",
          "Within minutes. A lead called the next day often doesn't remember the ad and gets marked junk even if they were genuine. Instant CRM delivery and AI follow-up calls help here."),
     ]
     body = f"""
 <section class="hero"><div class="wrap">
   <span class="tag">Guide · Real estate lead generation · India · Updated December 2026</span>
-  <h1>Real estate lead generation: what actually works for builders and brokers in 2026</h1>
+  <h1>Real estate lead generation: what actually works for builders and brokers in 2027</h1>
   <div class="insight" style="margin-top:16px"><p><b>Short answer:</b> real estate leads in India come from 5 main channels — <b>Meta lead ads</b> (Facebook &amp; Instagram), <b>WhatsApp chat ads</b>, <b>Google Search ads</b>, <b>property portals</b> and <b>channel partners</b>. In our Nagpur plot campaigns, Meta leads cost <b>₹255–₹475 each (₹339 average across 319 leads)</b> and WhatsApp chats cost <b>₹91 each</b>. Whichever channel you use, judge it on <b>cost per site visit</b>, not cost per lead.</p></div>
   <div class="hero-ctas">
     <a class="btn btn-primary" href="{wa(wa_text)}">Get a lead generation plan</a>
@@ -1142,7 +1145,7 @@ def leadgen_page():
     <div class="card"><h3>₹255–₹475</h3><p>Cost per lead range on the bigger campaigns (₹6,000+ spend each).</p></div>
     <div class="card"><h3>₹91</h3><p>Cost per WhatsApp chat started, in a click-to-chat test.</p></div>
   </div>
-  <p class="note" style="margin-top:12px">Full campaign table in our <a href="/meta-ads-cost-real-estate-nagpur/">Meta Ads cost guide</a>. Enter any budget in the <a href="/real-estate-lead-calculator-nagpur/">lead calculator</a> to see expected leads and site visits.</p>
+  <p class="note" style="margin-top:12px">Full campaign table in our <a href="/meta-ads-cost-real-estate-nagpur/">Meta Ads cost guide</a>. To work back from the units you want to sell, use the <a href="/digital-marketing-for-real-estate/#planner">sales planner</a>. Enter any budget in the <a href="/real-estate-lead-calculator-nagpur/">lead calculator</a> to see expected leads and site visits.</p>
 </div></section>
 
 <section class="alt"><div class="wrap">
@@ -1177,10 +1180,10 @@ def leadgen_page():
     schema = {"_crumbs": [("Home", "/"), ("Real estate lead generation", path)],
               "graph": [{"@type": "Article", "headline": "Real estate lead generation: what actually works for builders and brokers in 2026",
                          "description": "The 5 real estate lead generation channels in India (Meta lead ads, WhatsApp chat ads, Google Search, portals, channel partners), real cost per lead from 19 Nagpur campaigns, and the 5-step system that turns leads into site visits.",
-                         "author": AUTHOR, "publisher": ORG, "datePublished": "2026-12-24", "dateModified": "2026-12-24",
+                         "author": AUTHOR, "publisher": ORG, "datePublished": "2026-12-24", "dateModified": "2026-12-31",
                          "mainEntityOfPage": SITE + path, "about": "Real estate lead generation in India", "inLanguage": "en-IN"},
                         faq_ld(faqs)]}
-    return path, page(path, "Real Estate Lead Generation in India: What Works in 2026",
+    return path, page(path, "Real Estate Lead Generation in India: What Works in 2027",
                       "Real estate lead generation for builders and brokers: Meta, WhatsApp, Google, portals and channel partners compared, and how to turn leads into site visits.",
                       body, schema, current=None, wa_text=wa_text)
 
@@ -1211,6 +1214,8 @@ def agency_page():
          "From 19 of our Nagpur plotted-township campaigns, leads cost ₹255–₹475 each (₹339 average). A ₹15,000 monthly ad budget usually brings about 31 to 58 leads and 6 to 11 site visits when your team calls fast. Use our lead calculator for your budget."),
         ("Do you work outside Nagpur?",
          "Yes. We are based in Nagpur and work with builders, channel partners and brokers in Pune and across Maharashtra. Ads, reporting and the CRM all work remotely; on-site shoots are planned per project."),
+        ("What should I ask a real estate marketing agency in Nagpur before hiring?",
+         "Ask for cost per site visit, not cost per lead. Ask who owns the ad account, who shoots the site video, how fast leads reach your team, and who checks the MahaRERA number and QR code in every ad. Our <a href=\"/digital-marketing-for-real-estate/\">real estate digital marketing guide</a> has the full ad checklist."),
         ("Do you guarantee bookings?",
          "No honest agency can. We control the path from ad to lead to site visit and report it every week. Bookings depend on your sales team, price and project, and we track them with you in the CRM."),
         ("Why choose a real estate specialist over a general digital marketing agency?",
@@ -1762,8 +1767,177 @@ def re_list_page():
                       "11 real estate digital marketing agencies' websites tested with one 27-point check: scores, WhatsApp, FAQs, AI access, and how to compare them.",
                       body, schema, current=None, wa_text=wa_text)
 
+def digital_marketing_page():
+    path = "/digital-marketing-for-real-estate/"
+    wa_text = "Hi TechVision! I read your digital marketing guide. My project: ___, location: ___, units to sell: ___, monthly budget: ___"
+    study = [
+        ("MahaRERA project number visible", 5, "Put the number, the QR code and a link to the project's MahaRERA page near the top of the homepage."),
+        ("Any price or starting price", 5, "Show \u201cplots from \u20b9__ lakh\u201d. Buyers who can't afford it leave, and your team calls fewer wrong leads."),
+        ("Meta Pixel found", 5, "Install it before you run Facebook or Instagram ads, so you can show ads again to people who visited."),
+        ("WhatsApp button or link", 11, "Add one on every page with the project name already typed in the message."),
+        ("Tap-to-call phone number", 15, "Make the number a link, so a buyer on a phone can call in one tap."),
+        ("Google Analytics or Tag Manager found", 17, "Install it, and count WhatsApp taps, calls and forms as enquiries."),
+        ("FAQ code that Google and AI tools can quote", 2, "Answer price, loan, possession and distance questions on the page, and mark them as FAQs."),
+    ]
+    st_rows = "\n".join(f'<tr><td data-label="What we looked for"><b>{a}</b></td><td data-label="Websites that had it">{b} of 22 ({round(b/22*100)}%)</td><td data-label="What to do">{c}</td></tr>' for a, b, c in study)
+    ch = [
+        ("Facebook and Instagram ads", "New launches, plots, buyers who aren't searching yet", "Weak forms bring junk leads", "One walkthrough video, a price in the ad, and a form that asks budget and timeline"),
+        ("Google Search ads", "Buyers already typing \u201cplots in Besa\u201d or your project name", "Each click costs more, and searches in one area are limited", "One page per project, and only location and project keywords"),
+        ("Google search and AI answers (SEO)", "Free enquiries for years, and trust when a buyer checks your name", "Takes months, not days", "A page for each project and area with price, map, approvals and FAQs"),
+        ("WhatsApp", "Fast replies, brochures, location pins, site-visit reminders", "People block you if you message too often", "Reply in minutes, then follow up on day 1, 3 and 7"),
+        ("Reels and YouTube", "Showing the real road, entrance and progress", "Views don't always mean buyers", "One honest site video a week with price and location spoken in it"),
+        ("Property portals", "Resale, rentals and ready homes", "The same buyer is often shown other sellers", "Use good photos, and call within minutes"),
+        ("Channel partners", "Reaching buyers who trust their local agent", "Commission, and mixed messages about price", "Give partners one approved brochure, price list and video"),
+    ]
+    ch_rows = "\n".join(f'<tr><td data-label="Channel"><b>{a}</b></td><td data-label="Good for">{b}</td><td data-label="Weak point">{c}</td><td data-label="Start with">{d}</td></tr>' for a, b, c, d in ch)
+    faqs = [
+        ("What is digital marketing for real estate?",
+         "It is using online channels, such as Facebook and Instagram ads, Google Search, your website, WhatsApp and video, to bring property buyers to a site visit. The goal is a booked visit, not likes or a long list of phone numbers."),
+        ("Which digital marketing channel is best for real estate in India?",
+         "For a new project or plots, Facebook and Instagram ads usually start fastest because you can show the site to people who aren't searching yet. Google Search ads suit buyers who already know the area or project. Run one of them properly first, and build your website pages alongside for free enquiries later."),
+        ("How much should a builder spend on digital marketing?",
+         "Work backwards from sales. Decide how many units you want to sell, how many visits you need for one booking, and how many leads you need for one visit. Then multiply the leads by your cost per lead. The planner on this page does this for you."),
+        ("Is a MahaRERA number needed on Facebook, Instagram and WhatsApp ads?",
+         "Yes, for registered projects in Maharashtra. MahaRERA's order of 8 April 2025 covers social media and WhatsApp as well as newspapers and hoardings. The ad must show the registration number, the QR code and MahaRERA's website address. Check the latest order on the MahaRERA website before you publish."),
+        ("How can real estate agents and brokers do digital marketing with a small budget?",
+         "Pick one area and become the known person for it. Post one real property video a week with the price in it, keep a WhatsApp Business catalogue, and put a small daily budget behind the video that gets the most messages. Quote your own MahaRERA agent number and the project's number in ads."),
+        ("How long does digital marketing take to work for a property project?",
+         "Ads can bring leads within days. Judging whether those leads visit and book takes a few weeks. SEO usually takes months, so start it before the launch."),
+    ]
+    body = f"""
+<section class="hero"><div class="wrap">
+  <span class="tag">Guide and original research · Updated 31 December 2026</span>
+  <h1>Digital marketing for real estate: a 2027 plan for builders and agents</h1>
+  <div class="insight" style="margin-top:16px"><p><b>Short answer:</b> digital marketing for real estate works when every channel leads to one thing: a <b>booked site visit</b>. Start with one paid channel (Facebook and Instagram ads for new projects, Google Search for known areas), send buyers to a page with the price, map and MahaRERA number, reply on WhatsApp within minutes, and judge everything on <b>cost per site visit</b>. We opened <b>22 Nagpur builder websites</b>: <b>17 showed no price</b> and <b>11 had no WhatsApp button</b> on the homepage.</p></div>
+  <div class="hero-ctas">
+    <a class="btn btn-primary" href="#planner">Plan my budget</a>
+    <a class="btn btn-ghost" href="#study">See the 22-website study</a>
+  </div>
+</div></section>
+
+<section class="alt" id="study"><div class="wrap">
+  <span class="tag">Original research · Nagpur · 31 December 2026</span>
+  <h2>What do Nagpur builder websites get wrong?</h2>
+  <p class="lead">Most hide the two things buyers look for first: the price and the approval. We opened the homepages of 22 Nagpur builders and developers and looked for seven things that help a buyer enquire.</p>
+  <div class="table-wrap" style="margin-top:16px" tabindex="0" role="region" aria-label="Study results"><table class="data stack">
+    <thead><tr><th>What we looked for</th><th>Websites that had it</th><th>What to do</th></tr></thead>
+    <tbody>
+{st_rows}
+    </tbody>
+  </table></div>
+  <div class="insight" style="margin-top:18px"><p><b>How we did it:</b> we took 24 builder and developer websites found on Google for Nagpur. Two did not open, so 22 are counted. We loaded each homepage in a normal browser and searched it for each item. We only looked at the homepage, so some builders may show the MahaRERA number or price on their project pages or inside an image. We don't name the websites, because the point is the pattern. TechVision's own clients were left out where we knew of them.</p></div>
+  <p class="note" style="margin-top:12px">Want the same check on your site? Use our <a href="/free-website-seo-checker/">free website checker</a>.</p>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">Channels</span>
+  <h2>Which digital marketing channels work for real estate?</h2>
+  <p class="lead">Each one does a different job. Pick one paid channel to start, not all seven.</p>
+  <div class="table-wrap" style="margin-top:16px" tabindex="0" role="region" aria-label="Channel comparison"><table class="data stack">
+    <thead><tr><th>Channel</th><th>Good for</th><th>Weak point</th><th>Start with</th></tr></thead>
+    <tbody>
+{ch_rows}
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="alt" id="planner"><div class="wrap">
+  <span class="tag">Free planner</span>
+  <h2>How much should you spend to sell your units?</h2>
+  <p class="lead">Start from the units you want to sell and work backwards. Change every number to match your project.</p>
+  <div class="calc planner">
+    <div class="calc-in">
+      <div class="field"><label for="pUnits">Units or plots to sell</label><input type="number" inputmode="numeric" id="pUnits" min="1" max="2000" value="10"></div>
+      <div class="field"><label for="pMonths">In how many months?</label><input type="number" inputmode="numeric" id="pMonths" min="1" max="60" value="6"></div>
+      <div class="field"><label for="pPrice">Average price per unit (₹ lakh)</label><input type="number" inputmode="decimal" id="pPrice" min="1" max="5000" value="40"></div>
+      <div class="field"><label for="pCpl">Cost per lead (₹)</label><input type="number" inputmode="numeric" id="pCpl" min="10" max="50000" value="400"></div>
+      <div class="field"><label for="pVisit">Out of 100 leads, how many visit the site?</label><input type="number" inputmode="numeric" id="pVisit" min="1" max="100" value="20"></div>
+      <div class="field" style="margin-bottom:0"><label for="pBook">Out of 100 visits, how many book?</label><input type="number" inputmode="numeric" id="pBook" min="1" max="100" value="10"></div>
+    </div>
+    <div class="calc-out" aria-live="polite">
+      <div class="row big"><span class="k">Ad budget per month</span><span class="v" id="rMonth">₹33,333</span></div>
+      <div class="row"><span class="k">Total ad budget</span><span class="v" id="rTotal">₹2,00,000</span></div>
+      <div class="row"><span class="k">Leads needed</span><span class="v" id="rLeads">500</span></div>
+      <div class="row"><span class="k">Site visits needed</span><span class="v" id="rVisits">100</span></div>
+      <div class="row"><span class="k">Cost per site visit</span><span class="v" id="rCpv">₹2,000</span></div>
+      <div class="row"><span class="k">Ad cost per unit sold</span><span class="v" id="rCpb">₹20,000</span></div>
+      <div class="row"><span class="k">Ad cost as a share of sales</span><span class="v" id="rShare">0.5%</span></div>
+      <a class="btn btn-primary" id="rWa" href="{wa(wa_text)}" style="margin-top:16px;width:100%;text-align:center">Send this plan on WhatsApp</a>
+    </div>
+  </div>
+  <p class="note" style="margin-top:14px">The starting numbers are examples to show the method, not a promise. Use your own past results if you have them. Agency fees, shoots and commission are extra. The biggest saving usually comes from calling faster, because more leads turn into visits at the same ad cost.</p>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">Maharashtra rules</span>
+  <h2>What must a real estate ad in Maharashtra show?</h2>
+  <p class="lead">For a registered project, three things: the <b>MahaRERA registration number</b>, a <b>QR code that scans</b>, and <b>MahaRERA's website address</b>.</p>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Before you publish, check</h3><ul class="ticks">
+      <li>The number belongs to this exact project or phase</li>
+      <li>The QR code opens that project's MahaRERA page. Scan it yourself</li>
+      <li>All three sit in the top right part of the ad</li>
+      <li>Their text is at least as large as your phone number and address</li>
+      <li>They are in clear, dark colour, not a pale shade</li>
+      <li>Agents also show their own MahaRERA agent number</li>
+    </ul></div>
+    <div class="card"><h3>Where it applies</h3><p>Newspapers, leaflets, hoardings and brochures, and also <b>social media and WhatsApp</b>. That includes your Instagram ad image and the brochure you forward.</p><p style="margin-top:10px">A breach can bring a penalty of up to <b>₹50,000</b>, with 10 days to correct the ad.</p></div>
+  </div>
+  <p class="note" style="margin-top:12px">Sources: reports of MahaRERA's order of 8 April 2025 by <a href="https://www.punekarnews.in/?p=202964" rel="noopener">Punekar News</a> and <a href="https://desaidiwanji.com/insights/articles/transparency-first-maharera-enforces-stricter-rules-for-real-estate-advertising" rel="noopener">Desai &amp; Diwanji</a>. This is general information, not legal advice. Check the current order on MahaRERA's website or with your lawyer.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <span class="tag">90-day plan</span>
+  <h2>How do you market a new project in 90 days?</h2>
+  <div class="steps" style="margin-top:14px">
+    <div class="step"><h3>Days 1–15: get ready to receive buyers</h3><p>One project page with price, map, approvals, photos, MahaRERA number and a WhatsApp button. Shoot one walkthrough video. Decide who calls new leads, and how fast.</p></div>
+    <div class="step"><h3>Days 16–30: launch one channel</h3><p>Run three different ads: one on location, one on price, one on lifestyle or investment. Ask budget and timeline in the form.</p></div>
+    <div class="step"><h3>Days 31–60: follow the visits, not the leads</h3><p>Mark every lead as junk, interested, visited or booked. Stop the ads that bring no visits, even if their leads are cheap.</p></div>
+    <div class="step"><h3>Days 61–90: add the second channel</h3><p>Show ads again to people who watched the video or opened the page. Add Google Search for your area and project name. Publish one area page for free Google traffic.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">For agents and channel partners</span>
+  <h2>How should real estate agents use digital marketing?</h2>
+  <p class="lead">An agent sells trust in one area, not one project. So the plan is different from a builder's.</p>
+  <div class="table-wrap" style="margin-top:16px" tabindex="0" role="region" aria-label="Builder and agent comparison"><table class="data stack">
+    <thead><tr><th>Step</th><th>Builder</th><th>Agent or channel partner</th></tr></thead>
+    <tbody>
+    <tr><td data-label="Step"><b>What to promote</b></td><td data-label="Builder">One project at a time</td><td data-label="Agent">One area and your name</td></tr>
+    <tr><td data-label="Step"><b>Best first content</b></td><td data-label="Builder">Site walkthrough and progress video</td><td data-label="Agent">\u201cWhat \u20b930 lakh buys in this area\u201d videos</td></tr>
+    <tr><td data-label="Step"><b>Where the enquiry goes</b></td><td data-label="Builder">Form, then CRM, then a call</td><td data-label="Agent">Straight to your WhatsApp</td></tr>
+    <tr><td data-label="Step"><b>Number to watch</b></td><td data-label="Builder">Cost per site visit</td><td data-label="Agent">Visits per week</td></tr>
+    <tr><td data-label="Step"><b>What to show in ads</b></td><td data-label="Builder">Project MahaRERA number, QR code, website address</td><td data-label="Agent">The same, plus your agent registration number</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+{author_box(updated="31 December 2026", proof="The website study on this page was done by TechVision on 31 December 2026.")}
+
+<section class="alt"><div class="wrap">
+  <h2>Questions about real estate digital marketing</h2>
+  {faq_html(faqs)}
+  <p class="note" style="margin-top:16px">Read next: <a href="/real-estate-lead-generation/">real estate lead generation channels</a>, <a href="/meta-ads-real-estate-nagpur/">Meta Ads for real estate in Nagpur</a>, <a href="/google-ads-real-estate/">Google Ads for real estate</a> and <a href="/real-estate-digital-marketing-agency/">our real estate marketing agency in Nagpur</a>.</p>
+</div></section>
+
+{cta("Want this plan made for your project?", "Send your project, location and units to sell on WhatsApp. We reply with the channel to start with and a budget. Free.", wa_text, "Get my free plan")}
+<script src="/assets/planner.js?v=1" defer></script>
+"""
+    schema = {"_crumbs": [("Home", "/"), ("Digital marketing for real estate", path)],
+              "graph": [{"@type": "Article", "headline": "Digital marketing for real estate: a 2027 plan for builders and agents", "url": SITE + path,
+                         "author": AUTHOR, "publisher": ORG, "datePublished": "2026-12-31", "dateModified": "2026-12-31"},
+                        {"@type": "Dataset", "name": "What 22 Nagpur builder websites show buyers (December 2026)",
+                         "description": "Homepages of 22 builders and developers in Nagpur opened on 31 December 2026 and checked for a visible MahaRERA number (5), price (5), Meta Pixel (5), WhatsApp link (11), tap-to-call number (15), Google Analytics or Tag Manager (17) and FAQ structured data (2).",
+                         "url": SITE + path + "#study", "creator": ORG, "datePublished": "2026-12-31", "spatialCoverage": "Nagpur, Maharashtra, India", "isAccessibleForFree": True,
+                         "license": "https://creativecommons.org/licenses/by/4.0/"},
+                        faq_ld(faqs)]}
+    return path, page(path, "Digital Marketing for Real Estate: 2027 Plan for Builders",
+                      "A 2027 digital marketing plan for real estate builders and agents: a study of 22 Nagpur builder websites, a budget planner, channels and MahaRERA ad rules.",
+                      body, schema, current=None, wa_text=wa_text)
+
 if __name__ == "__main__":
-    built = [meta_ads_page(), shoot_page(), cost_page(), choose_page(), junk_page(), calc_page(), leadgen_page(), agency_page(), checker_page(), google_ads_page(), nagpur_list_page(), re_list_page()]
+    built = [meta_ads_page(), shoot_page(), cost_page(), choose_page(), junk_page(), calc_page(), leadgen_page(), agency_page(), checker_page(), google_ads_page(), nagpur_list_page(), re_list_page(), digital_marketing_page()]
     for p, html_ in built:
         write(p, html_)
     with open("/home/claude/build/pages.json", "w") as f:
