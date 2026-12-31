@@ -1219,8 +1219,8 @@ def agency_page():
     body = f"""
 <section class="hero"><div class="wrap">
   <span class="tag">Real estate digital marketing agency · Nagpur · Pune · Maharashtra</span>
-  <h1>Real estate digital marketing agency for builders, channel partners and brokers</h1>
-  <div class="insight" style="margin-top:16px"><p><b>Short answer:</b> TechVision is a real estate digital marketing agency in Nagpur that runs Meta Ads, Google Ads, on-site shoots and a lead CRM for builders, channel partners and brokers across Maharashtra. Across 19 Nagpur plot campaigns, our leads cost <b>₹339 on average</b> (₹255–₹475), and every lead is tagged so Meta finds better buyers. Plans start at <b>₹20,000 a month</b> including ad spend.</p></div>
+  <h1>Real estate digital marketing agency in Nagpur for builders, channel partners and brokers</h1>
+  <div class="insight" style="margin-top:16px"><p><b>Short answer:</b> TechVision is a real estate marketing agency in Nagpur that runs Meta Ads, Google Ads, on-site shoots and a lead CRM for builders, channel partners and brokers across Maharashtra. Across 19 Nagpur plot campaigns, our leads cost <b>₹339 on average</b> (₹255–₹475), and every lead is tagged so Meta finds better buyers. Plans start at <b>₹20,000 a month</b> including ad spend.</p></div>
   <div class="hero-ctas">
     <a class="btn btn-primary" href="{wa(wa_text)}">Get a free campaign plan</a>
     <a class="btn btn-ghost" href="/real-estate-lead-calculator-nagpur/">Estimate leads for your budget</a>
@@ -1309,10 +1309,10 @@ def agency_page():
                          "url": SITE + path,
                          "description": "Meta Ads, Google Ads, on-site shoots, landing pages, a lead CRM and AI follow-up calls for real estate builders, channel partners and brokers in Nagpur, Pune and Maharashtra.",
                          "offers": {"@type": "Offer", "price": "20000", "priceCurrency": "INR", "description": "Starter plan per month, including ₹15,000 ad spend"}},
-                        {"@type": "WebPage", "name": "Real estate digital marketing agency", "url": SITE + path, "author": AUTHOR, "publisher": ORG, "dateModified": "2026-12-24"},
+                        {"@type": "WebPage", "name": "Real estate digital marketing agency in Nagpur", "url": SITE + path, "author": AUTHOR, "publisher": ORG, "dateModified": "2026-12-31"},
                         faq_ld(faqs)]}
     return path, page(path, "Real Estate Digital Marketing Agency in Nagpur & Pune",
-                      "Real estate digital marketing agency for builders, channel partners and brokers: Meta Ads, Google Ads, site shoots and a lead CRM. Plans from ₹20,000 a month.",
+                      "Real estate marketing agency in Nagpur for builders, channel partners and brokers: Meta Ads, Google Ads, site shoots and a lead CRM. Plans from ₹20,000 a month.",
                       body, schema, current=None, wa_text=wa_text)
 
 def checker_form(context, out_id, placeholder="yourwebsite.com"):
