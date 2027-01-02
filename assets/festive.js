@@ -6,8 +6,7 @@
   'use strict';
   var ON = true;
   var FESTIVALS = [
-    { id: 'christmas', from: '12-24', to: '12-26' },
-    { id: 'newyear', from: '12-30', to: '01-03' }            // runs over the end of the year
+    { id: 'christmas', from: '12-24', to: '12-26' }
   ];
   if (!ON) return;
   var ist = new Date(Date.now() + 19800000).toISOString().slice(5, 10);
